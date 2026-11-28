@@ -1,0 +1,14 @@
+{
+  "name": "Brotherhood of the Cross and Star Choirs",
+  "short_name": "BCS Choirs",
+  "description": "Choirs, divisions, the Christ Natural Choristers Fellowship and events.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#4a2a7f",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
