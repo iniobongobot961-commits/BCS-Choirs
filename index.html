@@ -148,6 +148,24 @@ body.music main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 .aibar .left{max-width:760px;margin:4px auto 0;font-size:12px;color:var(--muted);text-align:center}
 .starters{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .starters button{border:1px solid #ddd3ee;background:#f7f5fb;border-radius:999px;padding:8px 12px;font-size:13.5px;color:var(--crimson);font-weight:600;cursor:pointer;text-align:left}
+.ghead{text-align:center;padding:18px 14px;background:linear-gradient(135deg,var(--crimson),var(--crimson-2));color:#fff;border-radius:18px;margin-bottom:12px}
+.ghead svg{width:34px;height:34px;display:block;margin:0 auto 6px}
+.ghead .n{font-family:Georgia,serif;font-size:21px;font-weight:700;letter-spacing:.04em}
+.ghead .s{font-size:13px;opacity:.85;margin-top:2px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;border:1px solid #ddd3ee;background:#f7f5fb;border-radius:999px;padding:8px 13px;font-size:13.5px;color:var(--crimson);font-weight:600;cursor:pointer}
+.cats button.on{background:var(--crimson);color:#fff;border-color:var(--crimson)}
+.gist{display:block;text-decoration:none;color:var(--ink);padding:0;overflow:hidden}
+.gist img{width:100%;max-height:220px;object-fit:cover;display:block}
+.gist .in{padding:14px 16px}
+.gcat{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:#fbeef1;border-radius:999px;padding:3px 9px}
+.gtitle{font-family:Georgia,serif;font-size:19px;font-weight:700;line-height:1.25;margin:8px 0 4px;color:var(--ink)}
+.gmeta{font-size:12.5px;color:var(--muted)}
+.gex{margin:8px 0 6px;color:#3d3550}
+.gmore{font-weight:700;color:var(--crimson);font-size:14px}
+.gfull img{width:100%;border-radius:14px;margin:10px 0}
+.gfull .body{white-space:pre-line;font-size:16.5px;line-height:1.65}
 .foot{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
 .loading{text-align:center;padding:40px 0;color:var(--muted)}
 p{margin:.3em 0 .6em}
@@ -211,6 +229,7 @@ p{margin:.3em 0 .6em}
   <a href="#fellowship" data-t="fellowship"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.9 0 5 2 5 5"/></svg>Intl Executive</a>
   <a href="#choirs" data-t="choirs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Choirs</a>
   <a href="#events" data-t="events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Events</a>
+  <a href="#gists" data-t="gists"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12z"/><circle cx="8.5" cy="12" r=".6" fill="currentColor"/><circle cx="12.5" cy="12" r=".6" fill="currentColor"/><circle cx="16.5" cy="12" r=".6" fill="currentColor"/></svg>Gists</a>
   <a href="#music" data-t="music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V6l9-2v10"/><circle cx="6.5" cy="17" r="2.5"/><circle cx="15.5" cy="14" r="2.5"/><path d="M19.5 2.5v3M18 4h3"/></svg>Music AI</a>
 </nav>
 
@@ -224,7 +243,7 @@ const PUB_ID = "2PACX-1vTDhSSxqfueQPIT9Ntc-lktCrd4UhwAiBhyhgU4AZRQYpSIX3peUZlM4A
 /* Music AI: address of the Cloudflare Worker, and questions allowed per phone per day */
 const AI_URL = "https://bcs-music-ai.iniobongobot961.workers.dev";
 const AI_DAILY_LIMIT = 10;
-const GIDS = { choirs: 8, execs: 9, achievements: 2, events: 3, fellowship: 6, lists: 4, settings: 7 };
+const GIDS = { choirs: 8, execs: 9, achievements: 2, events: 3, fellowship: 6, lists: 4, settings: 7, gists: 10 };
 
 /* Built-in copy of the data, used until the Sheet is published (and if offline with nothing saved). */
 const FALLBACK = {
@@ -246,7 +265,8 @@ const FALLBACK = {
     ["CH0001","","Bethel Leadership","Bethel Admin","To be added","","Yes","","6"],
     ["CH0001","","Bethel Leadership","Bethel Priest","To be added","","Yes","","7"]],
   achievements: [["id"]],
-  events: [["id"]]
+  events: [["id"]],
+  gists: [["id"]]
 };
 
 /* ============ DATA ============ */
@@ -314,6 +334,9 @@ async function loadAll(){
   D.events = T.events.filter(r=>v(r[2])&&/^approved$/i.test(v(r[9]))).map(r=>({
     id:v(r[0]),title:v(r[2]),date:v(r[3]),time:v(r[4]),venue:v(r[5]),maps:v(r[6]),details:v(r[7]),poster:v(r[8])
   }));
+  D.gists = (T.gists||[]).filter(r=>v(r[3])&&/^approved$/i.test(v(r[7]))).map((r,i)=>({
+    id:v(r[0])||("g"+i),date:v(r[1]),cat:v(r[2])||"Other",title:v(r[3]),body:v(r[4]),photo:v(r[5]),by:v(r[6])
+  })).sort((a,b)=>(parseDate(b.date)||0)-(parseDate(a.date)||0));
   D.fellow = T.fellowship.filter(r=>v(r[2])||v(r[3])).map(r=>({
     section:v(r[0])||"Leadership",order:parseFloat(r[1])||999,office:v(r[2]),name:v(r[3]),photo:v(r[4]),
     from:v(r[5]),to:v(r[6]),current:yes(r[7])
@@ -424,7 +447,7 @@ function viewChoirs(){
   D.choirs.forEach(c=>{const g=groups.get(c.division.toLowerCase());(g||other).list.push(c);});
   const arr=[...groups.values()]; if(other.list.length) arr.push(other);
   const openSaved=(()=>{try{return JSON.parse(sessionStorage.getItem("bcs_open")||"[]")}catch(e){return[]}})();
-  return `<h2 class="sec">Choirs by Division</h2><p class="small muted" style="margin:0 2px 12px">${D.choirs.length} choir${D.choirs.length===1?"":"s"}. Tap a division to see its choirs, or use the search bar.</p>
+  return `<h2 class="sec">Choirs by Division</h2><p class="small muted" style="margin:0 2px 12px">Tap a division to see its choirs, or use the search bar.</p>
   ${arr.map((g,i)=>`<details class="div" data-d="${esc(g.name)}" ${openSaved.includes(g.name)?"open":""}><summary><span class="rank">${g===other?"–":i+1}</span><span class="dn">${esc(g.name)}</span><span class="cnt">${g.list.length}</span><span class="chev">›</span></summary>
    <div class="clist">${g.list.length?g.list.map(choirRow).join(""):`<div class="empty">No choirs added yet.</div>`}</div></details>`).join("")}`;
 }
@@ -487,6 +510,40 @@ function alertLite(t){const d=document.createElement("div");d.textContent=t;d.st
 function viewEvents(){
   const up=upcoming(D.events.filter(e=>!e.id||!D.byId[e.id]));
   return `<h2 class="sec">Upcoming Events</h2>${up.length?`<div class="card">${up.map(e=>evHTML(e)).join("")}</div>`:`<div class="card"><p class="muted">No upcoming events yet. Check back soon.</p></div>`}`;
+}
+
+/* ============ GISTS ============ */
+let gistCat="All";
+const BUBBLE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12z"/><circle cx="8.5" cy="12" r=".6" fill="currentColor"/><circle cx="12.5" cy="12" r=".6" fill="currentColor"/><circle cx="16.5" cy="12" r=".6" fill="currentColor"/></svg>';
+function gDate(g){const d=parseDate(g.date);return d?d.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):"";}
+function viewGists(){
+  const cats=["All",...new Set(D.gists.map(g=>g.cat))];
+  if(!cats.includes(gistCat)) gistCat="All";
+  const list=D.gists.filter(g=>gistCat==="All"||g.cat===gistCat);
+  return `<div class="ghead">${BUBBLE}<div class="n">GISTS &amp; MORE</div><div class="s">Choir stories, health tips, etiquette, morals, spirituality and self improvement</div></div>
+  ${D.gists.length?`<div class="cats">${cats.map(c=>`<button class="${c===gistCat?"on":""}" onclick="gistCat=this.textContent;render()">${esc(c)}</button>`).join("")}</div>`:""}
+  ${list.length?list.map(g=>{const ex=g.body.length>170?g.body.slice(0,170).replace(/\s+\S*$/,"")+"…":g.body;
+    return `<a class="card gist" href="#gist/${slug(g.id)}">${g.photo?`<img src="${esc(imgUrl(g.photo))}" alt="" loading="lazy" onerror="this.remove()">`:""}<div class="in">
+      <span class="gcat">${esc(g.cat)}</span><div class="gtitle">${esc(g.title)}</div>
+      <div class="gmeta">${[gDate(g),g.by?"By "+g.by:""].filter(Boolean).map(esc).join(" · ")}</div>
+      <p class="gex">${esc(ex)}</p><span class="gmore">Read more ›</span></div></a>`}).join("")
+   :`<div class="card"><p class="muted" style="margin:0">New posts are coming soon. Check back!</p></div>`}`;
+}
+function viewGist(id){
+  const g=D.gists.find(x=>x.id===id);
+  if(!g) return `<button class="back" onclick="location.hash='#gists'">‹ Gists</button><div class="card">Post not found.</div>`;
+  return `<button class="back" onclick="history.length>1?history.back():location.hash='#gists'">‹ Back</button>
+  <div class="card gfull"><span class="gcat">${esc(g.cat)}</span><h1 class="gtitle" style="font-size:24px">${esc(g.title)}</h1>
+   <div class="gmeta">${[gDate(g),g.by?"By "+g.by:""].filter(Boolean).map(esc).join(" · ")}</div>
+   ${g.photo?`<img src="${esc(imgUrl(g.photo))}" alt="" onerror="this.remove()">`:""}
+   <div class="body" style="margin-top:12px">${esc(g.body)}</div></div>
+  <button class="btn ghost full" onclick="shareGist('${esc(g.id)}')">Share this post</button>`;
+}
+function shareGist(id){
+  const g=D.gists.find(x=>x.id===id); const url=location.href.split("#")[0]+"#gist/"+encodeURIComponent(id);
+  const text=g.title+"\n— Gists & More, "+D.settings.appName;
+  if(navigator.share) navigator.share({title:g.title,text,url}).catch(()=>{});
+  else if(navigator.clipboard) navigator.clipboard.writeText(text+"\n"+url).then(()=>alertLite("Link copied"));
 }
 
 /* ============ MUSIC AI ============ */
@@ -592,14 +649,14 @@ function render(){
   clr.style.display=q?"block":"none";
   const h=decodeURIComponent((location.hash||"#home").slice(1));
   const [page,...rest]=h.split("/"); const arg=rest.join("/");
-  document.querySelectorAll("nav.tabs a").forEach(a=>a.classList.toggle("on",a.dataset.t===(page==="choir"?"choirs":page==="office"?"fellowship":page)));
-  const isHome=!q&&(page==="home"||!["fellowship","choirs","events","choir","office","music"].includes(page));
+  document.querySelectorAll("nav.tabs a").forEach(a=>a.classList.toggle("on",a.dataset.t===(page==="choir"?"choirs":page==="office"?"fellowship":page==="gist"?"gists":page)));
+  const isHome=!q&&(page==="home"||!["fellowship","choirs","events","choir","office","music","gists","gist"].includes(page));
   document.body.classList.toggle("music",!q&&page==="music");
   document.body.classList.toggle("home",isHome);
   document.body.classList.toggle("show-search",page==="choirs"||!!q);
   if(q){ V.innerHTML=viewSearch(q); return; }
   if(page==="music"){V.innerHTML=viewMusic();window.scrollTo(0,document.body.scrollHeight);return;}
-  V.innerHTML = page==="fellowship"?viewFellowship(): page==="choirs"?viewChoirs(): page==="events"?viewEvents(): page==="music"?viewMusic():
+  V.innerHTML = page==="fellowship"?viewFellowship(): page==="choirs"?viewChoirs(): page==="events"?viewEvents(): page==="gists"?viewGists(): page==="gist"?viewGist(arg): page==="music"?viewMusic():
     page==="choir"?viewChoir(arg): page==="office"?viewOffice(arg): viewHome();
   V.querySelectorAll("details.div").forEach(d=>d.addEventListener("toggle",()=>{
     const open=[...V.querySelectorAll("details.div[open]")].map(x=>x.dataset.d);try{sessionStorage.setItem("bcs_open",JSON.stringify(open))}catch(e){}}));
