@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brotherhood of the Cross and Star Choirs</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Directory of Brotherhood of the Cross and Star choirs, the Christ Natural Choristers Fellowship, divisions, executives and events.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+  --crimson:#4a2a7f; --crimson-2:#2f1856; --accent:#7a1020; --gold:#4a2a7f; --gold-soft:#eee8f8;
+  --bg:#ffffff; --card:#ffffff; --ink:#1f1830; --muted:#6c6480; --line:#ebe6f3;
+  --radius:16px; --shadow:0 1px 2px rgba(40,20,80,.04),0 4px 14px rgba(40,20,80,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+a{color:var(--crimson)}
+.serif{font-family:Georgia,"Times New Roman",serif}
+header.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);color:var(--ink);padding:calc(10px + env(safe-area-inset-top)) 14px 12px;box-shadow:0 2px 10px rgba(40,20,80,.05)}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.cncf{flex:none;background:#fff;line-height:0}.cncf svg{height:40px;width:auto;display:block}
+.brand .t1{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--crimson);font-weight:600;line-height:1.2}
+.brand .t2{font-family:Georgia,serif;font-size:20px;font-weight:700;letter-spacing:.06em;color:var(--accent);line-height:1.15}
+.search{position:relative}
+.search input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 40px 12px 40px;font-size:16px;background:#f7f5fb;color:var(--ink);outline:none}
+.search input:focus{border-color:var(--crimson);background:#fff;box-shadow:0 0 0 3px rgba(74,42,127,.15)}
+.search .ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;opacity:.5}
+.pfilter::-webkit-search-cancel-button,.search input::-webkit-search-cancel-button{display:none;-webkit-appearance:none}
+.search .clr{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:22px;color:#999;width:34px;height:34px;display:none;cursor:pointer}
+main{padding:14px 14px calc(90px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:20;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs a{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:8px 1px 9px;font-size:10.5px;white-space:nowrap;letter-spacing:-.01em;color:var(--muted);text-decoration:none;font-weight:600}
+nav.tabs a svg{display:block;margin:0 auto 2px;width:22px;height:22px}
+nav.tabs a.on{color:var(--crimson)}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line);padding:16px;margin-bottom:14px}
+h2.sec{font-family:Georgia,serif;font-size:19px;margin:22px 2px 10px;color:var(--crimson)}
+h2.sec:first-child{margin-top:4px}
+.muted{color:var(--muted)}
+.small{font-size:13.5px}
+.hero{border-radius:20px;overflow:hidden;background:#2a0a10;box-shadow:0 6px 24px rgba(60,10,20,.25);margin-bottom:16px}
+.hero img{width:100%;display:block;aspect-ratio:3/2;object-fit:cover;background:#3a0f18}
+.hero .cap{padding:16px 16px 18px;text-align:center;background:linear-gradient(180deg,#3a0c16,#22070d)}
+.hero .cap div{font-family:Georgia,serif;color:var(--gold);font-weight:700;letter-spacing:.09em;font-size:17px;line-height:1.35}
+.hero .cap span{display:block;width:60px;height:2px;background:var(--gold);margin:10px auto 0;opacity:.7}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qbtn{display:block;background:#fff;border-radius:14px;padding:14px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);border-left:4px solid var(--gold)}
+.qbtn b{display:block;font-size:15px;color:var(--crimson)}
+.qbtn small{color:var(--muted);font-size:12.5px}
+.qbtn.wide{grid-column:1/3}
+.stats{display:flex;gap:10px;margin:14px 0}
+.stat{flex:1;background:#fff;border-radius:14px;padding:12px;text-align:center;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:22px;color:var(--crimson);font-family:Georgia,serif}
+.stat span{font-size:12px;color:var(--muted)}
+.fhead{text-align:center;padding:20px 14px;background:linear-gradient(135deg,#5a35966b,transparent),linear-gradient(135deg,var(--crimson),var(--crimson-2));color:#fff;border-radius:18px;margin-bottom:16px}
+.fhead .s{font-size:12px;letter-spacing:.12em;opacity:.85}
+.fhead .n{font-family:Georgia,serif;font-size:20px;color:#fff;font-weight:700;letter-spacing:.04em;margin-top:4px}
+.leader{display:flex;gap:14px;align-items:center}
+.leader + .leader{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+.av{width:76px;height:76px;border-radius:50%;flex:none;object-fit:cover;background:var(--gold-soft);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-weight:700;font-size:24px;color:var(--crimson);border:2.5px solid var(--crimson)}
+.av.sm{width:46px;height:46px;font-size:16px;border-width:2px}
+.office{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--accent)}
+.pname{font-family:Georgia,serif;font-size:18px;font-weight:700;line-height:1.25}
+.link{display:inline-block;margin-top:4px;font-size:13.5px;font-weight:600;text-decoration:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid #ddd3ee;background:#f7f5fb;border-radius:999px;padding:8px 12px;font-size:13.5px;color:var(--crimson);text-decoration:none;font-weight:600}
+.div{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line);margin-bottom:10px;overflow:hidden}
+.div summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:center;gap:10px}
+.div summary::-webkit-details-marker{display:none}
+.div summary .rank{width:30px;height:30px;border-radius:50%;background:var(--crimson);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.div summary .dn{flex:1;font-weight:700;font-family:Georgia,serif}
+.div summary .cnt{font-size:12.5px;color:var(--crimson);font-weight:700;background:var(--gold-soft);border-radius:999px;padding:3px 9px}
+.div summary .chev{transition:transform .2s;color:var(--muted)}
+.div[open] summary .chev{transform:rotate(90deg)}
+.clist a{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.clist a .nm{font-weight:600}
+.clist a .sub{font-size:12.5px;color:var(--muted)}
+.clist a .go{margin-left:auto;color:var(--muted)}
+.empty{padding:12px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.back{display:inline-flex;align-items:center;gap:4px;font-weight:600;text-decoration:none;margin-bottom:10px;font-size:14.5px;background:none;border:0;color:var(--crimson);padding:0;cursor:pointer}
+.chead{text-align:center;padding:22px 16px 18px;background:linear-gradient(135deg,var(--crimson),var(--crimson-2));color:#fff;border-radius:20px;margin-bottom:14px}
+.chead .badge{display:inline-block;background:#fff;color:var(--accent);font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 11px;margin-bottom:10px}
+.chead h1{font-family:Georgia,serif;font-size:24px;margin:0 0 6px;line-height:1.2}
+.chead .loc{opacity:.85;font-size:14px}
+.chead .cphoto{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #fff;margin-bottom:10px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fact{background:#f7f5fb;border-radius:12px;padding:10px 12px}
+.fact .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.fact .v{font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--crimson);color:#fff;border:0;border-radius:12px;padding:12px 16px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--crimson);border:1.5px solid var(--crimson)}
+.btn.full{width:100%}
+.row{display:flex;gap:10px}
+.exec{display:flex;align-items:center;gap:12px;padding:10px 0}
+.pfilter{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font-size:16px;margin-bottom:6px;outline:none;background:#f7f5fb}
+.pfilter:focus{border-color:var(--gold)}
+.pexec + .pexec .exec{border-top:1px solid var(--line)}
+.exec + .exec{border-top:1px solid var(--line)}
+.exec .r{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.exec .n{font-weight:600}
+.exec a.tel{margin-left:auto;font-size:13px;font-weight:700;text-decoration:none}
+.grp{font-size:13px;font-weight:800;color:var(--accent);margin:6px 0 2px;letter-spacing:.04em}
+details.more summary{cursor:pointer;font-weight:600;color:var(--crimson);padding:6px 0}
+.ach{padding:10px 0;display:flex;gap:12px}
+.ach + .ach{border-top:1px solid var(--line)}
+.yr{flex:none;width:52px;text-align:center;font-family:Georgia,serif;font-weight:700;color:var(--crimson)}
+.ev{display:flex;gap:12px;align-items:flex-start}
+.ev + .ev{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.date{flex:none;width:56px;text-align:center;background:var(--crimson);color:#fff;border-radius:12px;padding:6px 0}
+.date b{display:block;font-size:22px;line-height:1.1;font-family:Georgia,serif}
+.date span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#d9cdf0}
+.hist{padding:10px 0;display:flex;justify-content:space-between;gap:10px}
+.hist + .hist{border-top:1px solid var(--line)}
+.hist .y{color:var(--muted);font-size:13.5px;text-align:right;flex:none}
+.tag{display:inline-block;font-size:11px;font-weight:800;color:#2a6b2a;background:#e5f3e5;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.rhead{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:16px 2px 8px}
+.res a.ritem{display:flex;gap:12px;align-items:center;background:#fff;border-radius:14px;box-shadow:var(--shadow);border:1px solid var(--line);padding:12px 14px;margin-bottom:8px;text-decoration:none;color:var(--ink)}
+.notice{background:var(--gold-soft);border-radius:12px;padding:10px 12px;font-size:13.5px;margin-bottom:12px}
+body.home header.top{display:none}
+body.home main{padding:0;max-width:none}
+header.top .search{display:none}
+body.show-search header.top .search{display:block}
+.splash{position:fixed;inset:0;isolation:isolate;padding:env(safe-area-inset-top) 0 calc(64px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;align-items:center;background:#16040a;overflow:hidden}
+.splash .bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(26px) brightness(.35) saturate(1.1)}
+.splash::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(47,24,86,.45),rgba(47,24,86,.8));z-index:1}
+.splash img,.splash .scap{z-index:2}
+.splash img{position:relative;width:100%;max-width:760px;max-height:68vh;object-fit:contain;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.splash .scap{position:relative;margin-top:22px;padding:0 20px;text-align:center;font-family:Georgia,serif;color:#fff;font-weight:700;letter-spacing:.1em;font-size:clamp(18px,5.4vw,28px);line-height:1.35;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.splash .scap::after{content:"";display:block;width:64px;height:2px;background:#d14a64;margin:14px auto 0;opacity:.75}
+body.music main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+.aihead{text-align:center;padding:16px 14px;background:linear-gradient(135deg,var(--crimson),var(--crimson-2));color:#fff;border-radius:18px;margin-bottom:14px}
+.aihead .n{font-family:Georgia,serif;font-size:20px;color:#fff;font-weight:700}
+.aihead .s{font-size:13px;opacity:.85;margin-top:2px}
+.msg{max-width:88%;padding:10px 13px;border-radius:16px;margin:8px 0;white-space:pre-wrap;word-wrap:break-word;font-size:15.5px}
+.msg.u{margin-left:auto;background:var(--crimson);color:#fff;border-bottom-right-radius:5px}
+.msg.a{background:#f7f5fb;border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg.e{background:var(--gold-soft);font-size:14px}
+.typing{display:inline-flex;gap:4px}.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:b 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,60%,100%{opacity:.3}30%{opacity:1}}
+.aibar{position:fixed;left:0;right:0;bottom:var(--navh,62px);z-index:19;background:var(--bg);border-top:1px solid var(--line);padding:8px 12px}
+.aibar form{display:flex;gap:8px;max-width:760px;margin:0 auto}
+.aibar textarea{flex:1;resize:none;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;font:16px/1.35 inherit;font-family:inherit;max-height:120px;outline:none;background:#fff}
+.aibar textarea:focus{border-color:var(--gold)}
+.aibar button{border:0;background:var(--crimson);color:#fff;border-radius:14px;padding:0 16px;font-weight:700;font-size:15px;cursor:pointer}
+.aibar button:disabled{opacity:.45}
+.aibar .left{max-width:760px;margin:4px auto 0;font-size:12px;color:var(--muted);text-align:center}
+.starters{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.starters button{border:1px solid #ddd3ee;background:#f7f5fb;border-radius:999px;padding:8px 12px;font-size:13.5px;color:var(--crimson);font-weight:600;cursor:pointer;text-align:left}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
+.loading{text-align:center;padding:40px 0;color:var(--muted)}
+p{margin:.3em 0 .6em}
+.pre{white-space:pre-line}
+#intro{position:fixed;inset:0;z-index:100;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s ease}
+#intro.out{opacity:0;pointer-events:none}
+#intro .ilogo{width:min(70vw,320px);height:auto;overflow:visible}
+#intro .c1,#intro .c2,#intro .ul{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .9s cubic-bezier(.6,0,.3,1) forwards}
+#intro .c2{animation-delay:.25s}
+#intro .fig{opacity:0;transform-box:fill-box;transform-origin:50% 100%;animation:rise .7s cubic-bezier(.2,.8,.3,1.2) .55s forwards}
+#intro .ncf{opacity:0;animation:slide .6s ease-out 1.05s forwards}
+#intro .ul{animation-duration:.5s;animation-delay:1.4s}
+#intro .iname{margin-top:22px;width:min(84vw,360px);text-align:center;font-family:Georgia,serif;font-weight:700;color:#7a1020;font-size:clamp(17px,5vw,22px);line-height:1.35;letter-spacing:.06em}
+#intro .credit{margin-top:18px;width:min(84vw,360px);text-align:right;font-size:14px;letter-spacing:.03em;color:#6f6266}
+#intro .credit b{color:#4a2a7f;font-weight:700}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes rise{from{opacity:0;transform:translateY(10px) scale(.85)}to{opacity:1;transform:none}}
+@keyframes slide{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#intro *{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+</head>
+<body>
+<div id="intro" onclick="hideIntro()">
+  <svg class="ilogo" viewBox="0 0 200 140" role="img" aria-label="CNCF">
+    <g fill="none" stroke="#4a2a7f" stroke-linecap="round">
+      <path class="c1" pathLength="1" d="M98.8,26.2 A52,62 0 1,0 98.8,113.8" stroke-width="8"/>
+      <path class="c2" pathLength="1" d="M91.7,32.6 A42,51 0 1,0 91.7,107.4" stroke-width="3"/>
+    </g>
+    <g class="fig" stroke="#4a2a7f" stroke-width="2.6" stroke-linejoin="round">
+      <path fill="#fff" d="M51,53 L22,56 Q17,61 22,67 L46,66 L39,113 L83,113 L75,66 L93,59 L104,45 L108,41 L104,38 L98,44 L85,53 L69,53 Z"/>
+      <ellipse cx="60" cy="41" rx="7.5" ry="10.5" fill="#fff"/>
+      <circle cx="110" cy="37" r="4.5" fill="#fff"/>
+      <path fill="none" d="M50,74 L47,110 M57,72 L56,110 M64,72 L65,110 M71,74 L74,110"/>
+    </g>
+    <text class="ncf" x="97" y="104" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="36" fill="#4a2a7f" letter-spacing="-1">NCF</text>
+    <path class="ul" pathLength="1" d="M98,111 H186" stroke="#4a2a7f" stroke-width="3"/>
+  </svg>
+  <div class="iname">BROTHERHOOD OF THE CROSS AND STAR CHOIRS</div>
+  <div class="credit">App built by <b>Iniobong Obot</b></div>
+</div>
+<header class="top">
+  <div class="brand">
+    <div class="cncf"><svg viewBox="0 0 200 140" role="img" aria-label="CNCF"><g fill="none" stroke="#4a2a7f" stroke-linecap="round"><path d="M98.8,26.2 A52,62 0 1,0 98.8,113.8" stroke-width="8"/><path d="M91.7,32.6 A42,51 0 1,0 91.7,107.4" stroke-width="3"/></g><g stroke="#4a2a7f" stroke-width="2.6" stroke-linejoin="round"><path fill="#fff" d="M51,53 L22,56 Q17,61 22,67 L46,66 L39,113 L83,113 L75,66 L93,59 L104,45 L108,41 L104,38 L98,44 L85,53 L69,53 Z"/><ellipse cx="60" cy="41" rx="7.5" ry="10.5" fill="#fff"/><circle cx="110" cy="37" r="4.5" fill="#fff"/><path fill="none" d="M50,74 L47,110 M57,72 L56,110 M64,72 L65,110 M71,74 L74,110"/></g><text x="97" y="104" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="36" fill="#4a2a7f" letter-spacing="-1">NCF</text><path d="M98,111 H186" stroke="#4a2a7f" stroke-width="3"/></svg></div>
+    <div>
+      <div class="t1" id="appT1">Brotherhood of the Cross and Star</div>
+      <div class="t2" id="appT2">CHOIRS</div>
+    </div>
+  </div>
+  <div class="search">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Search choirs, leaders, offices…" autocomplete="off" enterkeyhint="search">
+    <button class="clr" id="clr" aria-label="Clear search">×</button>
+  </div>
+</header>
+
+<main id="view"><div class="loading">Loading…</div></main>
+
+<nav class="tabs">
+  <a href="#home" data-t="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a href="#fellowship" data-t="fellowship"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.9 0 5 2 5 5"/></svg>Intl Executive</a>
+  <a href="#choirs" data-t="choirs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Choirs</a>
+  <a href="#events" data-t="events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Events</a>
+  <a href="#music" data-t="music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V6l9-2v10"/><circle cx="6.5" cy="17" r="2.5"/><circle cx="15.5" cy="14" r="2.5"/><path d="M19.5 2.5v3M18 4h3"/></svg>Music AI</a>
+</nav>
+
+<script>
+function hideIntro(){const el=document.getElementById("intro");if(!el||el.classList.contains("out"))return;el.classList.add("out");setTimeout(()=>el.remove(),650);}
+setTimeout(hideIntro,3500);
+/* ============ SETTINGS ============
+   After you "Publish to web" the Google Sheet, paste the long code from the
+   published link here (the part that starts with 2PACX-). */
+const PUB_ID = "";
+/* Music AI: address of the Cloudflare Worker, and questions allowed per phone per day */
+const AI_URL = "https://bcs-music-ai.iniobongobot961.workers.dev";
+const AI_DAILY_LIMIT = 10;
+const GIDS = { choirs: 8, execs: 9, achievements: 2, events: 3, fellowship: 6, lists: 4, settings: 7 };
+
+/* Built-in copy of the data, used until the Sheet is published (and if offline with nothing saved). */
+const FALLBACK = {
+  settings: [["Setting","Value"],["App Name","BROTHERHOOD OF THE CROSS AND STAR CHOIRS"],["Welcome Image","choirmaster.jpg"],["Welcome Caption","THE CHOIRMASTER OF ALL CHOIRMASTERS"],["Fellowship Name","CHRIST NATURAL CHORISTERS FELLOWSHIP"],["Fellowship Short Name","CNCF"]],
+  lists: [["Divisions"],["The Prestigious King's Division"],["Diamond Division"],["Super Premier Division"],["Premier Division"],["Basic Division"],["Senior Sabbath Division"],["Junior Sabbath Division"]],
+  fellowship: [["Section","Order","Office","Name","Photo","From","To","Current"],
+    ["Leadership","1","International Coordinator","PCS Chinendu Osondu","","","","Yes"],
+    ["Leadership","2","Choirmaster General","HG Isaac Loveday","","","","Yes"],
+    ["Leadership","3","International Chairman","HG Maduekwe","","","","Yes"],
+    ["Leadership","4","International Secretary","To be added","","","","Yes"]],
+  choirs: [["id","name","area","zone","state","country","division","strength","about","history","founded","venue","rehearsal","location","maps","photo","contact","updated","keywords"],
+    ["CH0001","21 Mbak Road Bethel Choir","Uyo","Zone 1","Akwa Ibom State","Nigeria","Super Premier Division","","","","","","","","","","","2026-11-28","21 Mbak Road, Mbak Road Bethel"]],
+  execs: [["id","choir","group","role","name","term","current","phone","order"],
+    ["CH0001","","Choir Executive","Choirmaster","Bro Iniobong Obot","","Yes","","1"],
+    ["CH0001","","Choir Executive","Assistant Choirmaster","Bro John Ekott","","Yes","","2"],
+    ["CH0001","","Choir Executive","Chairman","Bro Nsikak Anderson","","Yes","","3"],
+    ["CH0001","","Choir Executive","Secretary","Bro Jesse Obot","","Yes","","4"],
+    ["CH0001","","Choir Executive","Mother","Sis Prosper Akpan","","Yes","","5"],
+    ["CH0001","","Bethel Leadership","Bethel Admin","To be added","","Yes","","6"],
+    ["CH0001","","Bethel Leadership","Bethel Priest","To be added","","Yes","","7"]],
+  achievements: [["id"]],
+  events: [["id"]]
+};
+
+/* ============ DATA ============ */
+const D = {};
+const NOT_RECORDED = "Not recorded";
+
+function parseCSV(t){
+  const rows=[];let row=[],f="",q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){ if(c=='"'){ if(t[i+1]=='"'){f+='"';i++;} else q=false; } else f+=c; }
+    else if(c=='"') q=true;
+    else if(c==','){row.push(f);f="";}
+    else if(c=='\n'){row.push(f);rows.push(row);row=[];f="";}
+    else if(c!='\r') f+=c;
+  }
+  if(f!==""||row.length){row.push(f);rows.push(row);}
+  return rows;
+}
+const urlFor = gid => `https://docs.google.com/spreadsheets/d/e/${PUB_ID}/pub?gid=${gid}&single=true&output=csv`;
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+
+async function getTable(key){
+  if(!PUB_ID) return FALLBACK[key]||[[]];
+  try{
+    const r = await fetch(urlFor(GIDS[key]) + "&t=" + Date.now());
+    if(!r.ok) throw 0;
+    const txt = await r.text();
+    if(/^\s*</.test(txt)) throw 0;
+    store("bcs_"+key, txt);
+    return parseCSV(txt);
+  }catch(e){
+    const saved = load("bcs_"+key);
+    return saved ? parseCSV(saved) : (FALLBACK[key]||[[]]);
+  }
+}
+const v = x => (x==null?"":String(x)).trim();
+const yes = x => /^y(es)?$/i.test(v(x));
+
+async function loadAll(){
+  const keys=Object.keys(GIDS);
+  const t = await Promise.all(keys.map(getTable));
+  const T={}; keys.forEach((k,i)=>T[k]=(t[i]||[]).slice(1));
+  const S={}; T.settings.forEach(r=>{ if(v(r[0])) S[v(r[0]).toLowerCase()]=v(r[1]); });
+  D.settings={
+    appName:S["app name"]||"BROTHERHOOD OF THE CROSS AND STAR CHOIRS",
+    heroImg:S["welcome image"]||"choirmaster.jpg",
+    heroCap:S["welcome caption"]||"THE CHOIRMASTER OF ALL CHOIRMASTERS",
+    fName:S["fellowship name"]||"CHRIST NATURAL CHORISTERS FELLOWSHIP",
+    fShort:S["fellowship short name"]||"CNCF"
+  };
+  D.divisions = T.lists.map(r=>v(r[0])).filter(Boolean);
+  D.choirs = T.choirs.filter(r=>v(r[0])&&v(r[1])).map(r=>({
+    id:v(r[0]),name:v(r[1]),area:v(r[2]),zone:v(r[3]),state:v(r[4]),country:v(r[5]),division:v(r[6]),
+    strength:v(r[7]),about:v(r[8]),history:v(r[9]),founded:v(r[10]),venue:v(r[11]),rehearsal:v(r[12]),
+    location:v(r[13]),maps:v(r[14]),photo:v(r[15]),contact:v(r[16]),updated:v(r[17]),keywords:v(r[18])
+  })).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+  D.byId = Object.fromEntries(D.choirs.map(c=>[c.id,c]));
+  D.execs = T.execs.filter(r=>v(r[0])&&v(r[4])).map(r=>({
+    id:v(r[0]),group:v(r[2])||"Choir Executive",role:v(r[3]),name:v(r[4]),term:v(r[5]),current:v(r[6])?yes(r[6]):true,phone:v(r[7]),order:parseFloat(r[8])||999
+  }));
+  D.ach = T.achievements.filter(r=>v(r[0])&&(v(r[3])||v(r[6]))).map(r=>({
+    id:v(r[0]),year:v(r[2]),comp:v(r[3]),level:v(r[4]),division:v(r[5]),pos:v(r[6]),details:v(r[7]),photo:v(r[8])
+  }));
+  D.events = T.events.filter(r=>v(r[2])&&/^approved$/i.test(v(r[9]))).map(r=>({
+    id:v(r[0]),title:v(r[2]),date:v(r[3]),time:v(r[4]),venue:v(r[5]),maps:v(r[6]),details:v(r[7]),poster:v(r[8])
+  }));
+  D.fellow = T.fellowship.filter(r=>v(r[2])||v(r[3])).map(r=>({
+    section:v(r[0])||"Leadership",order:parseFloat(r[1])||999,office:v(r[2]),name:v(r[3]),photo:v(r[4]),
+    from:v(r[5]),to:v(r[6]),current:yes(r[7])
+  }));
+  // header title
+  const nm=D.settings.appName, m=nm.match(/^(.*?)\s+(CHOIRS?)$/i);
+  document.getElementById("appT1").textContent = m?m[1]:nm;
+  document.getElementById("appT2").textContent = m?m[2].toUpperCase():"";
+  document.title = titleCase(nm);
+}
+
+/* ============ HELPERS ============ */
+const esc = s => v(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const titleCase = s => v(s).toLowerCase().replace(/\b([a-z])/g,(m,c)=>c.toUpperCase()).replace(/'S\b/g,"'s");
+const initials = n => /^to be added$/i.test(v(n))?"?":v(n).replace(/^(bro|sis|hg|pcs|rev|dr|mr|mrs|elder|ev|apostle|pastor)\.?\s+/i,"").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join("")||"•";
+function imgUrl(u){u=v(u); if(!u) return "";
+  const m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/); if(m) return "https://lh3.googleusercontent.com/d/"+m[1];
+  return u;}
+function avatar(name,photo,cls="av"){
+  const u=imgUrl(photo);
+  return u?`<img class="${cls}" src="${esc(u)}" alt="${esc(name)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;${cls}&quot;>${esc(initials(name))}</div>'">`
+          :`<div class="${cls}">${esc(initials(name))}</div>`;
+}
+function years(f,t,current){
+  f=v(f); t=v(t);
+  if(current) return f?`Since ${esc(f)}`:"";
+  if(!f&&!t) return NOT_RECORDED;
+  return `${esc(f||NOT_RECORDED)} – ${esc(t||NOT_RECORDED)}`;
+}
+const slug = s => encodeURIComponent(v(s));
+function mapsLink(maps,loc,extra){
+  if(v(maps)) return v(maps);
+  const q=[loc,extra].map(v).filter(Boolean).join(", ");
+  return q?"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q):"";
+}
+function divRank(d){const i=D.divisions.findIndex(x=>x.toLowerCase()===v(d).toLowerCase());return i<0?999:i;}
+function fmtDate(s){const d=parseDate(s);return d?d.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short",year:"numeric"}):esc(s);}
+function parseDate(s){s=v(s);if(!s)return null;let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return new Date(+m[1],m[2]-1,+m[3]);
+  m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(m)return new Date(+m[3],m[2]-1,+m[1]);const d=new Date(s);return isNaN(d)?null:d;}
+function upcoming(list){const t=new Date();t.setHours(0,0,0,0);
+  return list.filter(e=>{const d=parseDate(e.date);return !d||d>=t;}).sort((a,b)=>(parseDate(a.date)||9e15)-(parseDate(b.date)||9e15));}
+function evHTML(e,showChoir=true){
+  const d=parseDate(e.date), c=D.byId[e.id];
+  const ml=mapsLink(e.maps,e.venue);
+  return `<div class="ev"><div class="date">${d?`<b>${d.getDate()}</b><span>${d.toLocaleDateString(undefined,{month:"short"})}</span>`:"<b>?</b><span>TBA</span>"}</div>
+   <div style="flex:1;min-width:0"><div style="font-weight:700">${esc(e.title)}</div>
+   ${showChoir&&c?`<a class="small" href="#choir/${slug(c.id)}">${esc(c.name)}</a>`:""}
+   <div class="small muted">${d?fmtDate(e.date):""}${e.time?" · "+esc(e.time):""}${e.venue?"<br>"+esc(e.venue):""}</div>
+   ${e.details?`<p class="small pre">${esc(e.details)}</p>`:""}
+   <div class="row" style="margin-top:6px">${ml?`<a class="link" href="${esc(ml)}" target="_blank" rel="noopener">📍 Directions</a>`:""}${e.poster?`<a class="link" href="${esc(imgUrl(e.poster))}" target="_blank" rel="noopener">🖼 Flyer</a>`:""}</div></div></div>`;
+}
+const offices = () => { const seen=new Map(); D.fellow.filter(f=>f.section.toLowerCase()!=="panel of judges").sort((a,b)=>a.order-b.order).forEach(f=>{const k=f.office.toLowerCase();if(f.office&&!seen.has(k))seen.set(k,f.office)}); return [...seen.values()]; };
+
+/* ============ VIEWS ============ */
+const V = document.getElementById("view");
+
+function viewHome(){
+  const s=D.settings, u=esc(imgUrl(s.heroImg));
+  return `<div class="splash"><div class="bg" style="background-image:url('${u}')"></div>
+    <img src="${u}" alt="${esc(s.heroCap)}">${s.heroCap?`<div class="scap">${esc(s.heroCap)}</div>`:""}</div>`;
+}
+
+function viewFellowship(){
+  const s=D.settings;
+  const lead=D.fellow.filter(f=>f.section.toLowerCase()!=="panel of judges"&&f.current).sort((a,b)=>a.order-b.order);
+  const judges=D.fellow.filter(f=>f.section.toLowerCase()==="panel of judges"&&f.current).sort((a,b)=>a.order-b.order);
+  const offs=offices();
+  const pastCount=o=>D.fellow.filter(f=>f.office.toLowerCase()===o.toLowerCase()&&!f.current).length;
+  return `<div class="fhead"><div class="s">THE FELLOWSHIP</div><div class="n">${esc(s.fName)}</div><div class="s" style="margin-top:4px">(${esc(s.fShort)})</div></div>
+  <h2 class="sec">International Leadership</h2>
+  <div class="card">${lead.length?lead.map(f=>`<div class="leader">${avatar(f.name,f.photo)}<div style="min-width:0">
+     <div class="office">${esc(f.office)}</div><div class="pname">${esc(f.name)}</div>
+     ${f.from?`<div class="small muted">${years(f.from,f.to,true)}</div>`:""}
+     <a class="link" href="#office/${slug(f.office)}">Past holders ›</a></div></div>`).join(""):`<p class="muted">Leaders will be added soon.</p>`}</div>
+  <h2 class="sec">International Panel of Judges</h2>
+  <div class="card">${judges.length?judges.map(f=>`<div class="leader">${avatar(f.name,f.photo,"av sm")}<div><div class="office">${esc(f.office||"Judge")}</div><div class="pname" style="font-size:16px">${esc(f.name)}</div></div></div>`).join(""):`<p class="muted">Members and designations will be added soon.</p>`}
+   ${D.fellow.some(f=>f.section.toLowerCase()==="panel of judges"&&!f.current)?`<a class="link" href="#office/${slug("panel of judges")}">Past judges ›</a>`:""}</div>
+  <h2 class="sec">Past Office Holders</h2>
+  <div class="card"><p class="small muted">Tap an office to see its past holders. You can also use the search on the <a href="#choirs">Choirs</a> page, e.g. <i>“past Choirmaster Generals”</i>.</p>
+   <div class="chips">${offs.map(o=>`<a class="chip" href="#office/${slug(o)}">${esc(o)}${pastCount(o)?` (${pastCount(o)})`:""}</a>`).join("")}
+   <a class="chip" href="#office/${slug("panel of judges")}">Panel of Judges</a></div></div>`;
+}
+
+function officeHolders(office){
+  const isJ=office.toLowerCase()==="panel of judges";
+  const all=D.fellow.filter(f=>isJ?f.section.toLowerCase()==="panel of judges":f.office.toLowerCase()===office.toLowerCase());
+  const cur=all.filter(f=>f.current).sort((a,b)=>a.order-b.order);
+  const past=all.filter(f=>!f.current).sort((a,b)=>(parseInt(b.to||b.from)||-1)-(parseInt(a.to||a.from)||-1));
+  return {cur,past,title:isJ?"International Panel of Judges":(all[0]?all[0].office:office)};
+}
+function holdersHTML(office,onlyPast){
+  const {cur,past,title}=officeHolders(office);
+  let h=`<div class="card"><div class="office" style="margin-bottom:6px">${esc(title)}</div>`;
+  if(!onlyPast&&cur.length) h+=cur.map(f=>`<div class="hist"><div><b>${esc(f.name)}</b><span class="tag">Current</span></div><div class="y">${years(f.from,f.to,true)}</div></div>`).join("");
+  h+= past.length?past.map(f=>`<div class="hist"><div><b>${esc(f.name)}</b>${f.office&&title==="International Panel of Judges"?`<div class="small muted">${esc(f.office)}</div>`:""}</div><div class="y">${years(f.from,f.to,false)}</div></div>`).join("")
+     :`<p class="small muted" style="margin-top:6px">Past holders have not been added yet.</p>`;
+  return h+"</div>";
+}
+function viewOffice(o){
+  const {title}=officeHolders(o);
+  return `<button class="back" onclick="history.length>1?history.back():location.hash='#fellowship'">‹ Back</button>
+  <h2 class="sec">${esc(title)}</h2><p class="small muted">Current and past holders, most recent first.</p>${holdersHTML(o,false)}`;
+}
+
+function viewChoirs(){
+  const groups=new Map(D.divisions.map(d=>[d.toLowerCase(),{name:d,list:[]}]));
+  const other={name:"Other / Division not set",list:[]};
+  D.choirs.forEach(c=>{const g=groups.get(c.division.toLowerCase());(g||other).list.push(c);});
+  const arr=[...groups.values()]; if(other.list.length) arr.push(other);
+  const openSaved=(()=>{try{return JSON.parse(sessionStorage.getItem("bcs_open")||"[]")}catch(e){return[]}})();
+  return `<h2 class="sec">Choirs by Division</h2><p class="small muted" style="margin:0 2px 12px">${D.choirs.length} choir${D.choirs.length===1?"":"s"}. Tap a division to see its choirs, or use the search bar.</p>
+  ${arr.map((g,i)=>`<details class="div" data-d="${esc(g.name)}" ${openSaved.includes(g.name)?"open":""}><summary><span class="rank">${g===other?"–":i+1}</span><span class="dn">${esc(g.name)}</span><span class="cnt">${g.list.length}</span><span class="chev">›</span></summary>
+   <div class="clist">${g.list.length?g.list.map(choirRow).join(""):`<div class="empty">No choirs added yet.</div>`}</div></details>`).join("")}`;
+}
+function choirRow(c){
+  const sub=[c.area,c.zone,c.state].filter(Boolean).join(" · ");
+  return `<a href="#choir/${slug(c.id)}"><div style="min-width:0"><div class="nm">${esc(c.name)}</div>${sub?`<div class="sub">${esc(sub)}</div>`:""}</div><span class="go">›</span></a>`;
+}
+
+function viewChoir(id){
+  const c=D.byId[id]; if(!c) return `<button class="back" onclick="location.hash='#choirs'">‹ Choirs</button><div class="card">Choir not found.</div>`;
+  const ex=D.execs.filter(e=>e.id===id).sort((a,b)=>a.order-b.order);
+  const cur=ex.filter(e=>e.current), past=ex.filter(e=>!e.current);
+  const groupsOrder=[...new Set(cur.map(e=>e.group))];
+  const ach=D.ach.filter(a=>a.id===id).sort((a,b)=>(parseInt(b.year)||0)-(parseInt(a.year)||0));
+  const evs=upcoming(D.events.filter(e=>e.id===id));
+  const ml=mapsLink(c.maps,c.location||c.venue,[c.area,c.state,c.country].filter(Boolean).join(", "));
+  const loc=[c.area,c.zone,c.state,c.country].filter(Boolean).join(" · ");
+  const facts=[["Division",c.division],["Approx. strength",c.strength],["Founded",c.founded],["Rehearsal venue",c.venue],["Rehearsals",c.rehearsal]].filter(f=>f[1]);
+  const execRow=e=>`<div class="exec">${avatar(e.name,"","av sm")}<div style="min-width:0"><div class="r">${esc(e.role)}</div><div class="n">${esc(e.name)}</div>${e.term?`<div class="small muted">${esc(e.term)}</div>`:""}</div>${e.phone?`<a class="tel" href="tel:${esc(e.phone.replace(/[^\d+]/g,""))}">📞 Call</a>`:""}</div>`;
+  return `<button class="back" onclick="history.length>1?history.back():location.hash='#choirs'">‹ Back</button>
+  <div class="chead">${c.photo?`<img class="cphoto" src="${esc(imgUrl(c.photo))}" alt="">`:""}
+    ${c.division?`<div class="badge">${esc(c.division)}</div>`:""}<h1>${esc(c.name)}</h1><div class="loc">${esc(loc)}</div></div>
+  ${c.about?`<div class="card"><h2 class="sec" style="margin-top:0">About the Choir</h2><p class="pre">${esc(c.about)}</p></div>`:""}
+  ${facts.length?`<div class="card"><div class="facts">${facts.map(f=>`<div class="fact"><div class="k">${esc(f[0])}</div><div class="v">${esc(f[1])}</div></div>`).join("")}</div></div>`:""}
+  <div class="card"><h2 class="sec" style="margin-top:0">Location</h2>
+    ${c.location?`<p>${esc(c.location)}</p>`:""}
+    ${v(c.maps)?`<a class="btn full" href="${esc(ml)}" target="_blank" rel="noopener">📍 Get directions</a>`
+      :ml&&c.location?`<a class="btn full" href="${esc(ml)}" target="_blank" rel="noopener">📍 Find on map</a>`
+      :`<p class="small muted">Map location coming soon.</p>`}</div>
+  <div class="card"><h2 class="sec" style="margin-top:0">Executives</h2>
+    ${cur.length?groupsOrder.map(g=>`${groupsOrder.length>1?`<div class="grp">${esc(g==="Choir Executive"?"Choir Executives":g)}</div>`:""}${cur.filter(e=>e.group===g).map(execRow).join("")}`).join(""):`<p class="small muted">Executives will be added soon.</p>`}
+</div>
+  <div class="card"><h2 class="sec" style="margin-top:0">Past Executives</h2>
+    ${past.length?`<input class="pfilter" type="search" placeholder="Search by name, role or year" oninput="filterPast(this)" autocomplete="off">
+      <div class="plist">${past.sort((a,b)=>termYear(b.term)-termYear(a.term)).map(e=>`<div class="pexec" data-s="${esc(norm([e.name,e.role,e.term].join(" ")))}">${execRow({...e,term:e.term||NOT_RECORDED})}</div>`).join("")}</div>
+      <p class="small muted pnone" style="display:none">No past executive matches that.</p>`
+    :`<p class="small muted">Past executives will be added soon.</p>`}</div>
+  ${c.history?`<div class="card"><h2 class="sec" style="margin-top:0">History</h2><p class="pre">${esc(c.history)}</p></div>`:""}
+  <div class="card"><h2 class="sec" style="margin-top:0">Achievements & Competition Records</h2>
+    ${ach.length?ach.map(a=>`<div class="ach"><div class="yr">${esc(a.year||"—")}</div><div><div style="font-weight:700">${esc(a.pos)}${a.pos&&a.comp?" — ":""}${esc(a.comp)}</div>
+      <div class="small muted">${[a.level,a.division].filter(Boolean).map(esc).join(" · ")}</div>${a.details?`<p class="small pre">${esc(a.details)}</p>`:""}</div></div>`).join(""):`<p class="small muted">Records will be added soon.</p>`}</div>
+  <div class="card"><h2 class="sec" style="margin-top:0">Upcoming Choir Events</h2>${evs.length?evs.map(e=>evHTML(e,false)).join(""):`<p class="small muted">No upcoming choir events.</p>`}</div>
+  ${c.contact?`<div class="card"><h2 class="sec" style="margin-top:0">Contact</h2><p>${esc(c.contact)}</p></div>`:""}
+  <button class="btn ghost full" onclick="shareChoir('${esc(c.id)}')">Share this choir</button>
+  ${c.updated?`<p class="foot">Last updated ${esc(c.updated)}</p>`:""}`;
+}
+function plural(r){r=v(r);return /man$/i.test(r)?r.slice(0,-3)+"men":/[^aeiou]y$/i.test(r)?r.slice(0,-1)+"ies":/s$/i.test(r)?r:r+"s";}
+function termYear(t){const m=v(t).match(/(\d{4})(?!.*\d{4})/)||v(t).match(/(\d{4})/);return m?+m[1]:-1;}
+function filterPast(inp){const ws=norm(inp.value).split(" ").filter(Boolean).map(sing);const box=inp.parentNode;let n=0;
+  box.querySelectorAll(".pexec").forEach(r=>{const ok=ws.every(w=>r.dataset.s.split(" ").some(x=>sing(x).startsWith(w)));r.style.display=ok?"":"none";if(ok)n++;});
+  box.querySelector(".pnone").style.display=n?"none":"block";}
+function shareChoir(id){
+  const c=D.byId[id]; const url=location.href.split("#")[0]+"#choir/"+encodeURIComponent(id);
+  const text=c.name+" — "+(c.division||"")+"\n"+[c.area,c.state].filter(Boolean).join(", ");
+  if(navigator.share) navigator.share({title:c.name,text,url}).catch(()=>{});
+  else if(navigator.clipboard) navigator.clipboard.writeText(text+"\n"+url).then(()=>alertLite("Link copied"));
+}
+function alertLite(t){const d=document.createElement("div");d.textContent=t;d.style.cssText="position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:10px;z-index:99;font-size:14px";document.body.appendChild(d);setTimeout(()=>d.remove(),1800);}
+
+function viewEvents(){
+  const up=upcoming(D.events.filter(e=>!e.id||!D.byId[e.id]));
+  return `<h2 class="sec">Upcoming Events</h2>${up.length?`<div class="card">${up.map(e=>evHTML(e)).join("")}</div>`:`<div class="card"><p class="muted">No upcoming events yet. Check back soon.</p></div>`}`;
+}
+
+/* ============ MUSIC AI ============ */
+let CHAT=(()=>{try{return JSON.parse(sessionStorage.getItem("bcs_chat")||"[]")}catch(e){return[]}})();
+let aiBusy=false;
+const todayKey=()=>"bcs_ai_"+new Date().toISOString().slice(0,10);
+function aiUsed(){try{return +(localStorage.getItem(todayKey())||0)}catch(e){return 0}}
+function aiAddUse(){try{localStorage.setItem(todayKey(),aiUsed()+1)}catch(e){}}
+const aiLeft=()=>Math.max(0,AI_DAILY_LIMIT-aiUsed());
+function saveChat(){try{sessionStorage.setItem("bcs_chat",JSON.stringify(CHAT.slice(-30)))}catch(e){}}
+function aiContext(){
+  const lead=D.fellow.filter(f=>f.current&&f.section.toLowerCase()!=="panel of judges").map(f=>f.office+": "+f.name).join("; ");
+  return `Fellowship: ${D.settings.fName} (${D.settings.fShort}). Leaders: ${lead}. Choir divisions from highest: ${D.divisions.join(", ")}. Number of choirs listed in the app: ${D.choirs.length}.`;
+}
+function viewMusic(){
+  const starters=["Explain tonic sol-fa for a beginner","Give me a 10-minute choir warm-up","How do I teach a new song to my choir?","What is the difference between 6/8 and 3/4?","How can my choir blend better?","Write d r m f s in staff notation, key of G"];
+  return `<div class="aihead"><div class="n">Music AI</div><div class="s">Your choir and music assistant: theory, sol-fa, harmony, voice and rehearsals</div></div>
+  <div id="chat">${CHAT.length?CHAT.map(m=>`<div class="msg ${m.role==="user"?"u":"a"}">${esc(m.content)}</div>`).join(""):
+    `<div class="card"><p style="margin-top:0">Ask anything about music or choirs. Try one of these:</p><div class="starters">${starters.map(t=>`<button type="button" onclick="askAI(this.textContent)">${esc(t)}</button>`).join("")}</div>
+     <p class="small muted" style="margin-bottom:0">AI can make mistakes. Check important details with your choirmaster.</p></div>`}</div>
+  ${CHAT.length?`<p class="small" style="text-align:center"><a href="#music" onclick="CHAT=[];saveChat();setTimeout(render,0);return false">Start a new conversation</a></p>`:""}
+  <div class="aibar"><form onsubmit="event.preventDefault();askAI()"><textarea id="aiq" rows="1" placeholder="Ask a music question…" oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,120)+'px'" onkeydown="if(event.key==='Enter'&&!event.shiftKey&&window.innerWidth>700){event.preventDefault();askAI()}"></textarea>
+  <button id="aisend" ${aiLeft()?"":"disabled"}>Ask</button></form><div class="left" id="aileft">${aiLeft()?`${aiLeft()} of ${AI_DAILY_LIMIT} questions left today`:"You've used today's questions. Come back tomorrow."}</div></div>`;
+}
+async function askAI(text){
+  const box=document.getElementById("aiq"); const q=v(text||(box&&box.value));
+  if(!q||aiBusy) return;
+  if(!aiLeft()){alertLite("No questions left today");return;}
+  aiBusy=true; CHAT.push({role:"user",content:q}); saveChat(); render();
+  const chat=document.getElementById("chat");
+  chat.insertAdjacentHTML("beforeend",`<div class="msg a" id="typing"><span class="typing"><i></i><i></i><i></i></span></div>`);
+  document.getElementById("aisend").disabled=true; window.scrollTo(0,document.body.scrollHeight);
+  let answer="", err="";
+  try{
+    const r=await fetch(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:CHAT.slice(-8),context:aiContext()})});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok&&j.answer){answer=v(j.answer);aiAddUse();}
+    else err="The music assistant is resting right now. Please try again later.";
+  }catch(e){err="Couldn't reach the music assistant. Check your internet connection and try again.";}
+  aiBusy=false;
+  if(answer){CHAT.push({role:"assistant",content:answer});saveChat();}
+  render();
+  if(err) document.getElementById("chat").insertAdjacentHTML("beforeend",`<div class="msg e">${esc(err)}</div>`);
+  window.scrollTo(0,document.body.scrollHeight);
+}
+
+/* ============ SEARCH ============ */
+const STOP=new Set("names name of the all list show me who were was are is holder holders office offices past former previous ex current present now in for a an and to please give".split(" "));
+const norm=s=>v(s).toLowerCase().replace(/[^\p{L}\p{N}\s]/gu," ").replace(/\s+/g," ").trim();
+function sing(w){if(w==="chairmen")return"chairman";if(w.endsWith("ies")&&w.length>4)return w.slice(0,-3)+"y";if(w.endsWith("s")&&!w.endsWith("ss")&&w.length>3)return w.slice(0,-1);return w;}
+function viewSearch(raw){
+  const q=norm(raw); if(!q) return "";
+  const words=q.split(" ");
+  const wantPast=words.some(w=>["past","former","previous","ex"].includes(w));
+  const content=words.filter(w=>!STOP.has(w)).map(sing);
+  let out="";
+  // Offices
+  const offs=[...offices(),"Panel of Judges"];
+  const hits=offs.filter(o=>{const ow=norm(o).split(" ").map(sing);
+    if(!content.length) return false;
+    return content.every(w=>ow.some(x=>x.startsWith(w)))||(ow.length>1&&ow.every(x=>content.includes(x)));});
+  if(hits.length){
+    out+=`<div class="rhead">${wantPast?"Past office holders":"Offices"}</div>`+hits.map(o=>holdersHTML(o,wantPast)+`<a class="link" style="margin:-6px 0 12px 4px" href="#office/${slug(o)}">Open ${esc(o==="Panel of Judges"?"Panel of Judges":o)} history ›</a>`).join("");
+  }
+  // Past choir executives by role, e.g. "past chairmen of 21 mbak"
+  const roles=[...new Set(D.execs.map(e=>e.role).filter(Boolean))];
+  const roleHit=roles.filter(r=>{const rw=norm(r).split(" ").map(sing);return rw.every(x=>content.includes(x));}).sort((a,b)=>b.length-a.length);
+  if(wantPast&&roleHit.length){
+    const role=roleHit[0], rw=norm(role).split(" ").map(sing);
+    const rest=content.filter(w=>!rw.includes(w)&&!["choir","bethel"].includes(w));
+    const list=D.execs.filter(e=>!e.current&&e.role.toLowerCase()===role.toLowerCase()).filter(e=>{const c=D.byId[e.id];if(!c)return false;
+      const hay=norm([c.name,c.area,c.zone,c.state,c.keywords].join(" "));return rest.every(w=>hay.includes(w));})
+      .sort((a,b)=>termYear(b.term)-termYear(a.term));
+    out+=`<div class="rhead">Past ${esc(plural(role))}${rest.length?" — "+esc(rest.join(" ")):""}</div>`+(list.length?`<div class="res">${list.slice(0,60).map(e=>{const c=D.byId[e.id];return `<a class="ritem" href="#choir/${slug(c.id)}">${avatar(e.name,"","av sm")}<div><div style="font-weight:600">${esc(e.name)}</div><div class="small muted">${esc(c.name)} · ${esc(e.term||NOT_RECORDED)}</div></div></a>`}).join("")}</div>`
+      :`<div class="card"><p class="small muted">No past ${esc(plural(role))} recorded yet${rest.length?" for that choir":""}.</p></div>`);
+  }
+  // People (fellowship + executives)
+  const people=[];
+  if(q.length>=2){
+    D.fellow.forEach(f=>{if(norm(f.name).includes(q)) people.push({n:f.name,s:f.office+(f.current?"":" (past) "+years(f.from,f.to,false)),h:"#office/"+slug(f.section.toLowerCase()==="panel of judges"?"panel of judges":f.office)})});
+    D.execs.forEach(e=>{const c=D.byId[e.id];if(c&&norm(e.name).includes(q)) people.push({n:e.name,s:e.role+(e.current?"":" (past)")+" · "+c.name,h:"#choir/"+slug(c.id)})});
+  }
+  if(people.length) out+=`<div class="rhead">People</div><div class="res">${people.slice(0,30).map(p=>`<a class="ritem" href="${p.h}">${avatar(p.n,"","av sm")}<div><div style="font-weight:600">${esc(p.n)}</div><div class="small muted">${esc(p.s)}</div></div></a>`).join("")}</div>`;
+  // Choirs
+  const cw=words.filter(w=>!["choir","choirs","the","of"].includes(w));
+  const choirs=D.choirs.map(c=>{const hay=norm([c.name,c.area,c.zone,c.state,c.country,c.division,c.keywords,c.location].join(" "));
+      const nm=norm(c.name); if(!cw.length||!cw.every(w=>hay.includes(w))) return null;
+      return {c,score:(nm.startsWith(q)?0:nm.includes(q)?1:2)+divRank(c.division)/1000};}).filter(Boolean).sort((a,b)=>a.score-b.score);
+  if(choirs.length) out+=`<div class="rhead">Choirs (${choirs.length})</div><div class="div"><div class="clist">${choirs.slice(0,60).map(x=>choirRow(x.c).replace('<span class="go">',`<span class="sub" style="margin-left:auto;text-align:right">${esc(x.c.division)}</span><span class="go">`)).join("")}</div></div>${choirs.length>60?`<p class="small muted">Showing the first 60. Type more of the name to narrow it down.</p>`:""}`;
+  // Divisions
+  const dh=D.divisions.filter(d=>cw.length&&cw.every(w=>norm(d).includes(w)));
+  if(dh.length&&!choirs.length) out+=`<div class="rhead">Divisions</div>`+dh.map(d=>`<a class="chip" href="#choirs" onclick="openDiv('${esc(d)}')">${esc(d)}</a>`).join(" ");
+  return out||`<div class="card"><p>No results for “${esc(raw)}”.</p><p class="small muted">Try part of the choir's name or its area, e.g. “Mbak” or “Uyo”. For leaders, try “past Choirmaster Generals”.</p></div>`;
+}
+function openDiv(d){try{sessionStorage.setItem("bcs_open",JSON.stringify([d]))}catch(e){}}
+
+/* ============ ROUTER ============ */
+const qEl=document.getElementById("q"), clr=document.getElementById("clr");
+let ready=false;
+function render(){
+  if(!ready) return;
+  const q=qEl.value.trim();
+  clr.style.display=q?"block":"none";
+  const h=decodeURIComponent((location.hash||"#home").slice(1));
+  const [page,...rest]=h.split("/"); const arg=rest.join("/");
+  document.querySelectorAll("nav.tabs a").forEach(a=>a.classList.toggle("on",a.dataset.t===(page==="choir"?"choirs":page==="office"?"fellowship":page)));
+  const isHome=!q&&(page==="home"||!["fellowship","choirs","events","choir","office","music"].includes(page));
+  document.body.classList.toggle("music",!q&&page==="music");
+  document.body.classList.toggle("home",isHome);
+  document.body.classList.toggle("show-search",page==="choirs"||!!q);
+  if(q){ V.innerHTML=viewSearch(q); return; }
+  if(page==="music"){V.innerHTML=viewMusic();window.scrollTo(0,document.body.scrollHeight);return;}
+  V.innerHTML = page==="fellowship"?viewFellowship(): page==="choirs"?viewChoirs(): page==="events"?viewEvents(): page==="music"?viewMusic():
+    page==="choir"?viewChoir(arg): page==="office"?viewOffice(arg): viewHome();
+  V.querySelectorAll("details.div").forEach(d=>d.addEventListener("toggle",()=>{
+    const open=[...V.querySelectorAll("details.div[open]")].map(x=>x.dataset.d);try{sessionStorage.setItem("bcs_open",JSON.stringify(open))}catch(e){}}));
+}
+let tmr; qEl.addEventListener("input",()=>{clearTimeout(tmr);tmr=setTimeout(()=>{render();window.scrollTo(0,0)},150)});
+qEl.addEventListener("keydown",e=>{if(e.key==="Enter")qEl.blur()});
+clr.addEventListener("click",()=>{qEl.value="";render();qEl.focus()});
+window.addEventListener("hashchange",()=>{if(qEl.value){qEl.value="";}render();window.scrollTo(0,0)});
+document.addEventListener("click",e=>{const a=e.target.closest("a[href^='#']");if(a&&qEl.value&&a.getAttribute("href")===location.hash){qEl.value="";render();window.scrollTo(0,0)}});
+
+{const nv=document.querySelector('nav.tabs');const setH=()=>document.documentElement.style.setProperty('--navh',nv.offsetHeight+'px');setH();try{new ResizeObserver(setH).observe(nv)}catch(e){addEventListener('resize',setH)}}
+loadAll().then(()=>{ready=true;render();}).catch(err=>{V.innerHTML=`<div class="card">Could not load data. Check your connection and try again.</div>`;console.error(err)});
+if("serviceWorker" in navigator && location.protocol==="https:" && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
