@@ -304,6 +304,11 @@ body.t-night .cbar .left{color:#9a90ad}
 body.t-night .epick{background:#2a2438}
 body.t-night #earlier .lbtn{color:#cbb8ee}
 body.t-plain{background:#fff}
+.invb{display:inline-block;font-size:12px;font-weight:800;color:var(--accent);background:#fbeef1;border-radius:999px;padding:3px 10px;margin-bottom:5px}
+.invb a{color:inherit}
+.inv b{font-size:16px}
+.fl textarea{display:block;width:100%;margin-top:5px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:16px/1.4 inherit;font-family:inherit;background:#f7f5fb;outline:none;color:var(--ink);resize:vertical}
+.fl textarea:focus{border-color:var(--crimson);background:#fff}
 </style>
 </head>
 <body>
@@ -505,8 +510,8 @@ function evHTML(e,showChoir=true){
   const d=parseDate(e.date), c=D.byId[e.id];
   const ml=mapsLink(e.maps,e.venue);
   return `<div class="ev"><div class="date">${d?`<b>${d.getDate()}</b><span>${d.toLocaleDateString(undefined,{month:"short"})}</span>`:"<b>?</b><span>TBA</span>"}</div>
-   <div style="flex:1;min-width:0"><div style="font-weight:700">${esc(e.title)}</div>
-   ${showChoir&&c?`<a class="small" href="#choir/${slug(c.id)}">${esc(c.name)}</a>`:""}
+   <div style="flex:1;min-width:0">${e.invite?`<div class="invb">📣 You are invited by ${c?`<a href="#choir/${slug(c.id)}">${esc(c.name)}</a>`:esc(e.invite)}</div>`:""}<div style="font-weight:700">${esc(e.title)}</div>
+   ${showChoir&&c&&!e.invite?`<a class="small" href="#choir/${slug(c.id)}">${esc(c.name)}</a>`:""}
    <div class="small muted">${d?fmtDate(e.date):""}${e.time?" · "+esc(e.time):""}${e.venue?"<br>"+esc(e.venue):""}</div>
    ${e.details?`<p class="small pre">${esc(e.details)}</p>`:""}
    <div class="row" style="margin-top:6px">${ml?`<a class="link" href="${esc(ml)}" target="_blank" rel="noopener">📍 Directions</a>`:""}${e.poster?`<a class="link" href="${esc(imgUrl(e.poster))}" target="_blank" rel="noopener">🖼 Flyer</a>`:""}</div></div></div>`;
@@ -585,7 +590,7 @@ function viewChoir(id){
   const cur=ex.filter(e=>e.current), past=ex.filter(e=>!e.current);
   const groupsOrder=[...new Set(cur.map(e=>e.group))];
   const ach=D.ach.filter(a=>a.id===id).sort((a,b)=>(parseInt(b.year)||0)-(parseInt(a.year)||0));
-  const evs=upcoming(D.events.filter(e=>e.id===id));
+  const evs=upcoming([...D.events.filter(e=>e.id===id),...INV.filter(i=>i.choir===id).map(invEv)]);
   const ml=mapsLink(c.maps,c.location||c.venue,[c.area,c.state,c.country].filter(Boolean).join(", "));
   const loc=[c.area,c.zone,c.state,c.country].filter(Boolean).join(" · ");
   const facts=[["Division",c.division],["Approx. strength",c.strength],["Founded",c.founded],["Rehearsal venue",c.venue],["Rehearsals",c.rehearsal]].filter(f=>f[1]);
@@ -632,7 +637,7 @@ function shareChoir(id){
 function alertLite(t){const d=document.createElement("div");d.textContent=t;d.style.cssText="position:fixed;left:50%;bottom:170px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:10px;z-index:99;font-size:14px;max-width:86%;text-align:center";document.body.appendChild(d);setTimeout(()=>d.remove(),t.length>40?3500:1800);}
 
 function viewEvents(){
-  const up=upcoming(D.events.filter(e=>!e.id||!D.byId[e.id]));
+  const up=upcoming([...D.events.filter(e=>!e.id||!D.byId[e.id]),...INV.map(invEv)]);
   return `<h2 class="sec">Upcoming Events</h2>${up.length?`<div class="card">${up.map(e=>`<div class="evw">${evHTML(e)}${socHTML(e)}</div>`).join("")}</div>`:`<div class="card"><p class="muted">No upcoming events yet. Check back soon.</p></div>`}`;
 }
 
@@ -809,6 +814,7 @@ async function loadChatHome(){
    <p class="small muted" style="margin-bottom:0">Requests are subject to the room admins' approval.</p></div>
   ${ME.user.isSuper?superHTML():""}`;
   joinFilter("");
+  if(ME.user.isSuper) loadReview();
 }
 function joinFilter(q){
   const box=document.getElementById("jlist"); if(!box) return; const w=norm(q).split(" ").filter(Boolean);
@@ -817,7 +823,8 @@ function joinFilter(q){
   box.innerHTML=(!w.length&&all.length>8)?"":list.length?`<div class="clist jl">${list.map(c=>`<a href="#room/${slug(c.id)}"><div style="min-width:0"><div class="nm">${esc(c.name)}</div><div class="sub">${esc([c.area,c.division].filter(Boolean).join(" · "))}</div></div><span class="go">›</span></a>`).join("")}</div>`:`<p class="small muted">No choir matches that.</p>`;
 }
 function superHTML(){
-  return `<h2 class="sec">App Admin Tools</h2><div class="card">
+  return `<h2 class="sec" id="revh">📣 Invitations to review</h2><div id="revbox"><div class="loading">Loading…</div></div>
+  <h2 class="sec">App Admin Tools</h2><div class="card">
   <p class="small muted" style="margin-top:0">To appoint a choir's room admins, find the choir above and open its room, then tap <b>Manage room</b>. You can choose the admins, but you can't read the room's messages unless you are a member.</p>
   <form onsubmit="event.preventDefault();superDo('pin',this)"><div class="grp">Reset a member's PIN</div>
    <input class="pfilter" name="phone" type="tel" placeholder="Member's phone with country code" required>
@@ -992,6 +999,7 @@ async function playVoice(id){
 /* room admin panel */
 async function adminPanel(reports){
   const box=openPanel(reports?"Reported messages":"Manage room");
+  if(!reports&&ROOM.status==="admin") box.dataset.inv="1";
   try{
     const j=await api("/admin/room?choir="+encodeURIComponent(ROOM.id)); if(!document.getElementById("pbody")) return;
     const M=j.members||[], grp=s=>M.filter(m=>m.status===s);
@@ -1013,6 +1021,7 @@ async function adminPanel(reports){
       <h2 class="sec">Room admins (${adm.length})</h2><div class="card">${adm.length?adm.map(m=>row(m,b(m,"unadmin","Remove admin"))).join(""):`<p class="small muted" style="margin:0">No admins yet. Make the choirmaster or chairman an admin.</p>`}</div>
       <h2 class="sec">Members (${mem.length})</h2><div class="card">${mem.length?mem.map(m=>row(m,b(m,"admin","Make admin")+b(m,"remove","Remove"))).join(""):`<p class="small muted" style="margin:0">No members yet.</p>`}</div>
       ${rem.length?`<h2 class="sec">Removed (${rem.length})</h2><div class="card">${rem.map(m=>row(m,b(m,"restore","Allow back"))).join("")}</div>`:""}`;
+    if(ROOM.status==="admin") invitesSection(box);
   }catch(e){ box.innerHTML=`<div class="card"><p>${esc(e.message)}</p></div>`; }
 }
 const PMEM={};
@@ -1086,6 +1095,53 @@ async function postCmt(k,f){
   catch(e){ alertLite(e.message); b.disabled=false; }
 }
 function delCmt(k,id){ sheet("Delete this comment?",[["Yes, delete",async()=>{ try{ await api("/comment/delete",{body:{id}}); CM[k].list=CM[k].list.filter(c=>c.id!==id); paintCmts(k,true); loadEventMeta([k]); }catch(e){ alertLite(e.message); } },"danger"]]); }
+
+
+/* ---------- "You are invited": choir invitations (room admins send, app admin approves) ---------- */
+let INV=[];
+const invEv=i=>({id:i.choir,title:i.title,date:i.date,time:i.time,venue:i.venue,maps:i.maps,details:i.details,poster:"",invite:i.choirName||"a choir"});
+async function loadInvites(){
+  if(!chatOn()) return;
+  try{ const j=await api("/invites"); INV=j.invites||[];
+    const pg=decodeURIComponent((location.hash||"#home").slice(1)).split("/")[0];
+    if(INV.length&&(pg==="events"||pg==="choir")&&!document.getElementById("panel")&&!document.getElementById("sheet")&&!qEl.value) render();
+  }catch(e){}
+}
+const ST_LABEL={pending:"⏳ Waiting for approval",approved:"✅ Approved · on Events",declined:"✖ Not approved"};
+async function invitesSection(box){
+  const el=document.createElement("div"); el.innerHTML=`<h2 class="sec">📣 You are invited</h2><div class="card"><p class="small muted" style="margin-top:0">Invite everyone to your choir's programme. The app admin approves it before it appears on the Events page.</p><button class="btn full" onclick="inviteForm()">Send an invitation</button><div id="myinv"></div></div>`;
+  box.prepend(el);
+  try{ const j=await api("/invites/choir?choir="+encodeURIComponent(ROOM.id)); const L=j.invites||[]; const b=document.getElementById("myinv"); if(!b) return;
+    b.innerHTML=L.length?`<div class="grp" style="margin-top:14px">Sent by your choir</div>`+L.map(i=>`<div class="hist"><div style="min-width:0"><b>${esc(i.title)}</b><div class="small muted">${fmtDate(i.date)} · ${esc(ST_LABEL[i.status]||i.status)}</div></div><button class="lbtn" onclick="delInvite(${i.id})">Delete</button></div>`).join(""):"";
+  }catch(e){}
+}
+function inviteForm(){
+  const box=openPanel("Send an invitation"); const today=new Date().toISOString().slice(0,10);
+  box.innerHTML=`<div class="card"><form class="invform" onsubmit="event.preventDefault();sendInvite(this)">
+   <label class="fl">Event name<input name="title" maxlength="90" placeholder="e.g. Annual Choir Thanksgiving" required></label>
+   <div class="row"><label class="fl" style="flex:1">Date<input name="date" type="date" min="${today}" required></label><label class="fl" style="flex:1">Time<input name="time" maxlength="40" placeholder="e.g. 4:00 PM"></label></div>
+   <label class="fl">Venue<input name="venue" maxlength="120" placeholder="e.g. 21 Mbak Road Bethel, Uyo" required></label>
+   <label class="fl">Details (optional, up to 80 words)<textarea name="details" rows="4" maxlength="600" placeholder="Tell everyone what to expect…"></textarea></label>
+   <label class="fl">Google Maps link (optional)<input name="maps" type="url" placeholder="https://maps.app.goo.gl/…"></label>
+   <button class="btn full">Send for approval</button><p class="small ferr"></p></form></div>
+   <p class="small muted" style="text-align:center">It will show on the Events page as “📣 You are invited by ${esc(ROOM.name)}” once approved.</p>`;
+}
+async function sendInvite(f){
+  const el=n=>f.elements.namedItem(n), b=f.querySelector("button.btn"), er=f.querySelector(".ferr"); b.disabled=true; er.textContent="";
+  try{ await api("/invite",{body:{choir:ROOM.id,title:el("title").value,date:el("date").value,time:el("time").value,venue:el("venue").value,details:el("details").value,maps:el("maps").value}});
+    alertLite("Sent! It will appear on Events once approved."); adminPanel();
+  }catch(e){ er.textContent=e.message; b.disabled=false; }
+}
+function delInvite(id){ sheet("Delete this invitation?",[["Yes, delete",async()=>{ try{ await api("/invite/delete",{body:{id}}); INV=INV.filter(i=>i.id!==id); if(document.getElementById("myinv")) adminPanel(); else loadReview(); }catch(e){ alertLite(e.message); } },"danger"]]); }
+const invCard=(i,btns)=>`<div class="card inv"><div class="invb">📣 From ${esc(i.choirName||i.choir)}${i.by?` · sent by ${esc(i.by)}`:""}</div><b>${esc(i.title)}</b>
+  <div class="small muted">${fmtDate(i.date)}${i.time?" · "+esc(i.time):""}<br>${esc(i.venue)}</div>${i.details?`<p class="small pre">${esc(i.details)}</p>`:""}${i.maps?`<a class="link" href="${esc(i.maps)}" target="_blank" rel="noopener">📍 Map link</a>`:""}<div class="row" style="margin-top:8px">${btns}</div></div>`;
+async function loadReview(){
+  const box=document.getElementById("revbox"); if(!box) return;
+  try{ const j=await api("/review"); const L=j.invites||[]; const h=document.getElementById("revh"); if(h) h.innerHTML=`📣 Invitations to review${L.length?` <span class="nb">${L.length}</span>`:""}`;
+    box.innerHTML=L.length?L.map(i=>invCard(i,`<button class="btn sm" onclick="review(${i.id},'approve')">✅ Approve</button><button class="btn ghost sm" onclick="review(${i.id},'decline')">Decline</button>`)).join(""):`<div class="card"><p class="small muted" style="margin:0">Nothing waiting for approval.</p></div>`;
+  }catch(e){ box.innerHTML=`<div class="card"><p class="small">${esc(e.message)}</p></div>`; }
+}
+async function review(id,action){ try{ await api("/review",{body:{id,action}}); alertLite(action==="approve"?"Approved. It's now on the Events page.":"Declined"); loadReview(); loadInvites(); }catch(e){ alertLite(e.message); } }
 
 /* ============ SEARCH ============ */
 const STOP=new Set("names name of the all list show me who were was are is holder holders office offices past former previous ex current present now in for a an and to please give".split(" "));
@@ -1172,7 +1228,7 @@ window.addEventListener("hashchange",()=>{if(qEl.value){qEl.value="";}render();w
 document.addEventListener("click",e=>{const a=e.target.closest("a[href^='#']");if(a&&qEl.value&&a.getAttribute("href")===location.hash){qEl.value="";render();window.scrollTo(0,0)}});
 
 {const nv=document.querySelector('nav.tabs');const setH=()=>document.documentElement.style.setProperty('--navh',nv.offsetHeight+'px');setH();try{new ResizeObserver(setH).observe(nv)}catch(e){addEventListener('resize',setH)}}
-loadAll().then(()=>{ready=true;render();}).catch(err=>{V.innerHTML=`<div class="card">Could not load data. Check your connection and try again.</div>`;console.error(err)});
+loadAll().then(()=>{ready=true;render();loadInvites();}).catch(err=>{V.innerHTML=`<div class="card">Could not load data. Check your connection and try again.</div>`;console.error(err)});
 if("serviceWorker" in navigator && location.protocol==="https:" && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
