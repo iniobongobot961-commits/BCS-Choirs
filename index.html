@@ -188,6 +188,87 @@ p{margin:.3em 0 .6em}
 @keyframes slide{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#intro *{animation-duration:.01s!important;animation-delay:0s!important}}
+
+/* ---- chat rooms & comments ---- */
+nav.tabs a{white-space:normal;line-height:1.12;font-size:10px;padding:7px 1px 8px}
+nav.tabs a svg{width:21px;height:21px}
+body.room main{padding-bottom:calc(160px + env(safe-area-inset-bottom))}
+.btn.sm{padding:8px 12px;font-size:13.5px;border-radius:10px}
+.btn:disabled{opacity:.5}
+.lock{font-size:12.5px;line-height:1.45;background:#f1f9f3;border:1px solid #cfe7d6;color:#22513a;border-radius:12px;padding:9px 11px;margin:6px 0 4px}
+.seg{display:flex;background:#f7f5fb;border-radius:12px;padding:4px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:none;padding:9px;border-radius:9px;font-weight:700;font-size:14.5px;color:var(--muted);cursor:pointer}
+.seg button.on{background:#fff;color:var(--crimson);box-shadow:var(--shadow)}
+.fl{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:10px}
+.fl input{display:block;width:100%;margin-top:5px;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font-size:16px;background:#f7f5fb;outline:none;color:var(--ink)}
+.fl input:focus{border-color:var(--crimson);background:#fff}
+.ferr{color:#b00020;min-height:1em;margin:8px 0 0}
+.rav{width:38px;height:38px;border-radius:50%;background:var(--gold-soft);color:var(--crimson);display:flex;align-items:center;justify-content:center;flex:none}
+.rav svg{width:20px;height:20px}
+.dot{width:10px;height:10px;border-radius:50%;background:#1f9d55;margin-left:auto;flex:none}
+.dot + .go{margin-left:6px}
+.jl{margin:0 -16px 8px}
+.rhd{margin-bottom:8px}
+.rtitle{font-family:Georgia,serif;font-size:20px;font-weight:700;color:var(--crimson)}
+.nb{display:inline-block;min-width:19px;padding:1px 6px;border-radius:999px;background:var(--accent);color:#fff;font-size:11.5px;font-weight:800}
+.dsep{text-align:center;margin:14px 0 6px}
+.dsep span{font-size:11.5px;font-weight:700;color:var(--muted);background:#f4f1f9;border-radius:999px;padding:3px 10px}
+.bub{max-width:82%;width:fit-content;padding:7px 11px 5px;border-radius:16px;margin:5px 0;background:#f7f5fb;border:1px solid var(--line);border-bottom-left-radius:5px;cursor:pointer}
+.bub.me{margin-left:auto;background:var(--crimson);color:#fff;border-color:var(--crimson);border-bottom-left-radius:16px;border-bottom-right-radius:5px}
+.bub .who{font-size:12px;font-weight:800;color:var(--accent);margin-bottom:1px}
+.mt{white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere;font-size:15.5px;line-height:1.42;margin:0}
+.bub .tm{font-size:10.5px;opacity:.6;text-align:right;margin-top:1px}
+.vn{display:flex;align-items:center;gap:9px;border:0;background:none;color:inherit;padding:4px 0;cursor:pointer;font:inherit;min-width:170px}
+.vn .pi{width:34px;height:34px;border-radius:50%;background:var(--crimson);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.bub.me .vn .pi{background:#fff;color:var(--crimson)}
+.vn .vbar{flex:1;height:3px;border-radius:3px;background:currentColor;opacity:.3}
+.vn .vd{font-size:13px;font-weight:600}
+.cbar{position:fixed;left:0;right:0;bottom:var(--navh,62px);z-index:19;background:var(--bg);border-top:1px solid var(--line);padding:8px 10px 6px}
+.cbar form,.cbar .recbar{display:flex;gap:6px;align-items:flex-end;max-width:760px;margin:0 auto}
+.cbar textarea{flex:1;resize:none;border:1.5px solid var(--line);border-radius:20px;padding:9px 14px;font:16px/1.35 inherit;font-family:inherit;max-height:120px;outline:none;background:#fff;color:var(--ink)}
+.cbar textarea:focus{border-color:var(--crimson)}
+.ib{border:0;background:none;font-size:23px;width:40px;height:40px;flex:none;cursor:pointer;padding:0;line-height:1}
+.snd{border:0;background:var(--crimson);color:#fff;border-radius:50%;width:40px;height:40px;flex:none;font-size:17px;cursor:pointer}
+.snd:disabled{opacity:.5}
+.cbar .left{max-width:760px;margin:3px auto 0;font-size:11.5px;color:var(--muted);text-align:center}
+.over{color:#b00020;font-weight:700}
+.recbar{align-items:center!important;padding:4px 2px}
+.recbar b{font-variant-numeric:tabular-nums}
+.recbar .btn:first-of-type{margin-left:auto}
+.recdot{width:12px;height:12px;border-radius:50%;background:#d0102a;animation:b 1s infinite;flex:none}
+.epick{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;max-width:760px;margin:0 auto 6px;max-height:168px;overflow-y:auto;background:#f7f5fb;border-radius:12px;padding:6px}
+.epick[hidden]{display:none}
+.epick button{border:0;background:none;font-size:23px;padding:5px 0;cursor:pointer;border-radius:8px}
+.epick button:active{background:#e8e2f3}
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(20,10,40,.4);display:flex;align-items:flex-end;justify-content:center}
+.sbox{background:#fff;width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:10px 12px calc(12px + env(safe-area-inset-bottom))}
+.stitle{font-size:13px;color:var(--muted);text-align:center;padding:8px 6px 10px}
+.sbox button{display:block;width:100%;border:0;background:#f7f5fb;border-radius:12px;padding:14px;font-size:16px;font-weight:600;color:var(--ink);margin-bottom:8px;cursor:pointer}
+.sbox button.danger{color:#b00020}
+.sbox .scancel{background:#fff;border:1.5px solid var(--line);color:var(--muted)}
+.panel{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto}
+.phead{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:calc(12px + env(safe-area-inset-top)) 14px 12px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.pbody{padding:12px 14px 40px;max-width:760px;margin:0 auto}
+.abtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.evw + .evw{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+.evsoc{margin:10px 0 0 68px}
+.rxs{display:flex;flex-wrap:wrap;gap:6px}
+.rx{border:1px solid #ddd3ee;background:#fff;border-radius:999px;padding:5px 10px;font-size:15px;cursor:pointer;color:var(--ink)}
+.rx span{font-size:12.5px;font-weight:700;color:var(--muted)}
+.rx.on{background:var(--gold-soft);border-color:var(--crimson)}
+.rx.on span{color:var(--crimson)}
+.cmtb{border:0;background:none;color:var(--crimson);font-weight:700;font-size:14px;padding:10px 0 4px;cursor:pointer}
+.cmts{border-top:1px solid var(--line);margin-top:6px;padding-top:6px}
+.cmt{display:flex;gap:10px;padding:8px 0}
+.cmt + .cmt{border-top:1px dashed var(--line)}
+.cmt .mt{font-size:15px}
+.cform{margin-top:8px}
+.cform textarea{width:100%;resize:vertical;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:15.5px/1.4 inherit;font-family:inherit;outline:none;background:#fff;margin-top:8px;color:var(--ink)}
+.cform textarea:focus{border-color:var(--crimson)}
+.cform .starters button{padding:6px 10px;font-size:13px}
+.cform .epick{margin-top:6px}
+.lbtn{border:0;background:none;color:var(--crimson);font-weight:700;font-size:13.5px;padding:4px 0;cursor:pointer}
+@media (max-width:420px){.evsoc{margin-left:0}}
 </style>
 </head>
 <body>
@@ -231,6 +312,7 @@ p{margin:.3em 0 .6em}
   <a href="#fellowship" data-t="fellowship"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.9 0 5 2 5 5"/></svg>Intl Executive</a>
   <a href="#choirs" data-t="choirs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Choirs</a>
   <a href="#events" data-t="events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Events</a>
+  <a href="#chat" data-t="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10a6 6 0 0 1-8.6 5.4L3 16.5l1.1-3.3A6 6 0 1 1 15 10z"/><path d="M17.5 7.6A6 6 0 0 1 19.9 17l1.1 3.3-3.4-1.1A6 6 0 0 1 10 18.4"/></svg>Chat</a>
   <a href="#gists" data-t="gists"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12z"/><circle cx="8.5" cy="12" r=".6" fill="currentColor"/><circle cx="12.5" cy="12" r=".6" fill="currentColor"/><circle cx="16.5" cy="12" r=".6" fill="currentColor"/></svg>Gists</a>
   <a href="#music" data-t="music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V6l9-2v10"/><circle cx="6.5" cy="17" r="2.5"/><circle cx="15.5" cy="14" r="2.5"/><path d="M19.5 2.5v3M18 4h3"/></svg>Music AI</a>
 </nav>
@@ -245,6 +327,9 @@ const PUB_ID = "2PACX-1vTDhSSxqfueQPIT9Ntc-lktCrd4UhwAiBhyhgU4AZRQYpSIX3peUZlM4A
 /* Music AI: address of the Cloudflare Worker, and questions allowed per phone per day */
 const AI_URL = "https://bcs-music-ai.iniobongobot961.workers.dev";
 const AI_DAILY_LIMIT = 10;
+/* Choir chat rooms & event comments: address of the "bcs-chat" Cloudflare Worker.
+   Leave it empty ("") and the Chat tab will just say "coming soon". */
+const CHAT_URL = "https://bcs-chat.iniobongobot961.workers.dev";
 const GIDS = { choirs: 8, execs: 9, achievements: 2, events: 3, fellowship: 6, lists: 4, settings: 7, gists: 10 };
 
 /* Built-in copy of the data, used until the Sheet is published (and if offline with nothing saved). */
@@ -472,6 +557,7 @@ function viewChoir(id){
   return `<button class="back" onclick="history.length>1?history.back():location.hash='#choirs'">‹ Back</button>
   <div class="chead">${c.photo?`<img class="cphoto" src="${esc(imgUrl(c.photo))}" alt="">`:""}
     ${c.division?`<div class="badge">${esc(c.division)}</div>`:""}<h1>${esc(c.name)}</h1><div class="loc">${esc(loc)}</div></div>
+  ${chatOn()&&!isSabbath(c)?`<a class="btn full" style="margin-bottom:14px" href="#room/${slug(c.id)}">💬 Open the choir's chat room</a>`:""}
   ${c.about?`<div class="card"><h2 class="sec" style="margin-top:0">About the Choir</h2><p class="pre">${esc(c.about)}</p></div>`:""}
   ${facts.length?`<div class="card"><div class="facts">${facts.map(f=>`<div class="fact"><div class="k">${esc(f[0])}</div><div class="v">${esc(f[1])}</div></div>`).join("")}</div></div>`:""}
   <div class="card"><h2 class="sec" style="margin-top:0">Location</h2>
@@ -507,11 +593,11 @@ function shareChoir(id){
   if(navigator.share) navigator.share({title:c.name,text,url}).catch(()=>{});
   else if(navigator.clipboard) navigator.clipboard.writeText(text+"\n"+url).then(()=>alertLite("Link copied"));
 }
-function alertLite(t){const d=document.createElement("div");d.textContent=t;d.style.cssText="position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:10px;z-index:99;font-size:14px";document.body.appendChild(d);setTimeout(()=>d.remove(),1800);}
+function alertLite(t){const d=document.createElement("div");d.textContent=t;d.style.cssText="position:fixed;left:50%;bottom:170px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:10px;z-index:99;font-size:14px;max-width:86%;text-align:center";document.body.appendChild(d);setTimeout(()=>d.remove(),t.length>40?3500:1800);}
 
 function viewEvents(){
   const up=upcoming(D.events.filter(e=>!e.id||!D.byId[e.id]));
-  return `<h2 class="sec">Upcoming Events</h2>${up.length?`<div class="card">${up.map(e=>evHTML(e)).join("")}</div>`:`<div class="card"><p class="muted">No upcoming events yet. Check back soon.</p></div>`}`;
+  return `<h2 class="sec">Upcoming Events</h2>${up.length?`<div class="card">${up.map(e=>`<div class="evw">${evHTML(e)}${socHTML(e)}</div>`).join("")}</div>`:`<div class="card"><p class="muted">No upcoming events yet. Check back soon.</p></div>`}`;
 }
 
 /* ============ GISTS ============ */
@@ -592,6 +678,370 @@ async function askAI(text){
   window.scrollTo(0,document.body.scrollHeight);
 }
 
+/* ============ CHAT ROOMS & EVENT COMMENTS ============ */
+let TOKEN=load("bcs_tok")||"", ME=null, ROOM=null, POLL=null, REC=null, PLAYING=null, SHEET=[], authMode="in";
+const VCACHE={}, CM={};
+const chatOn=()=>!!CHAT_URL;
+const isSabbath=c=>/sabbath/i.test((c&&c.division)||"");
+const inRoomS=s=>s==="member"||s==="admin";
+const LIM=()=>(ME&&ME.limits)||{msgDaily:50,msgWords:60,cmtWords:50,cmtPerEvent:5,voiceSec:60};
+const REACTS=["🙏","👏","❤️","🎉","😮"];
+const EMOJIS="🙏 👏 ❤️ 🎉 😮 😀 😂 🥰 😊 😇 🙌 👍 👌 🔥 ✨ 🎶 🎵 🎤 🎹 🥁 🎺 🎻 ⛪ ✝️ ⭐ 🌟 💯 💪 🤝 😢 😔 🤔 😎 🥳 🎂 🌹 💐 ☀️ 🕊️ 🙂".split(" ");
+const CHATICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10a6 6 0 0 1-8.6 5.4L3 16.5l1.1-3.3A6 6 0 1 1 15 10z"/><path d="M17.5 7.6A6 6 0 0 1 19.9 17l1.1 3.3-3.4-1.1A6 6 0 0 1 10 18.4"/></svg>';
+const wc=t=>v(t).split(/\s+/).filter(Boolean).length;
+const fmtDur=s=>{s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");};
+const tmFmt=t=>new Date(t).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+function dayLabel(t){const d=new Date(t),a=new Date();a.setHours(0,0,0,0);const x=new Date(d);x.setHours(0,0,0,0);const n=Math.round((a-x)/864e5);
+  return n===0?"Today":n===1?"Yesterday":d.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short",year:x.getFullYear()===a.getFullYear()?undefined:"numeric"});}
+const stillOn=id=>decodeURIComponent(location.hash.slice(1))==="room/"+id;
+const errCard=m=>`<div class="card"><p>${esc(m)}</p><button class="btn ghost" onclick="render()">Try again</button></div>`;
+
+async function api(path,o={}){
+  const h={...(o.headers||{})}; if(TOKEN) h.Authorization="Bearer "+TOKEN;
+  let body=o.body; if(body!=null&&!(body instanceof Blob)){h["Content-Type"]="application/json";body=JSON.stringify(body);}
+  let r; try{ r=await fetch(CHAT_URL.replace(/\/+$/,"")+path,{method:body!=null?"POST":"GET",headers:h,body}); }
+  catch(e){ throw new Error("Couldn't connect. Check your internet and try again."); }
+  if(r.status===401&&TOKEN){TOKEN="";store("bcs_tok","");ME=null;}
+  if(o.raw){ if(!r.ok) throw new Error("Couldn't load"); return r; }
+  const j=await r.json().catch(()=>({error:"Something went wrong. Please try again."}));
+  if(!r.ok) throw new Error(j.error||"Something went wrong. Please try again.");
+  return j;
+}
+async function getMe(force){ if(!TOKEN){ME=null;return null;} if(ME&&!force) return ME; try{ME=await api("/me");}catch(e){if(TOKEN)throw e;ME=null;} return ME; }
+function goSignIn(){ try{sessionStorage.setItem("bcs_after",location.hash)}catch(e){} location.hash="#chat"; }
+async function signOut(){ try{await api("/logout",{body:{}})}catch(e){} TOKEN="";store("bcs_tok","");ME=null;render(); }
+
+/* ---------- sheet (pop-up menu) & panel ---------- */
+function sheet(title,opts){ closeSheet(); SHEET=opts; const d=document.createElement("div"); d.className="sheet"; d.id="sheet";
+  d.onclick=e=>{if(e.target===d)closeSheet()};
+  d.innerHTML=`<div class="sbox">${title?`<div class="stitle">${title}</div>`:""}${opts.map((o,i)=>`<button class="${o[2]||""}" onclick="pickSheet(${i})">${esc(o[0])}</button>`).join("")}<button class="scancel" onclick="closeSheet()">Cancel</button></div>`;
+  document.body.appendChild(d); }
+function pickSheet(i){ const f=SHEET[i]&&SHEET[i][1]; closeSheet(); if(f) f(); }
+function closeSheet(){ const s=document.getElementById("sheet"); if(s) s.remove(); }
+function openPanel(title){ closePanel(); const d=document.createElement("div"); d.className="panel"; d.id="panel";
+  d.innerHTML=`<div class="phead"><button class="back" style="margin:0" onclick="closePanel()">‹ Back to room</button><b>${esc(title)}</b></div><div class="pbody" id="pbody"><div class="loading">Loading…</div></div>`;
+  document.body.appendChild(d); return d.querySelector("#pbody"); }
+function closePanel(){ const p=document.getElementById("panel"); if(p) p.remove(); }
+
+/* ---------- emoji picker (rooms & comments) ---------- */
+const pickerHTML=()=>`<div class="epick" hidden>${EMOJIS.map(e=>`<button type="button" onclick="insEmoji(this,'${e}')">${e}</button>`).join("")}</div>`;
+function toggleEmoji(btn){ const p=btn.closest(".cform,.cbar").querySelector(".epick"); p.hidden=!p.hidden; }
+function insEmoji(btn,e){ const ta=btn.closest(".cform,.cbar").querySelector("textarea"); const s=ta.selectionStart??ta.value.length, en=ta.selectionEnd??s;
+  ta.value=ta.value.slice(0,s)+e+ta.value.slice(en); ta.selectionStart=ta.selectionEnd=s+e.length; ta.dispatchEvent(new Event("input")); }
+
+/* ---------- sign in / register ---------- */
+function authHTML(){
+  const up=authMode==="up";
+  return `<div class="card authbox"><div class="seg"><button type="button" class="${up?"":"on"}" onclick="authMode='in';redrawAuth()">Sign in</button><button type="button" class="${up?"on":""}" onclick="authMode='up';redrawAuth()">Register</button></div>
+  <form onsubmit="event.preventDefault();doAuth(this)">
+   ${up?`<label class="fl">Your name<input name="fullname" maxlength="40" placeholder="e.g. Bro John Ekott" autocomplete="name" required></label>`:""}
+   <label class="fl">Phone number (with country code)<input name="phone" type="tel" inputmode="tel" placeholder="+234 803 123 4567" autocomplete="tel" required></label>
+   <label class="fl">${up?"Choose a 4–6 digit PIN":"Your PIN"}<input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" autocomplete="${up?"new-password":"current-password"}" required></label>
+   <button class="btn full">${up?"Create my account":"Sign in"}</button><p class="small ferr"></p></form>
+   <p class="small muted" style="margin-bottom:0">${up?"Remember your PIN. If you forget it, ask the app admin to reset it.":"New here? Tap <b>Register</b> to create an account."}</p></div>`;
+}
+function redrawAuth(){ const b=document.querySelector(".authbox"); if(b) b.outerHTML=authHTML(); }
+async function doAuth(f){
+  const b=f.querySelector("button.btn"), er=f.querySelector(".ferr"); b.disabled=true; er.textContent="";
+  const el=n=>f.elements.namedItem(n);
+  try{
+    const j=await api(authMode==="up"?"/register":"/login",{body:{name:el("fullname")?el("fullname").value:"",phone:el("phone").value,pin:el("pin").value}});
+    TOKEN=j.token; store("bcs_tok",TOKEN); ME=null;
+    let nx=""; try{nx=sessionStorage.getItem("bcs_after")||"";sessionStorage.removeItem("bcs_after")}catch(e){}
+    if(nx&&nx!==location.hash) location.hash=nx; else render();
+  }catch(e){ er.textContent=e.message; b.disabled=false; }
+}
+
+/* ---------- Chat tab ---------- */
+function viewChat(){
+  return `<div class="ghead">${CHATICON}<div class="n">CHOIR ROOMS</div><div class="s">Private chat rooms for each choir</div></div>
+  ${chatOn()?`<div id="chome"><div class="loading">Loading…</div></div>`:`<div class="card"><p class="muted" style="margin:0">Choir chat rooms are coming soon.</p></div>`}`;
+}
+async function loadChatHome(){
+  const box=document.getElementById("chome"); if(!box) return;
+  if(!TOKEN){ box.innerHTML=`<div class="lock">🔒 Each choir has its own private room. Only approved members of that choir can read it.</div>`+authHTML(); return; }
+  try{ await getMe(true); }catch(e){ box.innerHTML=errCard(e.message); return; }
+  if(!document.getElementById("chome")) return;
+  if(!ME){ box.innerHTML=authHTML(); return; }
+  const rooms=ME.rooms||[], seen=id=>+(load("bcs_seen_"+id)||0);
+  box.innerHTML=`<div class="card"><div class="row" style="align-items:center"><div style="flex:1;min-width:0"><div class="small muted">Signed in as</div><b>${esc(ME.user.name)}</b> <span class="small muted">${esc(ME.user.phone)}</span></div><button class="btn ghost sm" onclick="signOut()">Sign out</button></div></div>
+  <h2 class="sec">My Choir Rooms</h2>
+  ${rooms.length?`<div class="div"><div class="clist">${rooms.map(r=>`<a href="#room/${slug(r.choir_id)}"><div class="rav">${CHATICON}</div><div style="min-width:0"><div class="nm">${esc(r.name||(D.byId[r.choir_id]||{}).name||r.choir_id)}</div><div class="sub">${r.status==="pending"?"⏳ Waiting for approval":r.status==="admin"?"Room admin":"Member"}</div></div>${inRoomS(r.status)&&r.last>seen(r.choir_id)?`<span class="dot" title="New messages"></span>`:""}<span class="go">›</span></a>`).join("")}</div></div>`
+    :`<div class="card"><p class="muted" style="margin:0">You haven't joined a choir room yet. Find your choir below.</p></div>`}
+  <h2 class="sec">Join Your Choir's Room</h2>
+  <div class="card"><input class="pfilter" type="search" placeholder="Search your choir's name or area" oninput="joinFilter(this.value)" autocomplete="off"><div id="jlist"></div>
+   <p class="small muted" style="margin-bottom:0">Your choir's room admins approve each request. Sabbath (children's) choirs don't have chat rooms.</p></div>
+  ${ME.user.isSuper?superHTML():""}`;
+  joinFilter("");
+}
+function joinFilter(q){
+  const box=document.getElementById("jlist"); if(!box) return; const w=norm(q).split(" ").filter(Boolean);
+  const all=D.choirs.filter(c=>!isSabbath(c));
+  const list=all.filter(c=>w.every(x=>norm([c.name,c.area,c.zone,c.state,c.keywords].join(" ")).includes(x))).slice(0,15);
+  box.innerHTML=(!w.length&&all.length>8)?"":list.length?`<div class="clist jl">${list.map(c=>`<a href="#room/${slug(c.id)}"><div style="min-width:0"><div class="nm">${esc(c.name)}</div><div class="sub">${esc([c.area,c.division].filter(Boolean).join(" · "))}</div></div><span class="go">›</span></a>`).join("")}</div>`:`<p class="small muted">No choir matches that.</p>`;
+}
+function superHTML(){
+  return `<h2 class="sec">App Admin Tools</h2><div class="card">
+  <p class="small muted" style="margin-top:0">To appoint a choir's room admins, find the choir above and open its room, then tap <b>Manage room</b>. You can choose the admins, but you can't read the room's messages unless you are a member.</p>
+  <form onsubmit="event.preventDefault();superDo('pin',this)"><div class="grp">Reset a member's PIN</div>
+   <input class="pfilter" name="phone" type="tel" placeholder="Member's phone with country code" required>
+   <input class="pfilter" name="pin" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" placeholder="New 4–6 digit PIN" required>
+   <button class="btn sm">Reset PIN</button></form>
+  <form onsubmit="event.preventDefault();superDo('ban',this,event.submitter)" style="margin-top:16px"><div class="grp">Block or unblock an account</div>
+   <input class="pfilter" name="phone" type="tel" placeholder="Phone with country code" required>
+   <div class="row"><button class="btn sm" value="1">Block</button><button class="btn ghost sm" value="0">Unblock</button></div></form></div>`;
+}
+async function superDo(kind,f,sub){
+  const el=n=>f.elements.namedItem(n);
+  try{ await api("/super/"+kind,{body:{phone:el("phone").value,pin:el("pin")?el("pin").value:"",banned:sub&&sub.value==="1"}});
+    alertLite(kind==="pin"?"PIN reset. Tell the member their new PIN.":sub&&sub.value==="1"?"Account blocked":"Account unblocked"); f.reset();
+  }catch(e){ alertLite(e.message); }
+}
+
+/* ---------- a choir room ---------- */
+function viewRoom(id){ return `<button class="back" onclick="location.hash='#chat'">‹ Rooms</button><div id="room"><div class="loading">Loading…</div></div>`; }
+const lockHTML=name=>`<div class="lock">🔒 <b>This room is private to ${esc(name)} members.</b> Other choirs can't see it, and app administrators do not read room conversations. A message is only reviewed by this room's admins if a member reports it.</div>`;
+async function openRoom(id){
+  stopPoll();
+  const box=document.getElementById("room"); if(!box) return;
+  const c=D.byId[id], name=c?c.name:"Choir Room";
+  if(!chatOn()){ box.innerHTML=`<div class="card"><p class="muted" style="margin:0">Choir chat rooms are coming soon.</p></div>`; return; }
+  if(c&&isSabbath(c)){ box.innerHTML=`<div class="card"><b>${esc(name)}</b><p class="muted">Sabbath (children's) choirs don't have chat rooms.</p></div>`; return; }
+  if(!TOKEN){ try{sessionStorage.setItem("bcs_after",location.hash)}catch(e){}
+    box.innerHTML=`<div class="card"><h2 class="sec" style="margin-top:0">${esc(name)}</h2>${lockHTML(name)}<p>Sign in to join your choir's room.</p><a class="btn full" href="#chat">Sign in or register</a></div>`; return; }
+  let j; try{ await getMe(); j=await api("/room?choir="+encodeURIComponent(id)); }catch(e){ if(stillOn(id)) box.innerHTML=TOKEN?errCard(e.message):""; if(!TOKEN) openRoom(id); return; }
+  if(!stillOn(id)) return;
+  ROOM={id,name:j.room||name,status:j.status,msgs:j.messages||[],since:j.now||Date.now(),left:j.msgLeft,pending:j.pending||0,reports:j.reports||0,more:!!j.more,idle:0,busy:false};
+  ROOM.last=ROOM.msgs.reduce((a,m)=>Math.max(a,m.id),0);
+  if(!inRoomS(j.status)){ box.innerHTML=gateHTML(); return; }
+  box.innerHTML=roomHTML(); document.body.classList.add("room"); paintMsgs(true); updLeft(); markSeen(); startPoll();
+}
+function manageBtn(){ return ROOM.status==="admin"||(ME&&ME.user.isSuper)?`<div class="row" style="margin-top:8px"><button class="btn ghost sm" onclick="adminPanel()">👥 Manage room${ROOM.pending?` <span class="nb">${ROOM.pending}</span>`:""}</button>${ROOM.status==="admin"?`<button class="btn ghost sm" onclick="adminPanel(true)">🚩 Reports${ROOM.reports?` <span class="nb">${ROOM.reports}</span>`:""}</button>`:""}</div>`:""; }
+function gateHTML(){
+  const s=ROOM.status;
+  return `<div class="card"><h2 class="sec" style="margin-top:0">${esc(ROOM.name)}</h2>${lockHTML(ROOM.name)}
+   ${s==="pending"?`<p>⏳ <b>Your request has been sent.</b> You'll get in once one of the room's admins approves you.</p><button class="btn ghost full" onclick="leaveRoom()">Cancel my request</button>`
+    :s==="removed"?`<p class="muted">You were removed from this room. Please speak to your choir's room admin.</p>`
+    :`<p>Ask to join this room. One of the room's admins will approve you.</p><button class="btn full" onclick="joinRoom(this)">Request to join</button>`}
+   ${manageBtn()}</div>`;
+}
+async function joinRoom(b){ b.disabled=true; const c=D.byId[ROOM.id]||{};
+  try{ await api("/join",{body:{choir:ROOM.id,name:c.name||ROOM.name,division:c.division||""}}); openRoom(ROOM.id); }catch(e){ alertLite(e.message); b.disabled=false; } }
+async function leaveRoom(){ try{ await api("/leave",{body:{choir:ROOM.id}}); openRoom(ROOM.id); }catch(e){ alertLite(e.message); } }
+function roomHTML(){
+  return `<div class="rhd"><div class="rtitle">${esc(ROOM.name)}</div>${lockHTML(ROOM.name)}<div id="mbtns">${manageBtn()}</div></div>
+   <div id="earlier"></div><div id="msgs"></div>
+   <div class="cbar" id="cbar">${pickerHTML()}
+    <form onsubmit="event.preventDefault();sendMsg()"><button type="button" class="ib" onclick="toggleEmoji(this)" aria-label="Emoji">😊</button>
+     <textarea id="mtext" rows="1" maxlength="400" placeholder="Message" oninput="mInput(this)"></textarea>
+     <button type="button" class="ib" id="micb" onclick="startRec()" aria-label="Record voice note">🎤</button><button class="snd" id="sndb" aria-label="Send" hidden>➤</button></form>
+    <div class="left" id="mleft"></div></div>`;
+}
+function msgHTML(m){
+  const play=PLAYING&&PLAYING.id===m.id&&!PLAYING.a.paused;
+  const inner=m.kind==="voice"?`<button class="vn" onclick="event.stopPropagation();playVoice(${m.id})"><span class="pi">${play?"❚❚":"▶"}</span><span class="vbar"></span><span class="vd">🎤 ${fmtDur(m.dur)}</span></button>`:`<div class="mt">${esc(m.body)}</div>`;
+  return `<div class="bub${m.mine?" me":""}" data-id="${m.id}" onclick="msgMenu(${m.id})">${m.mine?"":`<div class="who">${esc(m.name)}</div>`}${inner}<div class="tm">${tmFmt(m.created)}</div></div>`;
+}
+function paintMsgs(toBottom){
+  const box=document.getElementById("msgs"); if(!box) return;
+  const near=toBottom||(window.innerHeight+window.scrollY>=document.body.scrollHeight-200);
+  let last="", h="";
+  ROOM.msgs.forEach(m=>{const d=dayLabel(m.created); if(d!==last){h+=`<div class="dsep"><span>${esc(d)}</span></div>`;last=d;} h+=msgHTML(m);});
+  box.innerHTML=h||`<div class="card"><p class="muted" style="margin:0">No messages yet. Say hello to your choir! 👋</p></div>`;
+  document.getElementById("earlier").innerHTML=ROOM.more?`<p style="text-align:center;margin:4px 0 8px"><button class="lbtn" onclick="loadEarlier(this)">Load earlier messages</button></p>`:"";
+  if(near) window.scrollTo(0,document.body.scrollHeight);
+}
+async function loadEarlier(b){
+  if(!ROOM.msgs.length) return; b.disabled=true; const h0=document.body.scrollHeight, y0=window.scrollY;
+  try{ const j=await api(`/room?choir=${encodeURIComponent(ROOM.id)}&before=${ROOM.msgs[0].id}`);
+    const have=new Set(ROOM.msgs.map(m=>m.id)); ROOM.msgs=[...j.messages.filter(m=>!have.has(m.id)),...ROOM.msgs]; ROOM.more=!!j.more;
+    paintMsgs(false); window.scrollTo(0,y0+document.body.scrollHeight-h0);
+  }catch(e){ alertLite(e.message); b.disabled=false; }
+}
+function updLeft(){ const el=document.getElementById("mleft"); if(!el||!ROOM) return; const ta=document.getElementById("mtext"), n=ta?wc(ta.value):0, L=LIM();
+  el.innerHTML=(n?`<span class="${n>L.msgWords?"over":""}">${n}/${L.msgWords} words</span> · `:"")+(ROOM.left>0?`${ROOM.left} of ${L.msgDaily} messages left today`:`You've used today's ${L.msgDaily} messages. Chat again tomorrow.`); }
+function mInput(ta){ ta.style.height="auto"; ta.style.height=Math.min(ta.scrollHeight,120)+"px"; const has=!!v(ta.value);
+  document.getElementById("sndb").hidden=!has; document.getElementById("micb").hidden=has; updLeft(); }
+function addMine(m){ if(!ROOM.msgs.some(x=>x.id===m.id)) ROOM.msgs.push(m); ROOM.last=Math.max(ROOM.last,m.id); paintMsgs(true); markSeen(); }
+function markSeen(){ if(ROOM) store("bcs_seen_"+ROOM.id,ROOM.last); }
+async function sendMsg(){
+  const ta=document.getElementById("mtext"), t=v(ta.value), L=LIM(); if(!t||ROOM.busy) return;
+  if(wc(t)>L.msgWords) return alertLite(`Please keep each message under ${L.msgWords} words.`);
+  ROOM.busy=true; document.getElementById("sndb").disabled=true;
+  try{ const j=await api("/send",{body:{choir:ROOM.id,text:t}}); ta.value=""; document.querySelector("#cbar .epick").hidden=true; mInput(ta); ROOM.left=j.msgLeft; addMine(j.message); updLeft(); }
+  catch(e){ alertLite(e.message); }
+  ROOM.busy=false; const b=document.getElementById("sndb"); if(b) b.disabled=false;
+}
+function startPoll(){
+  stopPoll();
+  const tick=async()=>{
+    if(!ROOM||!stillOn(ROOM.id)) return stopPoll();
+    if(!document.hidden){ try{
+      const j=await api(`/room?choir=${encodeURIComponent(ROOM.id)}&after=${ROOM.last}&since=${ROOM.since}`);
+      if(!ROOM||!stillOn(ROOM.id)) return;
+      if(!inRoomS(j.status)){ openRoom(ROOM.id); return; }
+      ROOM.since=j.now||ROOM.since; let ch=false;
+      if(j.deleted&&j.deleted.length){ const s=new Set(j.deleted), n=ROOM.msgs.length; ROOM.msgs=ROOM.msgs.filter(m=>!s.has(m.id)); ch=ROOM.msgs.length!==n; }
+      const fresh=(j.messages||[]).filter(m=>!ROOM.msgs.some(x=>x.id===m.id));
+      if(fresh.length){ ROOM.msgs.push(...fresh); ROOM.last=Math.max(ROOM.last,...fresh.map(m=>m.id)); ch=true; ROOM.idle=0; } else ROOM.idle++;
+      if(j.status!==ROOM.status||(j.pending!=null&&(j.pending!==ROOM.pending||j.reports!==ROOM.reports))){ ROOM.status=j.status; ROOM.pending=j.pending||0; ROOM.reports=j.reports||0; const mb=document.getElementById("mbtns"); if(mb) mb.innerHTML=manageBtn(); }
+      if(ch){ paintMsgs(false); markSeen(); }
+    }catch(e){} }
+    POLL=setTimeout(tick,ROOM&&ROOM.idle>35?9000:3500);
+  };
+  POLL=setTimeout(tick,3500);
+}
+function stopPoll(){ clearTimeout(POLL); POLL=null; }
+
+/* message menu: copy / report / delete */
+function msgMenu(id){
+  const m=ROOM&&ROOM.msgs.find(x=>x.id===id); if(!m) return; const opts=[];
+  if(m.kind==="text"&&navigator.clipboard) opts.push(["📋 Copy text",()=>navigator.clipboard.writeText(m.body).then(()=>alertLite("Copied"))]);
+  if(!m.mine) opts.push(["🚩 Report to this room's admins",()=>reportMsg(id)]);
+  if(m.mine||ROOM.status==="admin") opts.push(["🗑 Delete for everyone",()=>delMsg(id),"danger"]);
+  sheet(`${esc(m.mine?"Your message":m.name)} · ${esc(dayLabel(m.created))} ${esc(tmFmt(m.created))}`,opts);
+}
+async function delMsg(id,after){ try{ await api("/delete",{body:{id}}); if(ROOM){ ROOM.msgs=ROOM.msgs.filter(m=>m.id!==id); paintMsgs(false); } alertLite("Message deleted"); if(after) after(); }catch(e){ alertLite(e.message); } }
+async function reportMsg(id){ try{ await api("/report",{body:{id}}); alertLite("Reported to this room's admins. Thank you."); }catch(e){ alertLite(e.message); } }
+
+/* voice notes */
+async function startRec(){
+  const L=LIM();
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder) return alertLite("Voice notes aren't supported on this browser. Try updating it.");
+  if(ROOM.left<=0) return alertLite(`You've used today's ${L.msgDaily} messages.`);
+  let stream; try{ stream=await navigator.mediaDevices.getUserMedia({audio:true}); }catch(e){ return alertLite("Please allow the microphone to record voice notes."); }
+  const mt=["audio/webm;codecs=opus","audio/mp4","audio/webm","audio/ogg;codecs=opus"].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t));
+  let mr; try{ mr=new MediaRecorder(stream,mt?{mimeType:mt,audioBitsPerSecond:32000}:{audioBitsPerSecond:32000}); }catch(e){ mr=new MediaRecorder(stream); }
+  REC={mr,stream,chunks:[],start:Date.now(),send:false,timer:null,room:ROOM.id};
+  mr.ondataavailable=e=>{ if(e.data&&e.data.size) REC&&REC.chunks.push(e.data); };
+  mr.onstop=finishRec; mr.start(1000);
+  const f=document.querySelector("#cbar form"); f.hidden=true;
+  f.insertAdjacentHTML("afterend",`<div class="recbar" id="recbar"><span class="recdot"></span><b id="rect">0:00</b><span class="small muted">/ ${fmtDur(L.voiceSec)}</span><button type="button" class="btn ghost sm" onclick="stopRec(false)">✕ Cancel</button><button type="button" class="btn sm" onclick="stopRec(true)">Send ➤</button></div>`);
+  REC.timer=setInterval(()=>{ if(!REC) return; const s=(Date.now()-REC.start)/1000, el=document.getElementById("rect"); if(el) el.textContent=fmtDur(s); if(s>=L.voiceSec) stopRec(true); },250);
+}
+function stopRec(send){ if(!REC) return; REC.send=send; REC.end=Date.now(); clearInterval(REC.timer); try{ REC.mr.stop(); }catch(e){ finishRec(); } }
+async function finishRec(){
+  const r=REC; if(!r) return; REC=null; r.stream.getTracks().forEach(t=>t.stop());
+  const rb=document.getElementById("recbar"); if(rb) rb.remove(); const f=document.querySelector("#cbar form"); if(f) f.hidden=false;
+  if(!r.send||!ROOM||ROOM.id!==r.room) return;
+  const dur=Math.min(LIM().voiceSec,Math.round(((r.end||Date.now())-r.start)/1000));
+  if(dur<1) return alertLite("Record for at least a second");
+  const type=(r.mr.mimeType||(r.chunks[0]&&r.chunks[0].type)||"audio/webm").split(";")[0];
+  const blob=new Blob(r.chunks,{type});
+  alertLite("Sending voice note…");
+  try{ const j=await api(`/voice?choir=${encodeURIComponent(ROOM.id)}&dur=${dur}`,{body:blob,headers:{"Content-Type":type}}); ROOM.left=j.msgLeft; addMine(j.message); updLeft(); }
+  catch(e){ alertLite(e.message); }
+}
+function setPi(id,t){ document.querySelectorAll(`.bub[data-id="${id}"] .pi, .rep[data-id="${id}"] .pi`).forEach(x=>x.textContent=t); }
+async function playVoice(id){
+  if(PLAYING&&PLAYING.id===id){ if(PLAYING.a.paused){ PLAYING.a.play(); setPi(id,"❚❚"); } else { PLAYING.a.pause(); setPi(id,"▶"); } return; }
+  if(PLAYING){ PLAYING.a.pause(); setPi(PLAYING.id,"▶"); PLAYING=null; }
+  setPi(id,"…");
+  try{
+    if(!VCACHE[id]){ const r=await api("/voice?id="+id,{raw:true}); VCACHE[id]=URL.createObjectURL(await r.blob()); }
+    const a=new Audio(VCACHE[id]); PLAYING={id,a}; a.onended=()=>{ setPi(id,"▶"); PLAYING=null; };
+    await a.play(); setPi(id,"❚❚");
+  }catch(e){ setPi(id,"▶"); PLAYING=null; alertLite("Couldn't play this voice note"); }
+}
+
+/* room admin panel */
+async function adminPanel(reports){
+  const box=openPanel(reports?"Reported messages":"Manage room");
+  try{
+    const j=await api("/admin/room?choir="+encodeURIComponent(ROOM.id)); if(!document.getElementById("pbody")) return;
+    const M=j.members||[], grp=s=>M.filter(m=>m.status===s);
+    const row=(m,btns)=>`<div class="exec"><div class="av sm">${esc(initials(m.name))}</div><div style="min-width:0;flex:1"><div class="n">${esc(m.name)}${m.me?" (you)":""}</div><div class="small muted">${esc(m.phone)}</div></div><div class="abtns">${btns}</div></div>`;
+    M.forEach(m=>PMEM[m.uid]=m.name);
+    const b=(m,a,l,cls="ghost")=>`<button class="btn ${cls} sm" onclick="setMember(${m.uid},'${a}')">${l}</button>`;
+    if(reports){
+      const R=j.reports||[];
+      box.innerHTML=`<p class="small muted">Only this room's admins can see reported messages. Delete anything inappropriate, or keep it if it's fine.</p>`+
+        (R.length?R.map(m=>`<div class="card rep" data-id="${m.id}"><div class="small muted"><b>${esc(m.name)}</b> · ${esc(dayLabel(m.created))} ${esc(tmFmt(m.created))} · reported ${m.n}×</div>
+          ${m.kind==="voice"?`<button class="vn" onclick="playVoice(${m.id})"><span class="pi">▶</span><span class="vbar"></span><span class="vd">🎤 ${fmtDur(m.dur)}</span></button>`:`<p class="mt">${esc(m.body)}</p>`}
+          <div class="row"><button class="btn sm" onclick="delMsg(${m.id},()=>adminPanel(true))">🗑 Delete</button><button class="btn ghost sm" onclick="clearReport(${m.id})">Keep it</button></div></div>`).join("")
+        :`<div class="card"><p class="muted" style="margin:0">No reported messages. 🙏</p></div>`);
+      return;
+    }
+    const pend=grp("pending"), adm=grp("admin"), mem=grp("member"), rem=grp("removed");
+    box.innerHTML=(ROOM.status!=="admin"?`<div class="notice">As app admin you can choose this room's admins and approve members, but you can't read the room's messages unless you are a member.</div>`:"")+
+      `<h2 class="sec">Waiting for approval (${pend.length})</h2><div class="card">${pend.length?pend.map(m=>row(m,b(m,"approve","Approve","")+b(m,"decline","Decline"))).join(""):`<p class="small muted" style="margin:0">No one is waiting.</p>`}</div>
+      <h2 class="sec">Room admins (${adm.length})</h2><div class="card">${adm.length?adm.map(m=>row(m,b(m,"unadmin","Remove admin"))).join(""):`<p class="small muted" style="margin:0">No admins yet. Make the choirmaster or chairman an admin.</p>`}</div>
+      <h2 class="sec">Members (${mem.length})</h2><div class="card">${mem.length?mem.map(m=>row(m,b(m,"admin","Make admin")+b(m,"remove","Remove"))).join(""):`<p class="small muted" style="margin:0">No members yet.</p>`}</div>
+      ${rem.length?`<h2 class="sec">Removed (${rem.length})</h2><div class="card">${rem.map(m=>row(m,b(m,"restore","Allow back"))).join("")}</div>`:""}`;
+  }catch(e){ box.innerHTML=`<div class="card"><p>${esc(e.message)}</p></div>`; }
+}
+const PMEM={};
+function setMember(uid,action){ const name=esc(PMEM[uid]||"this person");
+    const go=async()=>{ try{ await api("/admin/set",{body:{choir:ROOM.id,user:uid,action}}); alertLite("Done"); adminPanel(); refreshRoomCounts(); }catch(e){ alertLite(e.message); } };
+  if(action==="remove") sheet(`Remove <b>${name}</b> from this room?`,[["Yes, remove them",go,"danger"]]);
+  else if(action==="decline") sheet(`Decline <b>${name}</b>'s request?`,[["Yes, decline",go,"danger"]]);
+  else go();
+}
+async function clearReport(id){ try{ await api("/admin/clear-report",{body:{id}}); adminPanel(true); refreshRoomCounts(); }catch(e){ alertLite(e.message); } }
+async function refreshRoomCounts(){ try{ const j=await api(`/room?choir=${encodeURIComponent(ROOM.id)}&after=${ROOM.last}`); ROOM.pending=j.pending||0; ROOM.reports=j.reports||0;
+  if(j.status!==ROOM.status){ ROOM.status=j.status; if(!document.getElementById("msgs")||!inRoomS(j.status)) return openRoom(ROOM.id); }
+  const mb=document.getElementById("mbtns"); if(mb) mb.innerHTML=manageBtn(); else { const r=document.getElementById("room"); if(r&&!inRoomS(ROOM.status)) r.innerHTML=gateHTML(); } }catch(e){} }
+
+/* ---------- event comments & reactions ---------- */
+function evKey(e){ const s=v(e.title)+"|"+v(e.date); let h=5381; for(let i=0;i<s.length;i++) h=(Math.imul(h,33)^s.charCodeAt(i))>>>0; return "e"+h.toString(36)+s.length.toString(36); }
+function socHTML(e){
+  if(!chatOn()) return ""; const k=evKey(e);
+  return `<div class="evsoc" data-ev="${k}"><div class="rxs">${REACTS.map(r=>`<button type="button" class="rx" data-e="${r}" onclick="react('${k}','${r}')">${r}<span></span></button>`).join("")}</div>
+   <button type="button" class="cmtb" onclick="toggleCmts('${k}')">💬 <span class="cn">Comments</span></button><div class="cmts" hidden></div></div>`;
+}
+async function loadEventMeta(keys){
+  keys=keys||[...document.querySelectorAll(".evsoc")].map(x=>x.dataset.ev); if(!keys.length) return;
+  try{ const j=await api("/events?keys="+keys.join(","));
+    Object.entries(j.events||{}).forEach(([k,o])=>{ const el=document.querySelector(`.evsoc[data-ev="${k}"]`); if(!el) return;
+      el.querySelectorAll(".rx").forEach(b=>{ const n=o.reactions[b.dataset.e]||0; b.querySelector("span").textContent=n?" "+n:""; b.classList.toggle("on",o.mine===b.dataset.e); });
+      el.querySelector(".cn").textContent=o.count?`${o.count} comment${o.count>1?"s":""}`:"Comment"; });
+  }catch(e){}
+}
+async function react(k,e){
+  if(!TOKEN) return sheet("Sign in to react and comment on events.",[["Sign in or register",goSignIn]]);
+  const el=document.querySelector(`.evsoc[data-ev="${k}"]`);
+  el.querySelectorAll(".rx").forEach(b=>{ const sp=b.querySelector("span"); let n=parseInt(sp.textContent)||0;
+    if(b.classList.contains("on")){ n--; b.classList.remove("on"); } else if(b.dataset.e===e){ n++; b.classList.add("on"); }
+    sp.textContent=n>0?" "+n:""; });
+  try{ await api("/react",{body:{ev:k,emoji:e}}); }catch(err){ alertLite(err.message); }
+  loadEventMeta([k]);
+}
+function toggleCmts(k){ const box=document.querySelector(`.evsoc[data-ev="${k}"] .cmts`); box.hidden=!box.hidden; if(!box.hidden) loadCmts(k); }
+async function loadCmts(k,older){
+  const box=document.querySelector(`.evsoc[data-ev="${k}"] .cmts`); if(!box) return;
+  if(!older) box.innerHTML=`<p class="small muted">Loading comments…</p>`;
+  try{
+    const st=CM[k]||{list:[]}, before=older&&st.list.length?st.list[0].id:0;
+    const j=await api(`/comments?ev=${k}${before?"&before="+before:""}`);
+    CM[k]={list:before?[...j.comments,...st.list]:j.comments,more:j.more,left:j.left,mod:j.canModerate};
+    paintCmts(k,!older);
+  }catch(e){ box.innerHTML=`<p class="small">${esc(e.message)}</p>`; }
+}
+function cmtHTML(k,c,mod){ return `<div class="cmt"><div class="av sm">${esc(initials(c.name))}</div><div style="min-width:0;flex:1"><div><b>${esc(c.name)}</b>${c.choir?` <span class="small muted">· ${esc(c.choir)}</span>`:""}</div><div class="mt">${esc(c.body)}</div>
+   <div class="small muted">${esc(dayLabel(c.created))} ${esc(tmFmt(c.created))}${c.mine||mod?` · <button class="lbtn" onclick="delCmt('${k}',${c.id})">Delete</button>`:""}</div></div></div>`; }
+function paintCmts(k,keepDraft){
+  const box=document.querySelector(`.evsoc[data-ev="${k}"] .cmts`); if(!box) return; const st=CM[k], L=LIM();
+  const draft=keepDraft&&box.querySelector("textarea")?box.querySelector("textarea").value:"";
+  const quick=["Thank You Father 🙏","I'll be there","Congratulations 🎉","Wow 😮"];
+  box.innerHTML=(st.more?`<button class="lbtn" onclick="loadCmts('${k}',true)">See earlier comments</button>`:"")+
+    (st.list.length?st.list.map(c=>cmtHTML(k,c,st.mod)).join(""):`<p class="small muted">No comments yet. Be the first!</p>`)+
+    (!TOKEN?`<button class="btn ghost full sm" onclick="goSignIn()">Sign in to comment</button>`
+     :st.left<=0?`<p class="small muted">You've posted ${L.cmtPerEvent} comments on this event today.</p>`
+     :`<form class="cform" onsubmit="event.preventDefault();postCmt('${k}',this)">
+        <div class="starters">${quick.map(q=>`<button type="button" onclick="const t=this.closest('form').querySelector('textarea');t.value=this.textContent;t.dispatchEvent(new Event('input'))">${esc(q)}</button>`).join("")}</div>
+        <textarea rows="2" maxlength="350" placeholder="Write a comment (up to ${L.cmtWords} words)…" oninput="cInput(this)">${esc(draft)}</textarea>
+        <div class="row" style="align-items:center"><button type="button" class="ib" onclick="toggleEmoji(this)" aria-label="Emoji">😊</button><span class="small muted cw"></span><button class="btn sm" style="margin-left:auto">Post</button></div>${pickerHTML()}</form>`);
+}
+function cInput(ta){ const n=wc(ta.value), L=LIM(), el=ta.closest("form").querySelector(".cw"); el.innerHTML=n?`<span class="${n>L.cmtWords?"over":""}">${n}/${L.cmtWords} words</span>`:""; }
+async function postCmt(k,f){
+  const ta=f.querySelector("textarea"), t=v(ta.value), L=LIM(); if(!t) return;
+  if(wc(t)>L.cmtWords) return alertLite(`Please keep comments under ${L.cmtWords} words.`);
+  const b=f.querySelector("button.btn"); b.disabled=true;
+  try{ const j=await api("/comment",{body:{ev:k,text:t}}); CM[k].list.push(j.comment); CM[k].left=j.left; paintCmts(k,false); loadEventMeta([k]); }
+  catch(e){ alertLite(e.message); b.disabled=false; }
+}
+function delCmt(k,id){ sheet("Delete this comment?",[["Yes, delete",async()=>{ try{ await api("/comment/delete",{body:{id}}); CM[k].list=CM[k].list.filter(c=>c.id!==id); paintCmts(k,true); loadEventMeta([k]); }catch(e){ alertLite(e.message); } },"danger"]]); }
+
 /* ============ SEARCH ============ */
 const STOP=new Set("names name of the all list show me who were was are is holder holders office offices past former previous ex current present now in for a an and to please give".split(" "));
 const norm=s=>v(s).toLowerCase().replace(/[^\p{L}\p{N}\s]/gu," ").replace(/\s+/g," ").trim();
@@ -651,15 +1101,21 @@ function render(){
   clr.style.display=q?"block":"none";
   const h=decodeURIComponent((location.hash||"#home").slice(1));
   const [page,...rest]=h.split("/"); const arg=rest.join("/");
-  document.querySelectorAll("nav.tabs a").forEach(a=>a.classList.toggle("on",a.dataset.t===(page==="choir"?"choirs":page==="office"?"fellowship":page==="gist"?"gists":page)));
-  const isHome=!q&&(page==="home"||!["fellowship","choirs","events","choir","office","music","gists","gist"].includes(page));
+  document.querySelectorAll("nav.tabs a").forEach(a=>a.classList.toggle("on",a.dataset.t===(page==="choir"?"choirs":page==="office"?"fellowship":page==="gist"?"gists":page==="room"?"chat":page)));
+  const isHome=!q&&(page==="home"||!["fellowship","choirs","events","choir","office","music","gists","gist","chat","room"].includes(page));
   document.body.classList.toggle("music",!q&&page==="music");
+  document.body.classList.toggle("room",!q&&page==="room");
+  if(page!=="room"||q){ stopPoll(); if(REC) stopRec(false); ROOM=null; }
+  closeSheet(); closePanel();
   document.body.classList.toggle("home",isHome);
   document.body.classList.toggle("show-search",page==="choirs"||!!q);
   if(q){ V.innerHTML=viewSearch(q); return; }
   if(page==="music"){V.innerHTML=viewMusic();window.scrollTo(0,document.body.scrollHeight);return;}
-  V.innerHTML = page==="fellowship"?viewFellowship(): page==="choirs"?viewChoirs(): page==="events"?viewEvents(): page==="gists"?viewGists(): page==="gist"?viewGist(arg): page==="music"?viewMusic():
+  V.innerHTML = page==="fellowship"?viewFellowship(): page==="choirs"?viewChoirs(): page==="events"?viewEvents(): page==="gists"?viewGists(): page==="gist"?viewGist(arg): page==="music"?viewMusic(): page==="chat"?viewChat(): page==="room"?viewRoom(arg):
     page==="choir"?viewChoir(arg): page==="office"?viewOffice(arg): viewHome();
+  if(page==="chat") loadChatHome();
+  else if(page==="room") openRoom(arg);
+  else if(page==="events"&&chatOn()) loadEventMeta();
   V.querySelectorAll("details.div").forEach(d=>d.addEventListener("toggle",()=>{
     const open=[...V.querySelectorAll("details.div[open]")].map(x=>x.dataset.d);try{sessionStorage.setItem("bcs_open",JSON.stringify(open))}catch(e){}}));
 }
