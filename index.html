@@ -826,7 +826,7 @@ function pushCard(){
   const p=pushPerm();
   const st=p==="granted"?"On ✅":p==="denied"?"Blocked in your phone settings":"Off";
   return `<div class="card"><div class="row" style="align-items:center"><div style="flex:1;min-width:0"><div class="small muted">🔔 Notifications</div><b>${st}</b></div>
-   ${p==="granted"?`<button class="btn ghost sm" onclick="pushTest(this)">Test</button><button class="btn ghost sm" onclick="pushOff()">Turn off</button>`:p==="denied"?"":`<button class="btn sm" onclick="pushOn()">Turn on</button>`}</div>
+   ${p==="granted"?`${ME&&ME.user&&ME.user.isSuper?`<button class="btn ghost sm" onclick="pushTest(this)">Test</button>`:""}<button class="btn ghost sm" onclick="pushOff()">Turn off</button>`:p==="denied"?"":`<button class="btn sm" onclick="pushOn()">Turn on</button>`}</div>
    ${p==="denied"?`<p class="small muted" style="margin-bottom:0">To allow them: in Chrome tap ⋮ → Settings → Site settings → Notifications, and allow this site.</p>`:""}</div>`;
 }
 async function swReg(){ const r=await navigator.serviceWorker.register("sw.js"); await navigator.serviceWorker.ready; return r; }
