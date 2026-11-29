@@ -615,7 +615,7 @@ function viewChoirs(){
   const arr=[...groups.values()]; if(other.list.length) arr.push(other);
   const openSaved=(()=>{try{return JSON.parse(sessionStorage.getItem("bcs_open")||"[]")}catch(e){return[]}})();
   const states=new Set(D.choirs.map(c=>v(c.state).toLowerCase()).filter(Boolean)).size;
-  return `<div class="stats cstats"><div class="stat"><b>${D.choirs.length}</b><span>Choir${D.choirs.length===1?"":"s"} on the app</span></div><div class="stat"><b>${arr.filter(g=>g.list.length).length}</b><span>Divisions</span></div><div class="stat"><b>${states}</b><span>State${states===1?"":"s"}</span></div></div>
+  return `<div class="stats cstats"><div class="stat"><b>${D.choirs.length}</b><span>Choir${D.choirs.length===1?"":"s"} on the app</span></div><div class="stat"><b>${D.divisions.filter(d=>d.toLowerCase()!=="divisions").length}</b><span>Divisions</span></div><div class="stat"><b>${states}</b><span>State${states===1?"":"s"}</span></div></div>
   <h2 class="sec">Choirs by Division</h2><p class="small muted" style="margin:0 2px 12px">Tap a division to see its choirs, or use the search bar.</p>
   ${arr.map((g,i)=>`<details class="div" data-d="${esc(g.name)}" ${openSaved.includes(g.name)?"open":""}><summary><span class="rank">${g===other?"–":i+1}</span><span class="dn">${esc(g.name)}</span><span class="cnt">${g.list.length}</span><span class="chev">›</span></summary>
    <div class="clist">${g.list.length?g.list.map(choirRow).join(""):`<div class="empty">No choirs added yet.</div>`}</div></details>`).join("")}`;
