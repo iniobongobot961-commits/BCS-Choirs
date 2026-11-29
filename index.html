@@ -510,8 +510,8 @@ async function loadAll(){
   D.events = T.events.filter(r=>v(r[2])&&/^approved$/i.test(v(r[9]))).map(r=>({
     id:v(r[0]),title:v(r[2]),date:v(r[3]),time:v(r[4]),venue:v(r[5]),maps:v(r[6]),details:v(r[7]),poster:v(r[8])
   }));
-  D.gists = (T.gists||[]).filter(r=>v(r[3])&&/^approved$/i.test(v(r[7]))).map((r,i)=>({
-    id:v(r[0])||("g"+i),date:v(r[1]),cat:v(r[2])||"Other",title:v(r[3]),body:v(r[4]),photo:v(r[5]),by:v(r[6])
+  D.gists = (T.gists||[]).filter(r=>(v(r[3])||v(r[4]))&&/^approved$/i.test(v(r[7]))).map((r,i)=>({
+    id:v(r[0])||("g"+i),date:v(r[1]),cat:v(r[2])||"Other",title:"",body:v(r[4])||v(r[3]),photo:v(r[5]),by:v(r[6])
   }));
   { const ag=await appG; if(ag){ APPG=ag; }
     const hid=new Set((APPG.hidden||[]).map(String));
@@ -721,8 +721,8 @@ function viewGists(){
   ${D.gists.length?`<div class="cats">${cats.map(c=>`<button class="${c===gistCat?"on":""}" onclick="gistCat=this.textContent;render()">${esc(c)}</button>`).join("")}</div>`:""}
   ${list.length?list.map(g=>{const ex=g.body.length>170?g.body.slice(0,170).replace(/\s+\S*$/,"")+"…":g.body;
     return `<a class="card gist" href="#gist/${slug(g.id)}">${g.photo?`<img src="${esc(imgUrl(g.photo))}" alt="" loading="lazy" onerror="this.remove()">`:""}<div class="in">
-      <span class="gcat">${esc(g.cat)}</span><div class="gtitle">${esc(g.title)}</div>
-      <div class="gmeta">${[gDate(g),g.by?"By "+g.by:""].filter(Boolean).map(esc).join(" · ")}</div>
+      <span class="gcat">${esc(g.cat)}</span>
+      <div class="gmeta" style="margin-top:6px">${[gDate(g),g.by?"By "+g.by:""].filter(Boolean).map(esc).join(" · ")}</div>
       <p class="gex">${esc(ex)}</p><span class="gmore">Read more ›</span></div></a>`}).join("")
    :`<div class="card"><p class="muted" style="margin:0">New posts are coming soon. Check back!</p></div>`}`;
 }
@@ -731,8 +731,8 @@ function viewGist(id){
   if(g&&EDITING===id&&isAdmin()) return `<button class="back" onclick="EDITING='';render()">‹ Cancel editing</button>`+gistForm([...new Set(D.gists.map(x=>x.cat))],g);
   if(!g) return `<button class="back" onclick="location.hash='#gists'">‹ Gists</button><div class="card">Post not found.</div>`;
   return `<button class="back" onclick="history.length>1?history.back():location.hash='#gists'">‹ Back</button>
-  <div class="card gfull"><span class="gcat">${esc(g.cat)}</span><h1 class="gtitle" style="font-size:24px">${esc(g.title)}</h1>
-   <div class="gmeta">${[gDate(g),g.by?"By "+g.by:""].filter(Boolean).map(esc).join(" · ")}</div>
+  <div class="card gfull"><span class="gcat">${esc(g.cat)}</span>
+   <div class="gmeta" style="margin-top:6px">${[gDate(g),g.by?"By "+g.by:""].filter(Boolean).map(esc).join(" · ")}</div>
    ${g.photo?`<img src="${esc(imgUrl(g.photo))}" alt="" onerror="this.remove()">`:""}
    <div class="body" style="margin-top:12px">${esc(g.body)}</div></div>
   <button class="btn ghost full" onclick="shareGist('${esc(g.id)}')">Share this post</button>
@@ -740,8 +740,9 @@ function viewGist(id){
 }
 function shareGist(id){
   const g=D.gists.find(x=>x.id===id); const url=location.href.split("#")[0]+"#gist/"+encodeURIComponent(id);
-  const text=g.title+"\n— Gists & More, "+D.settings.appName;
-  if(navigator.share) navigator.share({title:g.title,text,url}).catch(()=>{});
+  const w=v(g.body).split(/\s+/).filter(Boolean), lead=w.slice(0,12).join(" ")+(w.length>12?"…":"");
+  const text=g.cat+": "+lead+"\n— Gists & More, "+D.settings.appName;
+  if(navigator.share) navigator.share({title:g.cat,text,url}).catch(()=>{});
   else if(navigator.clipboard) navigator.clipboard.writeText(text+"\n"+url).then(()=>alertLite("Link copied"));
 }
 
@@ -843,7 +844,6 @@ function gistForm(cats,g){
   <form class="gform" onsubmit="event.preventDefault();${g?`saveGist(this,'${esc(g.id)}')`:"postGist(this)"}" oninput="this.classList.add('dirty')">
    <label class="fl">Category<input class="pfilter" name="cat" list="gcats" maxlength="30" placeholder="e.g. Fun Fact" value="${val("cat")}" required></label>
    <datalist id="gcats">${list.map(c=>`<option value="${esc(c)}">`).join("")}</datalist>
-   <label class="fl">Title<input class="pfilter" name="title" maxlength="120" placeholder="Post title" value="${val("title")}" required></label>
    <label class="fl">Post<textarea class="pfilter" name="text" rows="9" maxlength="5000" placeholder="Write your post… emojis are fine 🎶" required>${val("body")}</textarea></label>
    <label class="fl">Written by (optional)<input class="pfilter" name="by" maxlength="60" placeholder="Leave empty to show no name" value="${val("by")}"></label>
    ${g&&g.photo?`<img src="${esc(imgUrl(g.photo))}" alt="" style="max-width:100%;border-radius:10px;display:block;margin-bottom:6px" onerror="this.remove()">
@@ -862,7 +862,7 @@ async function saveGist(f,id){
     const file=el("flyer").files&&el("flyer").files[0];
     const photo=file?await shrinkPhoto(file):null;
     const rm=!!(el("rmphoto")&&el("rmphoto").checked);
-    const j=await api("/gist/edit",{body:{id,cat:el("cat").value,title:el("title").value,text:el("text").value,by:el("by").value,
+    const j=await api("/gist/edit",{body:{id,cat:el("cat").value,title:"",text:el("text").value,by:el("by").value,
       removePhoto:rm||!!photo, created:g.t||Date.now(), photoUrl:g.app?"":g.photo}});
     if(photo){ try{ await api("/gist/photo?id="+j.id,{body:photo,headers:{"Content-Type":"image/jpeg"}}); }catch(e){ alertLite("Saved, but the photo didn't upload."); } }
     f.classList.remove("dirty"); EDITING=""; await loadAll(); alertLite("✅ Saved");
@@ -875,7 +875,7 @@ async function postGist(f){
   try{
     const file=el("flyer").files&&el("flyer").files[0];
     const photo=file?await shrinkPhoto(file):null;
-    const j=await api("/gist",{body:{cat:el("cat").value,title:el("title").value,text:el("text").value,by:el("by").value,notify:el("notify").checked}});
+    const j=await api("/gist",{body:{cat:el("cat").value,title:"",text:el("text").value,by:el("by").value,notify:el("notify").checked}});
     if(photo){ try{ await api("/gist/photo?id="+j.id,{body:photo,headers:{"Content-Type":"image/jpeg"}}); }catch(e){ alertLite("Posted, but the photo didn't upload."); } }
     f.classList.remove("dirty"); await loadAll(); alertLite("✅ Posted");
     location.hash="#gist/A"+j.id; render();
@@ -883,7 +883,7 @@ async function postGist(f){
 }
 function delGist(id){
   const g=D.gists.find(x=>x.id===id);
-  sheet(`Delete <b>${esc(g?g.title:"this post")}</b>?${g&&!g.app?"<br><br><span class='small'>This post is in your Google Sheet. It will be hidden from the app; the Sheet row stays.</span>":""}`,[["Yes, delete it",async()=>{
+  sheet(`Delete this <b>${esc(g?g.cat:"")}</b> post?${g&&!g.app?"<br><br><span class='small'>This post is in your Google Sheet. It will be hidden from the app; the Sheet row stays.</span>":""}`,[["Yes, delete it",async()=>{
     try{ await api("/gist/delete",{body:{id}}); if(g&&g.app) APPG.posts=APPG.posts.filter(p=>"A"+p.id!==id); else APPG.hidden=[...(APPG.hidden||[]),id];
       D.gists=D.gists.filter(x=>x.id!==id); alertLite("🗑 Deleted"); location.hash="#gists"; render(); }
     catch(e){ alertLite(e.message); } },"danger"]]);
