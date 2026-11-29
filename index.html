@@ -122,6 +122,15 @@ details.more summary{cursor:pointer;font-weight:600;color:var(--crimson);padding
 .pushbar{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--gold-soft);border-radius:14px;padding:10px 12px;margin-bottom:12px;box-shadow:var(--shadow)}
 .pushbar .tx{flex:1;min-width:0;font-size:13.5px;line-height:1.3}
 .pushbar .x{background:none;border:0;font-size:20px;color:var(--muted);padding:0 2px}
+.bell{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:30;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.bell[hidden],body.room .bell,body.music .bell{display:none}
+header.top .brand{padding-right:46px}
+.welcome{position:fixed;inset:0;z-index:70;background:linear-gradient(160deg,#4a2a7f,#2f1856);display:flex;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom));overflow:auto}
+.wbox{background:#fff;border-radius:20px;max-width:420px;width:100%;padding:22px 20px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.wbox h2{font-family:Georgia,serif;color:var(--crimson);margin:4px 0 4px;font-size:22px;text-align:center}
+.wbox .wsub{text-align:center;color:var(--muted);font-size:14px;margin:0 0 16px}
+.wbox .wico{font-size:40px;text-align:center;line-height:1}
+.wbox .lbtn{display:block;margin:12px auto 0}
 .notice{background:var(--gold-soft);border-radius:12px;padding:10px 12px;font-size:13.5px;margin-bottom:12px}
 body.home header.top{display:none}
 body.home main{padding:0;max-width:none}
@@ -280,6 +289,8 @@ body.room main{padding-bottom:calc(160px + env(safe-area-inset-bottom))}
 .cform .epick{margin-top:6px}
 .lbtn{border:0;background:none;color:var(--crimson);font-weight:700;font-size:13.5px;padding:4px 0;cursor:pointer}
 @media (max-width:420px){.evsoc{margin-left:0}}
+.evsoc.gsoc{margin:12px 0 4px}
+.gsoc .rx{font-size:17px;padding:6px 12px}
 
 /* ---- friendlier rooms: header & backgrounds ---- */
 .rhd{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:18px;padding:10px 10px 10px 12px;box-shadow:var(--shadow);margin-bottom:8px}
@@ -376,6 +387,7 @@ body.t-night .rhd .rtitle{color:#ece8f4}
   <div class="iname">BROTHERHOOD OF THE CROSS AND STAR CHOIRS</div>
   <div class="credit">App built by <b>Iniobong Obot</b></div>
 </div>
+<button class="bell" id="bell" hidden aria-label="Notifications" onclick="bellTap()">🔔</button>
 <header class="top">
   <div class="brand">
     <div class="cncf"><svg viewBox="0 0 200 140" role="img" aria-label="CNCF"><g fill="none" stroke="#4a2a7f" stroke-linecap="round"><path d="M98.8,26.2 A52,62 0 1,0 98.8,113.8" stroke-width="8"/><path d="M91.7,32.6 A42,51 0 1,0 91.7,107.4" stroke-width="3"/></g><g stroke="#4a2a7f" stroke-width="2.6" stroke-linejoin="round"><path fill="#fff" d="M51,53 L22,56 Q17,61 22,67 L46,66 L39,113 L83,113 L75,66 L93,59 L104,45 L108,41 L104,38 L98,44 L85,53 L69,53 Z"/><ellipse cx="60" cy="41" rx="7.5" ry="10.5" fill="#fff"/><circle cx="110" cy="37" r="4.5" fill="#fff"/><path fill="none" d="M50,74 L47,110 M57,72 L56,110 M64,72 L65,110 M71,74 L74,110"/></g><text x="97" y="104" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="36" fill="#4a2a7f" letter-spacing="-1">NCF</text><path d="M98,111 H186" stroke="#4a2a7f" stroke-width="3"/></svg></div>
@@ -723,7 +735,7 @@ function viewGists(){
     return `<a class="card gist" href="#gist/${slug(g.id)}">${g.photo?`<img src="${esc(imgUrl(g.photo))}" alt="" loading="lazy" onerror="this.remove()">`:""}<div class="in">
       <span class="gcat">${esc(g.cat)}</span>
       <div class="gmeta" style="margin-top:6px">${[gDate(g),g.by?"By "+g.by:""].filter(Boolean).map(esc).join(" · ")}</div>
-      <p class="gex">${esc(ex)}</p><span class="gmore">Read more ›</span></div></a>`}).join("")
+      <p class="gex">${esc(ex)}</p><span class="gmore">Read more ›</span>${gistRx(g)}</div></a>`}).join("")
    :`<div class="card"><p class="muted" style="margin:0">New posts are coming soon. Check back!</p></div>`}`;
 }
 function viewGist(id){
@@ -734,9 +746,14 @@ function viewGist(id){
   <div class="card gfull"><span class="gcat">${esc(g.cat)}</span>
    <div class="gmeta" style="margin-top:6px">${[gDate(g),g.by?"By "+g.by:""].filter(Boolean).map(esc).join(" · ")}</div>
    ${g.photo?`<img src="${esc(imgUrl(g.photo))}" alt="" onerror="this.remove()">`:""}
-   <div class="body" style="margin-top:12px">${esc(g.body)}</div></div>
+   <div class="body" style="margin-top:12px">${esc(g.body)}</div>${gistRx(g)}</div>
   <button class="btn ghost full" onclick="shareGist('${esc(g.id)}')">Share this post</button>
   ${isAdmin()?`<div class="row" style="margin-top:10px"><button class="btn ghost" style="flex:1" onclick="EDITING='${esc(g.id)}';render();scrollTo(0,0)">✏️ Edit</button><button class="btn ghost" style="flex:1;color:#b00020;border-color:#b00020" onclick="delGist('${esc(g.id)}')">🗑 Delete</button></div>`:""}`;
+}
+function gistKey(g){ const s="gist|"+v(g.id); let h=5381; for(let i=0;i<s.length;i++) h=(Math.imul(h,33)^s.charCodeAt(i))>>>0; return "g"+h.toString(36)+s.length.toString(36); }
+function gistRx(g){
+  if(!chatOn()) return ""; const k=gistKey(g);
+  return `<div class="evsoc gsoc" data-ev="${k}" onclick="event.preventDefault();event.stopPropagation()"><div class="rxs">${REACTS.map(r=>`<button type="button" class="rx" data-e="${r}" onclick="event.preventDefault();event.stopPropagation();react('${k}','${r}')">${r}<span></span></button>`).join("")}</div></div>`;
 }
 function shareGist(id){
   const g=D.gists.find(x=>x.id===id); const url=location.href.split("#")[0]+"#gist/"+encodeURIComponent(id);
@@ -894,14 +911,31 @@ const pushOK=()=>chatOn()&&"serviceWorker" in navigator&&"PushManager" in window
 const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent);
 const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 const pushPerm=()=>("Notification" in window)?Notification.permission:"default";
+const pushOffFlag=()=>load("bcs_push_off")==="1";
+// "on", "off", "blocked", "ios" (iPhone not yet on Home Screen) or "na" (not supported)
+function pushState(){
+  if(isIOS()&&!standalone()&&chatOn()) return "ios";
+  if(!pushOK()) return "na";
+  const p=pushPerm();
+  if(p==="denied") return "blocked";
+  return p==="granted"&&!pushOffFlag()?"on":"off";
+}
+function updateBell(){ const b=document.getElementById("bell"); if(!b) return; const st=pushState();
+  b.hidden=st==="na"; b.textContent=st==="on"?"🔔":"🔕"; b.setAttribute("aria-label",st==="on"?"Notifications on":"Notifications off"); }
+function bellTap(){
+  const st=pushState();
+  if(st==="on") sheet("🔔 <b>Notifications are on</b><br><span class='small'>New events, Gists &amp; More and your choir room.</span>",[["Turn off notifications",pushOff,"danger"]],"Keep them on");
+  else if(st==="blocked") sheet("🔕 <b>Notifications are blocked on this phone.</b><br><br><span class='small'>In Chrome tap ⋮ → Settings → Site settings → Notifications, allow this site, then come back and tap the bell again.</span>",[],"OK");
+  else sheet("🔕 <b>Notifications are off</b><br><span class='small'>Turn them on to hear about new events, Gists &amp; More and your choir room.</span>",[["🔔 Turn on notifications",pushOn]],"Not now");
+}
 function pushBar(){
-  if(load("bcs_push_hide")==="1"||pushPerm()!=="default") return "";
+  if(load("bcs_push_hide")==="1"||pushPerm()!=="default"||pushOffFlag()) return "";
   if(!pushOK()&&!(isIOS()&&!standalone())) return "";
   return `<div class="pushbar" id="pushbar"><div style="font-size:22px">🔔</div><div class="tx"><b>Get notified</b><br>New events, Gists &amp; More and your choir room.</div><button class="btn sm" onclick="pushOn()">Turn on</button><button class="x" aria-label="Hide" onclick="store('bcs_push_hide','1');this.parentNode.remove()">×</button></div>`;
 }
 function pushCard(){
   if(!pushOK()&&!(isIOS()&&!standalone())) return "";
-  const p=pushPerm();
+  const ps=pushState(), p=ps==="on"?"granted":ps==="blocked"?"denied":"default";
   const st=p==="granted"?"On ✅":p==="denied"?"Blocked in your phone settings":"Off";
   return `<div class="card"><div class="row" style="align-items:center"><div style="flex:1;min-width:0"><div class="small muted">🔔 Notifications</div><b>${st}</b></div>
    ${p==="granted"?`${ME&&ME.user&&ME.user.isSuper?`<button class="btn ghost sm" onclick="pushTest(this)">Test</button>`:""}<button class="btn ghost sm" onclick="pushOff()">Turn off</button>`:p==="denied"?"":`<button class="btn sm" onclick="pushOn()">Turn on</button>`}</div>
@@ -909,22 +943,24 @@ function pushCard(){
 }
 async function swReg(){ const r=await navigator.serviceWorker.register("sw.js"); await navigator.serviceWorker.ready; return r; }
 async function pushOn(){
-  if(isIOS()&&!standalone()){ sheet(`🔔 <b>On iPhone, add the app to your Home Screen first.</b><br><br>Tap the Share button <b>⬆</b> in Safari, choose <b>Add to Home Screen</b>, open the app from there, then turn notifications on.`,[]); return; }
-  if(!pushOK()){ alertLite("This phone or browser doesn't support notifications."); return; }
+  if(isIOS()&&!standalone()){ closeWelcome(); sheet(`🔔 <b>On iPhone, add the app to your Home Screen first.</b><br><br>Tap the Share button <b>⬆</b> in Safari, choose <b>Add to Home Screen</b>, open the app from there, then turn notifications on.`,[]); return; }
+  if(!pushOK()){ alertLite("This phone or browser doesn't support notifications."); return false; }
+  let ok=false;
   try{
     const perm=await Notification.requestPermission();
-    if(perm!=="granted"){ render(); return; }
+    if(perm!=="granted"){ render(); if(perm==="denied") alertLite("Notifications are blocked. You can allow them in Chrome's site settings."); return false; }
     const reg=await swReg();
     const {key}=await api("/push/key");
     let sub=await reg.pushManager.getSubscription();
     if(!sub) sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
     await api("/push/sub",{body:{sub:sub.toJSON()}});
+    store("bcs_push_off",""); store("bcs_push_sync",""); ok=true;
     alertLite("🔔 Notifications are on");
   }catch(e){ alertLite("Couldn't turn on notifications. Please try again."); }
-  render();
+  render(); return ok;
 }
 async function pushSync(){
-  try{ if(!pushOK()||pushPerm()!=="granted") return;
+  try{ if(!pushOK()||pushPerm()!=="granted"||pushOffFlag()) return;
     const reg=await navigator.serviceWorker.getRegistration(); if(!reg) return;
     let sub=await reg.pushManager.getSubscription();
     if(!sub){ const {key}=await api("/push/key"); sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key}); }
@@ -942,9 +978,11 @@ async function pushTest(b){
   b.disabled=false;
 }
 async function pushOff(){
+  store("bcs_push_off","1");
   try{ const reg=await navigator.serviceWorker.getRegistration(); const sub=reg&&await reg.pushManager.getSubscription();
     if(sub){ await api("/push/unsub",{body:{endpoint:sub.endpoint}}).catch(()=>{}); await sub.unsubscribe(); }
-    store("bcs_push_sync",""); alertLite("Notifications turned off"); }catch(e){}
+    store("bcs_push_sync",""); }catch(e){}
+  alertLite("🔕 Notifications turned off. Tap the bell to turn them back on.");
   setTimeout(render,300);
 }
 function sendAnnounce(f){
@@ -977,16 +1015,64 @@ function toggleEmoji(btn){ const p=btn.closest(".cform,.cbar").querySelector(".e
 function insEmoji(btn,e){ const ta=btn.closest(".cform,.cbar").querySelector("textarea"); const s=ta.selectionStart??ta.value.length, en=ta.selectionEnd??s;
   ta.value=ta.value.slice(0,s)+e+ta.value.slice(en); ta.selectionStart=ta.selectionEnd=s+e.length; ta.dispatchEvent(new Event("input")); }
 
+/* ---------- sign in with phone number (shared by welcome screen and Chat tab) ---------- */
+let ENTER={name:false,pin:false,phone:""};
+function enterFormHTML(where){
+  return `<form class="enterf" onsubmit="event.preventDefault();doEnter(this,'${where}')">
+    <label class="fl">Your name<input name="fullname" maxlength="40" placeholder="e.g. Bro John Ekott" autocomplete="name" value="${esc(ENTER.fname||"")}" required></label>
+    <label class="fl">Phone number (with country code)<input name="phone" type="tel" inputmode="tel" placeholder="+234 803 123 4567" autocomplete="tel" value="${esc(ENTER.phone)}" required></label>
+    ${ENTER.pin?`<label class="fl">Admin PIN<input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" autocomplete="current-password" required></label>`:""}
+    <button class="btn full">Continue</button><p class="small ferr" style="color:#b00020"></p></form>`;
+}
+function repaintEnter(where){ if(where==="welcome") paintWelcome(); else { const b=document.querySelector(".authbox"); if(b) b.outerHTML=authHTML(); }
+  const f=document.querySelector(".enterf"); if(f){ const x=f.elements.namedItem(ENTER.pin?"pin":"fullname"); if(x) x.focus(); } }
+async function doEnter(f,where){
+  const b=f.querySelector("button.btn"), er=f.querySelector(".ferr"), el=n=>f.elements.namedItem(n);
+  ENTER.phone=el("phone").value; ENTER.fname=el("fullname").value;
+  b.disabled=true; er.textContent="";
+  try{
+    const j=await api("/enter",{body:{phone:ENTER.phone,name:el("fullname")?el("fullname").value:"",pin:el("pin")?el("pin").value:""}});
+    if(j.needName||j.needPin){ ENTER.name=!!j.needName; ENTER.pin=!!j.needPin; repaintEnter(where); return; }
+    TOKEN=j.token; store("bcs_tok",TOKEN); ME=null; ENTER={name:false,pin:false,phone:"",fname:""}; pushSync();
+    if(where==="welcome") return afterWelcomeSign();
+    let nx=""; try{nx=sessionStorage.getItem("bcs_after")||"";sessionStorage.removeItem("bcs_after")}catch(e){}
+    if(nx&&nx!==location.hash) location.hash=nx; else render();
+  }catch(e){ er.textContent=e.message; b.disabled=false; }
+}
+
+/* ---------- welcome screen (first time the app is opened) ---------- */
+let WSTEP="";
+function closeWelcome(){ const w=document.getElementById("welcome"); if(w) w.remove(); store("bcs_welcome","1"); }
+function maybeWelcome(){
+  if(load("bcs_welcome")==="1"||!chatOn()) return;
+  if(!TOKEN) WSTEP="sign";
+  else if(pushPerm()==="default"&&!pushOffFlag()&&pushState()!=="na") WSTEP="push";
+  else { store("bcs_welcome","1"); return; }
+  paintWelcome();
+}
+function paintWelcome(){
+  let w=document.getElementById("welcome");
+  if(!w){ w=document.createElement("div"); w.className="welcome"; w.id="welcome"; document.body.appendChild(w); }
+  if(WSTEP==="sign") w.innerHTML=`<div class="wbox"><div class="wico">🎶</div><h2>Welcome</h2>
+   <p class="wsub">${esc(titleCase(D.settings.appName||"Brotherhood of the Cross and Star Choirs").replace(/ (Of|The|And) /g,m=>m.toLowerCase()).replace(/ (Of|The|And) /g,m=>m.toLowerCase()))}</p>
+   ${enterFormHTML("welcome")}
+   <p class="small muted" style="margin:0;text-align:center">Just your name and phone number. You only do this once on this phone.</p>
+   <button class="lbtn" onclick="skipWelcome()">Skip for now</button></div>`;
+  else w.innerHTML=`<div class="wbox"><div class="wico">🔔</div><h2>Stay updated</h2>
+   <p class="wsub">Get notified about new events, Gists &amp; More and messages in your choir room. You can turn this off anytime with the bell at the top.</p>
+   <button class="btn full" onclick="welcomePush(this)">Turn on notifications</button>
+   <button class="lbtn" onclick="closeWelcome();render()">Not now</button></div>`;
+}
+function afterWelcomeSign(){
+  const st=pushState();
+  if(st==="off"||st==="ios"){ WSTEP="push"; paintWelcome(); } else { closeWelcome(); render(); }
+}
+function skipWelcome(){ afterWelcomeSign(); }
+async function welcomePush(b){ b.disabled=true; b.textContent="Turning on…"; await pushOn(); closeWelcome(); render(); }
+
 /* ---------- sign in / register ---------- */
 function authHTML(){
-  const up=authMode==="up";
-  return `<div class="card authbox"><div class="seg"><button type="button" class="${up?"":"on"}" onclick="authMode='in';redrawAuth()">Sign in</button><button type="button" class="${up?"on":""}" onclick="authMode='up';redrawAuth()">Register</button></div>
-  <form onsubmit="event.preventDefault();doAuth(this)">
-   ${up?`<label class="fl">Your name<input name="fullname" maxlength="40" placeholder="e.g. Bro John Ekott" autocomplete="name" required></label>`:""}
-   <label class="fl">Phone number (with country code)<input name="phone" type="tel" inputmode="tel" placeholder="+234 803 123 4567" autocomplete="tel" required></label>
-   <label class="fl">${up?"Choose a 4–6 digit PIN":"Your PIN"}<input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" autocomplete="${up?"new-password":"current-password"}" required></label>
-   <button class="btn full">${up?"Create my account":"Sign in"}</button><p class="small ferr"></p></form>
-   <p class="small muted" style="margin-bottom:0">${up?"Remember your PIN. If you forget it, ask the app admin to reset it.":"New here? Tap <b>Register</b> to create an account."}</p></div>`;
+  return `<div class="card authbox"><b>Sign in</b><p class="small muted" style="margin-top:2px">Just your name and phone number.</p>${enterFormHTML("chat")}</div>`;
 }
 function redrawAuth(){ const b=document.querySelector(".authbox"); if(b) b.outerHTML=authHTML(); }
 async function doAuth(f){
@@ -1019,7 +1105,7 @@ async function loadChatHome(){
     :`<div class="card"><p class="muted" style="margin:0">You haven't joined a choir room yet. Find your choir below.</p></div>`}
   <h2 class="sec">Join Your Choir's Room</h2>
   <div class="card"><input class="pfilter" type="search" placeholder="Search your choir's name or area" oninput="joinFilter(this.value)" autocomplete="off"><div id="jlist"></div>
-   <p class="small muted" style="margin-bottom:0">Requests are subject to the room admins' approval.</p></div>
+   <p class="small muted" style="margin-bottom:0">Requests are subject to the room admins' approval. Your name and phone number will be shown to the room admins so they can confirm you're in their choir.</p></div>
   ${ME.user.isSuper?superHTML():""}`;
   joinFilter("");
   if(ME.user.isSuper) loadReview();
@@ -1218,7 +1304,7 @@ async function adminPanel(reports){
   try{
     const j=await api("/admin/room?choir="+encodeURIComponent(ROOM.id)); if(!document.getElementById("pbody")) return;
     const M=j.members||[], grp=s=>M.filter(m=>m.status===s);
-    const row=(m,btns)=>`<div class="exec"><div class="av sm">${esc(initials(m.name))}</div><div style="min-width:0;flex:1"><div class="n">${esc(m.name)}${m.me?" (you)":""}</div><div class="small muted">${esc(m.phone)}</div></div><div class="abtns">${btns}</div></div>`;
+    const row=(m,btns)=>`<div class="exec"><div class="av sm">${esc(initials(m.name))}</div><div style="min-width:0;flex:1"><div class="n">${esc(m.name)}${m.me?" (you)":""}</div><div class="small muted">${m.fullPhone?`📞 <a href="tel:${esc(m.fullPhone)}">${esc(m.fullPhone)}</a> · <a href="https://wa.me/${esc(m.fullPhone.replace(/\D/g,""))}" target="_blank" rel="noopener">WhatsApp</a>`:esc(m.phone)}</div>${m.fullPhone&&!m.me?`<div class="small" style="margin-top:2px;color:${m.other?"var(--ink)":"var(--muted)"}">${m.other?"Also in: <b>"+esc(m.other)+"</b>":"Not in any other choir room"}</div>`:""}</div><div class="abtns">${btns}</div></div>`;
     M.forEach(m=>PMEM[m.uid]=m.name);
     const b=(m,a,l,cls="ghost")=>`<button class="btn ${cls} sm" onclick="setMember(${m.uid},'${a}')">${l}</button>`;
     if(reports){
@@ -1232,7 +1318,7 @@ async function adminPanel(reports){
     }
     const pend=grp("pending"), adm=grp("admin"), mem=grp("member"), rem=grp("removed");
     box.innerHTML=(ROOM.status!=="admin"?`<div class="notice">As app admin you can choose this room's admins and approve members, but you can't read the room's messages unless you are a member.</div>`:"")+
-      `<h2 class="sec">Waiting for approval (${pend.length})</h2><div class="card">${pend.length?pend.map(m=>row(m,b(m,"approve","Approve","")+b(m,"decline","Decline"))).join(""):`<p class="small muted" style="margin:0">No one is waiting.</p>`}</div>
+      `<h2 class="sec">Waiting for approval (${pend.length})</h2>${pend.length?`<p class="small muted" style="margin:-4px 2px 8px">Not sure who someone is? Call or WhatsApp them before you approve. Only approve people you know are in your choir.</p>`:""}<div class="card">${pend.length?pend.map(m=>row(m,b(m,"approve","Approve","")+b(m,"decline","Decline"))).join(""):`<p class="small muted" style="margin:0">No one is waiting.</p>`}</div>
       <h2 class="sec">Room admins (${adm.length})</h2><div class="card">${adm.length?adm.map(m=>row(m,b(m,"unadmin","Remove admin"))).join(""):`<p class="small muted" style="margin:0">No admins yet. Make the choirmaster or chairman an admin.</p>`}</div>
       <h2 class="sec">Members (${mem.length})</h2><div class="card">${mem.length?mem.map(m=>row(m,b(m,"admin","Make admin")+b(m,"remove","Remove"))).join(""):`<p class="small muted" style="margin:0">No members yet.</p>`}</div>
       ${rem.length?`<h2 class="sec">Removed (${rem.length})</h2><div class="card">${rem.map(m=>row(m,b(m,"restore","Allow back"))).join("")}</div>`:""}`;
@@ -1259,7 +1345,8 @@ function socHTML(e){
    <button type="button" class="cmtb" onclick="toggleCmts('${k}')">💬 <span class="cn">Comments</span></button><div class="cmts" hidden></div></div>`;
 }
 async function loadEventMeta(keys){
-  keys=keys||[...document.querySelectorAll(".evsoc")].map(x=>x.dataset.ev); if(!keys.length) return;
+  keys=keys||[...new Set([...document.querySelectorAll(".evsoc")].map(x=>x.dataset.ev))]; if(!keys.length) return;
+  if(keys.length>60){ for(let i=0;i<keys.length;i+=60) loadEventMeta(keys.slice(i,i+60)); return; }
   try{ const j=await api("/events?keys="+keys.join(","));
     Object.entries(j.events||{}).forEach(([k,o])=>{ const el=document.querySelector(`.evsoc[data-ev="${k}"]`); if(!el) return;
       el.querySelectorAll(".rx").forEach(b=>{ const n=o.reactions[b.dataset.e]||0; b.querySelector("span").textContent=n?" "+n:""; b.classList.toggle("on",o.mine===b.dataset.e); });
@@ -1267,7 +1354,7 @@ async function loadEventMeta(keys){
   }catch(e){}
 }
 async function react(k,e){
-  if(!TOKEN) return sheet("Sign in to react and comment on events.",[["Sign in or register",goSignIn]]);
+  if(!TOKEN) return sheet("Sign in to react.",[["Sign in or register",goSignIn]]);
   const el=document.querySelector(`.evsoc[data-ev="${k}"]`);
   el.querySelectorAll(".rx").forEach(b=>{ const sp=b.querySelector("span"); let n=parseInt(sp.textContent)||0;
     if(b.classList.contains("on")){ n--; b.classList.remove("on"); } else if(b.dataset.e===e){ n++; b.classList.add("on"); }
@@ -1394,7 +1481,7 @@ async function refreshLive(){
     const openCmts=[...document.querySelectorAll(".evsoc .cmts:not([hidden])")].length;
     if(dataSig()!==before&&quiet&&!openCmts&&["events","choirs","choir","fellowship","office","gists","gist"].includes(pg)){
       const y=window.scrollY; render(); window.scrollTo(0,y);
-    } else if(pg==="events"&&chatOn()) loadEventMeta();
+    } else if(["events","gists","gist"].includes(pg)&&chatOn()) loadEventMeta();
   }catch(e){} liveBusy=false;
 }
 function startLive(){
@@ -1458,6 +1545,7 @@ const qEl=document.getElementById("q"), clr=document.getElementById("clr");
 let ready=false;
 function render(){
   if(!ready) return;
+  updateBell();
   const q=qEl.value.trim();
   clr.style.display=q?"block":"none";
   const h=decodeURIComponent((location.hash||"#home").slice(1));
@@ -1475,6 +1563,7 @@ function render(){
   if(page==="music"){V.innerHTML=viewMusic();window.scrollTo(0,document.body.scrollHeight);return;}
   V.innerHTML = page==="fellowship"?viewFellowship(): page==="choirs"?viewChoirs(): page==="events"?viewEvents(): page==="gists"?viewGists(): page==="gist"?viewGist(arg): page==="music"?viewMusic(): page==="chat"?viewChat(): page==="room"?viewRoom(arg):
     page==="choir"?viewChoir(arg): page==="office"?viewOffice(arg): viewHome();
+  if((page==="gists"||page==="gist")&&chatOn()) loadEventMeta();
   if(page==="chat") loadChatHome();
   else if(page==="room") openRoom(arg);
   else if((page==="gists"||page==="gist")&&chatOn()&&TOKEN&&!ME){ getMe().then(()=>{ if(isAdmin()&&["gists","gist"].includes(curPage())) render(); }).catch(()=>{}); }
@@ -1489,7 +1578,7 @@ window.addEventListener("hashchange",()=>{EDITING="";if(qEl.value){qEl.value="";
 document.addEventListener("click",e=>{const a=e.target.closest("a[href^='#']");if(a&&qEl.value&&a.getAttribute("href")===location.hash){qEl.value="";render();window.scrollTo(0,0)}});
 
 {const nv=document.querySelector('nav.tabs');const setH=()=>document.documentElement.style.setProperty('--navh',nv.offsetHeight+'px');setH();try{new ResizeObserver(setH).observe(nv)}catch(e){addEventListener('resize',setH)}}
-loadAll().then(()=>{ready=true;render();loadInvites();startLive();}).catch(err=>{V.innerHTML=`<div class="card">Could not load data. Check your connection and try again.</div>`;console.error(err)});
+loadAll().then(()=>{ready=true;render();loadInvites();startLive();maybeWelcome();}).catch(err=>{V.innerHTML=`<div class="card">Could not load data. Check your connection and try again.</div>`;console.error(err)});
 if("serviceWorker" in navigator && location.protocol==="https:" && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js").then(()=>pushSync()).catch(()=>{});
 </script>
 </body>
