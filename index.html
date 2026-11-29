@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="Directory of Brotherhood of the Cross and Star choirs, the Christ Natural Choristers Fellowship, divisions, executives and events.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;800&family=Roboto:wght@400;500;700&display=swap">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -318,6 +318,28 @@ body.t-plain{background:#fff}
 .bio{text-align:left;color:var(--ink);font-size:15px;padding:4px 4px 0}
 .bio .pname{margin:2px 0 6px}
 .bio p{margin:0 0 4px;line-height:1.6}
+.rmv{color:#b00020;margin-left:12px}
+/* ---- chat typography: clean, WhatsApp-like ---- */
+:root{--chatfont:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif}
+body.room main, .cbar, .panel, .cmts, .cform, #chome{font-family:var(--chatfont);letter-spacing:0}
+body.room .rinfo .rtitle{font-family:var(--chatfont);font-weight:500;font-size:17px;color:var(--ink)}
+body.t-night .rhd .rtitle, body.t-royal .rhd .rtitle{color:var(--ink)}
+body.t-night .rhd .rtitle{color:#ece8f4}
+.bub{padding:6px 9px 4px 10px;border-radius:10px;margin:3px 0}
+.bub.me{border-bottom-right-radius:3px}
+.bub:not(.me){border-bottom-left-radius:3px}
+.bub .who{font-size:13px;font-weight:500;margin-bottom:1px}
+.mt{font-size:15px;line-height:1.38;font-weight:400}
+.bub .tm{font-size:11px;opacity:.55;margin-top:0}
+.vn .vd{font-weight:400;font-size:12.5px}
+.dsep span{font-weight:500;font-size:12px;text-transform:none}
+.lockchip{font-weight:500}
+.cbar textarea{font-family:var(--chatfont);font-size:15.5px}
+.cbar .left{font-size:11.5px}
+.cmt b{font-weight:500}
+.cmt .mt{font-size:14.5px}
+#chome .nm{font-weight:500}
+.panel .n{font-weight:500}
 </style>
 </head>
 <body>
@@ -526,7 +548,7 @@ function evHTML(e,showChoir=true){
    <div class="small muted">${d?fmtDate(e.date):""}${e.time?" · "+esc(e.time):""}${e.venue?"<br>"+esc(e.venue):""}</div>
    ${e.details?`<p class="small pre">${esc(e.details)}</p>`:""}
    ${e.flyerImg?`<a href="${esc(e.flyerImg)}" target="_blank" rel="noopener"><img class="evfly" src="${esc(e.flyerImg)}" alt="Flyer for ${esc(e.title)}" loading="lazy" onerror="this.remove()"></a>`:""}
-   <div class="row" style="margin-top:6px">${ml?`<a class="link" href="${esc(ml)}" target="_blank" rel="noopener">📍 Directions</a>`:""}${e.poster&&!e.flyerImg?`<a class="link" href="${esc(imgUrl(e.poster))}" target="_blank" rel="noopener">🖼 Flyer</a>`:""}</div></div></div>`;
+   <div class="row" style="margin-top:6px">${ml?`<a class="link" href="${esc(ml)}" target="_blank" rel="noopener">📍 Directions</a>`:""}${e.poster&&!e.flyerImg?`<a class="link" href="${esc(imgUrl(e.poster))}" target="_blank" rel="noopener">🖼 Flyer</a>`:""}${e.invId&&ME&&ME.user&&ME.user.isSuper?`<button class="lbtn rmv" onclick="removeInvite(${e.invId})">🗑 Remove</button>`:""}</div></div></div>`;
 }
 const offices = () => { const seen=new Map(); D.fellow.filter(f=>f.section.toLowerCase()!=="panel of judges").sort((a,b)=>a.order-b.order).forEach(f=>{const k=f.office.toLowerCase();if(f.office&&!seen.has(k))seen.set(k,f.office)}); return [...seen.values()]; };
 
@@ -1126,7 +1148,7 @@ function delCmt(k,id){ sheet("Delete this comment?",[["Yes, delete",async()=>{ t
 /* ---------- "You are invited": choir invitations (room admins send, app admin approves) ---------- */
 let INV=[];
 const flyerUrl=id=>CHAT_URL.replace(/\/+$/,"")+"/flyer?id="+id;
-const invEv=i=>({id:i.choir,title:i.title,date:i.date,time:i.time,venue:i.venue,maps:i.maps,details:i.details,poster:i.flyer?flyerUrl(i.id):"",flyerImg:i.flyer?flyerUrl(i.id):"",invite:i.choirName||"a choir"});
+const invEv=i=>({invId:i.id,id:i.choir,title:i.title,date:i.date,time:i.time,venue:i.venue,maps:i.maps,details:i.details,poster:i.flyer?flyerUrl(i.id):"",flyerImg:i.flyer?flyerUrl(i.id):"",invite:i.choirName||"a choir"});
 /* shrink a phone photo before uploading (max 1280px, JPEG) */
 async function shrinkPhoto(file){
   const url=URL.createObjectURL(file);
@@ -1187,7 +1209,32 @@ async function loadReview(){
     box.innerHTML=L.length?L.map(i=>invCard(i,`<button class="btn sm" onclick="review(${i.id},'approve')">✅ Approve</button><button class="btn ghost sm" onclick="review(${i.id},'decline')">Decline</button>`)).join(""):`<div class="card"><p class="small muted" style="margin:0">Nothing waiting for approval.</p></div>`;
   }catch(e){ box.innerHTML=`<div class="card"><p class="small">${esc(e.message)}</p></div>`; }
 }
+function removeInvite(id){ const i=INV.find(x=>x.id===id); sheet(`Remove <b>${esc(i?i.title:"this event")}</b> from the Events page?`,[["Yes, remove it",async()=>{ try{ await api("/invite/delete",{body:{id}}); INV=INV.filter(x=>x.id!==id); alertLite("Event removed"); render(); }catch(e){ alertLite(e.message); } },"danger"]]); }
 async function review(id,action){ try{ await api("/review",{body:{id,action}}); alertLite(action==="approve"?"Approved. It's now on the Events page.":"Declined"); loadReview(); loadInvites(); }catch(e){ alertLite(e.message); } }
+
+
+/* ============ LIVE UPDATES: refresh content while the app is open ============ */
+const curPage=()=>decodeURIComponent((location.hash||"#home").slice(1)).split("/")[0];
+const dataSig=()=>JSON.stringify([D.events,D.choirs.length,D.execs.length,D.gists.map(g=>g.id),D.fellow.length,D.settings,INV.map(i=>[i.id,i.flyer])]);
+let liveBusy=false, lastLive=0;
+async function refreshLive(){
+  if(liveBusy||document.hidden||Date.now()-lastLive<20000) return; liveBusy=true; lastLive=Date.now();
+  try{
+    const before=dataSig();
+    await loadAll();
+    if(chatOn()){ try{ const j=await api("/invites"); INV=j.invites||[]; }catch(e){} }
+    const pg=curPage(), quiet=!qEl.value&&!document.getElementById("panel")&&!document.getElementById("sheet")&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName));
+    const openCmts=[...document.querySelectorAll(".evsoc .cmts:not([hidden])")].length;
+    if(dataSig()!==before&&quiet&&!openCmts&&["events","choirs","choir","fellowship","office","gists","gist"].includes(pg)){
+      const y=window.scrollY; render(); window.scrollTo(0,y);
+    } else if(pg==="events"&&chatOn()) loadEventMeta();
+  }catch(e){} liveBusy=false;
+}
+function startLive(){
+  setInterval(refreshLive,90000);
+  document.addEventListener("visibilitychange",()=>{ if(!document.hidden) refreshLive(); });
+  window.addEventListener("focus",refreshLive);
+}
 
 /* ============ SEARCH ============ */
 const STOP=new Set("names name of the all list show me who were was are is holder holders office offices past former previous ex current present now in for a an and to please give".split(" "));
@@ -1263,7 +1310,7 @@ function render(){
     page==="choir"?viewChoir(arg): page==="office"?viewOffice(arg): viewHome();
   if(page==="chat") loadChatHome();
   else if(page==="room") openRoom(arg);
-  else if(page==="events"&&chatOn()) loadEventMeta();
+  else if(page==="events"&&chatOn()){ loadEventMeta(); if(TOKEN&&!ME) getMe().then(()=>{ if(ME&&ME.user.isSuper&&curPage()==="events") render(); }).catch(()=>{}); }
   V.querySelectorAll("details.div").forEach(d=>d.addEventListener("toggle",()=>{
     const open=[...V.querySelectorAll("details.div[open]")].map(x=>x.dataset.d);try{sessionStorage.setItem("bcs_open",JSON.stringify(open))}catch(e){}}));
 }
@@ -1274,7 +1321,7 @@ window.addEventListener("hashchange",()=>{if(qEl.value){qEl.value="";}render();w
 document.addEventListener("click",e=>{const a=e.target.closest("a[href^='#']");if(a&&qEl.value&&a.getAttribute("href")===location.hash){qEl.value="";render();window.scrollTo(0,0)}});
 
 {const nv=document.querySelector('nav.tabs');const setH=()=>document.documentElement.style.setProperty('--navh',nv.offsetHeight+'px');setH();try{new ResizeObserver(setH).observe(nv)}catch(e){addEventListener('resize',setH)}}
-loadAll().then(()=>{ready=true;render();loadInvites();}).catch(err=>{V.innerHTML=`<div class="card">Could not load data. Check your connection and try again.</div>`;console.error(err)});
+loadAll().then(()=>{ready=true;render();loadInvites();startLive();}).catch(err=>{V.innerHTML=`<div class="card">Could not load data. Check your connection and try again.</div>`;console.error(err)});
 if("serviceWorker" in navigator && location.protocol==="https:" && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
