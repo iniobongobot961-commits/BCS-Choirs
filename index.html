@@ -127,10 +127,11 @@ body.show-search header.top .search{display:block}
 .splash{position:fixed;inset:0;isolation:isolate;padding:env(safe-area-inset-top) 0 calc(64px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;align-items:center;background:#16040a;overflow:hidden}
 .splash .bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(26px) brightness(.35) saturate(1.1)}
 .splash::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(47,24,86,.45),rgba(47,24,86,.8));z-index:1}
-.splash img,.splash .scap{z-index:2}
-.splash img{position:relative;width:100%;max-width:760px;max-height:68vh;object-fit:contain;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.splash img,.splash .scap,.splash .ssub{z-index:2}
+.splash img{position:relative;width:100%;max-width:760px;max-height:60vh;object-fit:contain;box-shadow:0 10px 40px rgba(0,0,0,.5)}
 .splash .scap{position:relative;margin-top:22px;padding:0 20px;text-align:center;font-family:Georgia,serif;color:#fff;font-weight:700;letter-spacing:.1em;font-size:clamp(18px,5.4vw,28px);line-height:1.35;text-shadow:0 2px 10px rgba(0,0,0,.6)}
 .splash .scap::after{content:"";display:block;width:64px;height:2px;background:#d14a64;margin:14px auto 0;opacity:.75}
+.splash .ssub{position:relative;margin-top:12px;padding:0 24px;max-width:640px;text-align:center;font-family:Georgia,serif;color:#f4e3b5;font-weight:700;letter-spacing:.08em;font-size:clamp(13px,3.7vw,19px);line-height:1.45;text-shadow:0 2px 10px rgba(0,0,0,.6)}
 body.music main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 .aihead{text-align:center;padding:16px 14px;background:linear-gradient(135deg,var(--crimson),var(--crimson-2));color:#fff;border-radius:18px;margin-bottom:14px}
 .aihead .n{font-family:Georgia,serif;font-size:20px;color:#fff;font-weight:700}
@@ -269,6 +270,40 @@ body.room main{padding-bottom:calc(160px + env(safe-area-inset-bottom))}
 .cform .epick{margin-top:6px}
 .lbtn{border:0;background:none;color:var(--crimson);font-weight:700;font-size:13.5px;padding:4px 0;cursor:pointer}
 @media (max-width:420px){.evsoc{margin-left:0}}
+
+/* ---- friendlier rooms: header & backgrounds ---- */
+.rhd{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:18px;padding:10px 10px 10px 12px;box-shadow:var(--shadow);margin-bottom:8px}
+.rav.big svg{width:24px;height:24px}
+body.room{min-height:100vh}
+.rav.big{width:48px;height:48px;font-family:Georgia,serif;font-weight:700;font-size:17px;background:linear-gradient(135deg,var(--crimson),var(--crimson-2));color:#fff}
+.rinfo{flex:1;min-width:0}
+.rinfo .rtitle{font-size:18px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lockchip{border:0;background:#e9f6ee;color:#22513a;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;margin-top:3px;cursor:pointer}
+.stitle b{color:var(--ink)}
+body.room{--bub:#fff;--bubline:rgba(0,0,0,.06);--bubink:var(--ink)}
+body.room .bub{background:var(--bub);border-color:var(--bubline);color:var(--bubink);box-shadow:0 1px 1.5px rgba(0,0,0,.08)}
+body.room .bub.me{background:var(--crimson);color:#fff;border-color:var(--crimson)}
+body.room .dsep span{background:rgba(255,255,255,.85);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+body.room main #room > .card{background:rgba(255,255,255,.94)}
+body.t-lavender{background:#efe8f8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='%234a2a7f' fill-opacity='.07' font-family='serif'%3E%3Ctext x='12' y='34' font-size='26'%3E%E2%99%AA%3C/text%3E%3Ctext x='82' y='70' font-size='30'%3E%E2%99%AB%3C/text%3E%3Ctext x='30' y='118' font-size='22'%3E%E2%99%A9%3C/text%3E%3Ctext x='104' y='128' font-size='18'%3E%E2%99%AC%3C/text%3E%3C/g%3E%3C/svg%3E")}
+body.t-mint{background:#e4f3ec url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='%231f6b4a' fill-opacity='.07' font-family='serif'%3E%3Ctext x='12' y='34' font-size='26'%3E%E2%99%AA%3C/text%3E%3Ctext x='82' y='70' font-size='30'%3E%E2%99%AB%3C/text%3E%3Ctext x='30' y='118' font-size='22'%3E%E2%99%A9%3C/text%3E%3Ctext x='104' y='128' font-size='18'%3E%E2%99%AC%3C/text%3E%3C/g%3E%3C/svg%3E")}
+body.t-sunrise{background:linear-gradient(180deg,#fff3e3 0%,#fde6e4 55%,#f3e6f7 100%) fixed}
+body.t-royal{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='%23ffffff' fill-opacity='.06' font-family='serif'%3E%3Ctext x='12' y='34' font-size='26'%3E%E2%99%AA%3C/text%3E%3Ctext x='82' y='70' font-size='30'%3E%E2%99%AB%3C/text%3E%3Ctext x='30' y='118' font-size='22'%3E%E2%99%A9%3C/text%3E%3Ctext x='104' y='128' font-size='18'%3E%E2%99%AC%3C/text%3E%3C/g%3E%3C/svg%3E"),linear-gradient(160deg,#4a2a7f,#1f0f3d) fixed}
+body.t-royal .bub.me{background:#8a63c9;border-color:#8a63c9}
+body.t-royal main > .back{color:#fff}
+body.t-night{background:#15121c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='%23ffffff' fill-opacity='.04' font-family='serif'%3E%3Ctext x='12' y='34' font-size='26'%3E%E2%99%AA%3C/text%3E%3Ctext x='82' y='70' font-size='30'%3E%E2%99%AB%3C/text%3E%3Ctext x='30' y='118' font-size='22'%3E%E2%99%A9%3C/text%3E%3Ctext x='104' y='128' font-size='18'%3E%E2%99%AC%3C/text%3E%3C/g%3E%3C/svg%3E");--bub:#2a2438;--bubline:#2a2438;--bubink:#ece8f4}
+body.t-night main > .back{color:#cbb8ee}
+body.t-night .rhd{background:rgba(36,30,48,.9);color:#ece8f4}
+body.t-night .rhd .rtitle{color:#e0d2f7}
+body.t-night .bub .who{filter:brightness(2.1) saturate(.8)}
+body.t-night .bub.me{background:#5b3a99;border-color:#5b3a99}
+body.t-night .dsep span{background:rgba(42,36,56,.9);color:#bdb3cf}
+body.t-night .cbar{background:#1c1826;border-color:#2a2438}
+body.t-night .cbar textarea{background:#2a2438;border-color:#3a3150;color:#ece8f4}
+body.t-night .cbar .left{color:#9a90ad}
+body.t-night .epick{background:#2a2438}
+body.t-night #earlier .lbtn{color:#cbb8ee}
+body.t-plain{background:#fff}
 </style>
 </head>
 <body>
@@ -402,6 +437,7 @@ async function loadAll(){
     appName:S["app name"]||"BROTHERHOOD OF THE CROSS AND STAR CHOIRS",
     heroImg:S["welcome image"]||"choirmaster.jpg",
     heroCap:S["welcome caption"]||"THE CHOIRMASTER OF ALL CHOIRMASTERS",
+    heroSub:S["welcome subcaption"]||"THE KING OF KINGS AND LORD OF LORDS HIS HOLINESS OLUMBA OLUMBA OBU",
     fName:S["fellowship name"]||"CHRIST NATURAL CHORISTERS FELLOWSHIP",
     fShort:S["fellowship short name"]||"CNCF"
   };
@@ -483,7 +519,7 @@ const V = document.getElementById("view");
 function viewHome(){
   const s=D.settings, u=esc(imgUrl(s.heroImg));
   return `<div class="splash"><div class="bg" style="background-image:url('${u}')"></div>
-    <img src="${u}" alt="${esc(s.heroCap)}">${s.heroCap?`<div class="scap">${esc(s.heroCap)}</div>`:""}</div>`;
+    <img src="${u}" alt="${esc(s.heroCap)}">${s.heroCap?`<div class="scap">${esc(s.heroCap)}</div>`:""}${s.heroSub?`<div class="ssub">${esc(s.heroSub)}</div>`:""}</div>`;
 }
 
 function viewFellowship(){
@@ -712,9 +748,9 @@ function goSignIn(){ try{sessionStorage.setItem("bcs_after",location.hash)}catch
 async function signOut(){ try{await api("/logout",{body:{}})}catch(e){} TOKEN="";store("bcs_tok","");ME=null;render(); }
 
 /* ---------- sheet (pop-up menu) & panel ---------- */
-function sheet(title,opts){ closeSheet(); SHEET=opts; const d=document.createElement("div"); d.className="sheet"; d.id="sheet";
+function sheet(title,opts,closeLabel){ closeSheet(); SHEET=opts; const d=document.createElement("div"); d.className="sheet"; d.id="sheet";
   d.onclick=e=>{if(e.target===d)closeSheet()};
-  d.innerHTML=`<div class="sbox">${title?`<div class="stitle">${title}</div>`:""}${opts.map((o,i)=>`<button class="${o[2]||""}" onclick="pickSheet(${i})">${esc(o[0])}</button>`).join("")}<button class="scancel" onclick="closeSheet()">Cancel</button></div>`;
+  d.innerHTML=`<div class="sbox">${title?`<div class="stitle">${title}</div>`:""}${opts.map((o,i)=>`<button class="${o[2]||""}" onclick="pickSheet(${i})">${esc(o[0])}</button>`).join("")}<button class="scancel" onclick="closeSheet()">${closeLabel||"Cancel"}</button></div>`;
   document.body.appendChild(d); }
 function pickSheet(i){ const f=SHEET[i]&&SHEET[i][1]; closeSheet(); if(f) f(); }
 function closeSheet(){ const s=document.getElementById("sheet"); if(s) s.remove(); }
@@ -765,12 +801,12 @@ async function loadChatHome(){
   if(!ME){ box.innerHTML=authHTML(); return; }
   const rooms=ME.rooms||[], seen=id=>+(load("bcs_seen_"+id)||0);
   box.innerHTML=`<div class="card"><div class="row" style="align-items:center"><div style="flex:1;min-width:0"><div class="small muted">Signed in as</div><b>${esc(ME.user.name)}</b> <span class="small muted">${esc(ME.user.phone)}</span></div><button class="btn ghost sm" onclick="signOut()">Sign out</button></div></div>
-  <h2 class="sec">My Choir Rooms</h2>
+  <h2 class="sec">My Choir's Room</h2>
   ${rooms.length?`<div class="div"><div class="clist">${rooms.map(r=>`<a href="#room/${slug(r.choir_id)}"><div class="rav">${CHATICON}</div><div style="min-width:0"><div class="nm">${esc(r.name||(D.byId[r.choir_id]||{}).name||r.choir_id)}</div><div class="sub">${r.status==="pending"?"⏳ Waiting for approval":r.status==="admin"?"Room admin":"Member"}</div></div>${inRoomS(r.status)&&r.last>seen(r.choir_id)?`<span class="dot" title="New messages"></span>`:""}<span class="go">›</span></a>`).join("")}</div></div>`
     :`<div class="card"><p class="muted" style="margin:0">You haven't joined a choir room yet. Find your choir below.</p></div>`}
   <h2 class="sec">Join Your Choir's Room</h2>
   <div class="card"><input class="pfilter" type="search" placeholder="Search your choir's name or area" oninput="joinFilter(this.value)" autocomplete="off"><div id="jlist"></div>
-   <p class="small muted" style="margin-bottom:0">Your choir's room admins approve each request. Sabbath (children's) choirs don't have chat rooms.</p></div>
+   <p class="small muted" style="margin-bottom:0">Requests are subject to the room admins' approval.</p></div>
   ${ME.user.isSuper?superHTML():""}`;
   joinFilter("");
 }
@@ -829,7 +865,10 @@ async function joinRoom(b){ b.disabled=true; const c=D.byId[ROOM.id]||{};
   try{ await api("/join",{body:{choir:ROOM.id,name:c.name||ROOM.name,division:c.division||""}}); openRoom(ROOM.id); }catch(e){ alertLite(e.message); b.disabled=false; } }
 async function leaveRoom(){ try{ await api("/leave",{body:{choir:ROOM.id}}); openRoom(ROOM.id); }catch(e){ alertLite(e.message); } }
 function roomHTML(){
-  return `<div class="rhd"><div class="rtitle">${esc(ROOM.name)}</div>${lockHTML(ROOM.name)}<div id="mbtns">${manageBtn()}</div></div>
+  return `<div class="rhd"><div class="rav big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></div><div class="rinfo"><div class="rtitle">${esc(ROOM.name)}</div>
+     <button type="button" class="lockchip" onclick="showLock()">🔒 Private · members only</button></div>
+     <button type="button" class="ib" onclick="pickTheme()" aria-label="Chat background" title="Chat background">🎨</button></div>
+   <div id="mbtns">${manageBtn()}</div>
    <div id="earlier"></div><div id="msgs"></div>
    <div class="cbar" id="cbar">${pickerHTML()}
     <form onsubmit="event.preventDefault();sendMsg()"><button type="button" class="ib" onclick="toggleEmoji(this)" aria-label="Emoji">😊</button>
@@ -837,10 +876,16 @@ function roomHTML(){
      <button type="button" class="ib" id="micb" onclick="startRec()" aria-label="Record voice note">🎤</button><button class="snd" id="sndb" aria-label="Send" hidden>➤</button></form>
     <div class="left" id="mleft"></div></div>`;
 }
+function showLock(){ sheet(`🔒 <b>This room is private to ${esc(ROOM.name)} members.</b><br><br>Other choirs can't see it, and app administrators do not read room conversations. A message is only reviewed by this room's admins if a member reports it.`,[],"Close"); }
+const THEMES=[["lavender","🎶 Lavender notes"],["royal","👑 Royal purple"],["sunrise","🌅 Warm sunrise"],["mint","🌿 Fresh mint"],["night","🌙 Night"],["plain","⬜ Plain white"]];
+const curTheme=()=>{ const t=load("bcs_theme"); return THEMES.some(x=>x[0]===t)?t:"lavender"; };
+function applyTheme(on){ THEMES.forEach(t=>document.body.classList.remove("t-"+t[0])); if(on!==false) document.body.classList.add("t-"+curTheme()); }
+function pickTheme(){ const c=curTheme(); sheet("Choose a chat background",THEMES.map(t=>[(t[0]===c?"✓ ":"")+t[1],()=>{ store("bcs_theme",t[0]); applyTheme(); }])); }
+const NAMEC=["#7a1020","#1f7a4d","#1d5fa8","#a15c00","#7b2a9c","#00727a","#b0306a","#4a6b00"];
 function msgHTML(m){
   const play=PLAYING&&PLAYING.id===m.id&&!PLAYING.a.paused;
   const inner=m.kind==="voice"?`<button class="vn" onclick="event.stopPropagation();playVoice(${m.id})"><span class="pi">${play?"❚❚":"▶"}</span><span class="vbar"></span><span class="vd">🎤 ${fmtDur(m.dur)}</span></button>`:`<div class="mt">${esc(m.body)}</div>`;
-  return `<div class="bub${m.mine?" me":""}" data-id="${m.id}" onclick="msgMenu(${m.id})">${m.mine?"":`<div class="who">${esc(m.name)}</div>`}${inner}<div class="tm">${tmFmt(m.created)}</div></div>`;
+  return `<div class="bub${m.mine?" me":""}" data-id="${m.id}" onclick="msgMenu(${m.id})">${m.mine?"":`<div class="who" style="color:${NAMEC[(m.uid||0)%NAMEC.length]}">${esc(m.name)}</div>`}${inner}<div class="tm">${tmFmt(m.created)}</div></div>`;
 }
 function paintMsgs(toBottom){
   const box=document.getElementById("msgs"); if(!box) return;
@@ -862,8 +907,8 @@ function updLeft(){ const el=document.getElementById("mleft"); if(!el||!ROOM) re
   el.innerHTML=(n?`<span class="${n>L.msgWords?"over":""}">${n}/${L.msgWords} words</span> · `:"")+(ROOM.left>0?`${ROOM.left} of ${L.msgDaily} messages left today`:`You've used today's ${L.msgDaily} messages. Chat again tomorrow.`); }
 function mInput(ta){ ta.style.height="auto"; ta.style.height=Math.min(ta.scrollHeight,120)+"px"; const has=!!v(ta.value);
   document.getElementById("sndb").hidden=!has; document.getElementById("micb").hidden=has; updLeft(); }
-function addMine(m){ if(!ROOM.msgs.some(x=>x.id===m.id)) ROOM.msgs.push(m); ROOM.last=Math.max(ROOM.last,m.id); paintMsgs(true); markSeen(); }
-function markSeen(){ if(ROOM) store("bcs_seen_"+ROOM.id,ROOM.last); }
+function addMine(m){ if(!ROOM.msgs.some(x=>x.id===m.id)){ ROOM.msgs.push(m); ROOM.msgs.sort((a,b)=>a.id-b.id); } paintMsgs(true); ROOM.idle=0; }
+function markSeen(){ if(ROOM) store("bcs_seen_"+ROOM.id,ROOM.msgs.reduce((a,m)=>Math.max(a,m.id),ROOM.last)); }
 async function sendMsg(){
   const ta=document.getElementById("mtext"), t=v(ta.value), L=LIM(); if(!t||ROOM.busy) return;
   if(wc(t)>L.msgWords) return alertLite(`Please keep each message under ${L.msgWords} words.`);
@@ -883,7 +928,7 @@ function startPoll(){
       ROOM.since=j.now||ROOM.since; let ch=false;
       if(j.deleted&&j.deleted.length){ const s=new Set(j.deleted), n=ROOM.msgs.length; ROOM.msgs=ROOM.msgs.filter(m=>!s.has(m.id)); ch=ROOM.msgs.length!==n; }
       const fresh=(j.messages||[]).filter(m=>!ROOM.msgs.some(x=>x.id===m.id));
-      if(fresh.length){ ROOM.msgs.push(...fresh); ROOM.last=Math.max(ROOM.last,...fresh.map(m=>m.id)); ch=true; ROOM.idle=0; } else ROOM.idle++;
+      if(fresh.length){ ROOM.msgs.push(...fresh); ROOM.msgs.sort((a,b)=>a.id-b.id); ROOM.last=Math.max(ROOM.last,...fresh.map(m=>m.id)); ch=true; ROOM.idle=0; } else ROOM.idle++;
       if(j.status!==ROOM.status||(j.pending!=null&&(j.pending!==ROOM.pending||j.reports!==ROOM.reports))){ ROOM.status=j.status; ROOM.pending=j.pending||0; ROOM.reports=j.reports||0; const mb=document.getElementById("mbtns"); if(mb) mb.innerHTML=manageBtn(); }
       if(ch){ paintMsgs(false); markSeen(); }
     }catch(e){} }
@@ -1105,6 +1150,7 @@ function render(){
   const isHome=!q&&(page==="home"||!["fellowship","choirs","events","choir","office","music","gists","gist","chat","room"].includes(page));
   document.body.classList.toggle("music",!q&&page==="music");
   document.body.classList.toggle("room",!q&&page==="room");
+  applyTheme(!q&&page==="room");
   if(page!=="room"||q){ stopPoll(); if(REC) stopRec(false); ROOM=null; }
   closeSheet(); closePanel();
   document.body.classList.toggle("home",isHome);
