@@ -309,6 +309,15 @@ body.t-plain{background:#fff}
 .inv b{font-size:16px}
 .fl textarea{display:block;width:100%;margin-top:5px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:16px/1.4 inherit;font-family:inherit;background:#f7f5fb;outline:none;color:var(--ink);resize:vertical}
 .fl textarea:focus{border-color:var(--crimson);background:#fff}
+.evfly{display:block;width:100%;max-height:420px;object-fit:contain;background:#f4f1f9;border-radius:12px;margin:8px 0}
+.flyprev img{display:block;width:100%;max-height:260px;object-fit:contain;border-radius:12px;background:#f4f1f9;margin:-2px 0 4px}
+.fl input[type=file]{background:#fff;padding:9px}
+.aboutb{border:1.5px solid #ddd3ee;background:#f7f5fb;color:var(--crimson);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:700;cursor:pointer;flex:none}
+.exec .aboutb{margin-left:auto}
+.exec .aboutb + a.tel{margin-left:8px}
+.bio{text-align:left;color:var(--ink);font-size:15px;padding:4px 4px 0}
+.bio .pname{margin:2px 0 6px}
+.bio p{margin:0 0 4px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -454,8 +463,9 @@ async function loadAll(){
   })).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
   D.byId = Object.fromEntries(D.choirs.map(c=>[c.id,c]));
   D.execs = T.execs.filter(r=>v(r[0])&&v(r[4])).map(r=>({
-    id:v(r[0]),group:v(r[2])||"Choir Executive",role:v(r[3]),name:v(r[4]),term:v(r[5]),current:v(r[6])?yes(r[6]):true,phone:v(r[7]),order:parseFloat(r[8])||999
+    id:v(r[0]),group:v(r[2])||"Choir Executive",role:v(r[3]),name:v(r[4]),term:v(r[5]),current:v(r[6])?yes(r[6]):true,phone:v(r[7]),order:parseFloat(r[8])||999,bio:v(r[9])
   }));
+  D.execs.forEach((e,i)=>e.i=i);
   D.ach = T.achievements.filter(r=>v(r[0])&&(v(r[3])||v(r[6]))).map(r=>({
     id:v(r[0]),year:v(r[2]),comp:v(r[3]),level:v(r[4]),division:v(r[5]),pos:v(r[6]),details:v(r[7]),photo:v(r[8])
   }));
@@ -467,8 +477,9 @@ async function loadAll(){
   })).sort((a,b)=>(parseDate(b.date)||0)-(parseDate(a.date)||0));
   D.fellow = T.fellowship.filter(r=>v(r[2])||v(r[3])).map(r=>({
     section:v(r[0])||"Leadership",order:parseFloat(r[1])||999,office:v(r[2]),name:v(r[3]),photo:v(r[4]),
-    from:v(r[5]),to:v(r[6]),current:yes(r[7])
+    from:v(r[5]),to:v(r[6]),current:yes(r[7]),bio:v(r[8])
   }));
+  D.fellow.forEach((f,i)=>f.i=i);
   // header title
   const nm=D.settings.appName, m=nm.match(/^(.*?)\s+(CHOIRS?)$/i);
   document.getElementById("appT1").textContent = m?m[1]:nm;
@@ -514,7 +525,8 @@ function evHTML(e,showChoir=true){
    ${showChoir&&c&&!e.invite?`<a class="small" href="#choir/${slug(c.id)}">${esc(c.name)}</a>`:""}
    <div class="small muted">${d?fmtDate(e.date):""}${e.time?" · "+esc(e.time):""}${e.venue?"<br>"+esc(e.venue):""}</div>
    ${e.details?`<p class="small pre">${esc(e.details)}</p>`:""}
-   <div class="row" style="margin-top:6px">${ml?`<a class="link" href="${esc(ml)}" target="_blank" rel="noopener">📍 Directions</a>`:""}${e.poster?`<a class="link" href="${esc(imgUrl(e.poster))}" target="_blank" rel="noopener">🖼 Flyer</a>`:""}</div></div></div>`;
+   ${e.flyerImg?`<a href="${esc(e.flyerImg)}" target="_blank" rel="noopener"><img class="evfly" src="${esc(e.flyerImg)}" alt="Flyer for ${esc(e.title)}" loading="lazy" onerror="this.remove()"></a>`:""}
+   <div class="row" style="margin-top:6px">${ml?`<a class="link" href="${esc(ml)}" target="_blank" rel="noopener">📍 Directions</a>`:""}${e.poster&&!e.flyerImg?`<a class="link" href="${esc(imgUrl(e.poster))}" target="_blank" rel="noopener">🖼 Flyer</a>`:""}</div></div></div>`;
 }
 const offices = () => { const seen=new Map(); D.fellow.filter(f=>f.section.toLowerCase()!=="panel of judges").sort((a,b)=>a.order-b.order).forEach(f=>{const k=f.office.toLowerCase();if(f.office&&!seen.has(k))seen.set(k,f.office)}); return [...seen.values()]; };
 
@@ -594,7 +606,7 @@ function viewChoir(id){
   const ml=mapsLink(c.maps,c.location||c.venue,[c.area,c.state,c.country].filter(Boolean).join(", "));
   const loc=[c.area,c.zone,c.state,c.country].filter(Boolean).join(" · ");
   const facts=[["Division",c.division],["Approx. strength",c.strength],["Founded",c.founded],["Rehearsal venue",c.venue],["Rehearsals",c.rehearsal]].filter(f=>f[1]);
-  const execRow=e=>`<div class="exec">${avatar(e.name,"","av sm")}<div style="min-width:0"><div class="r">${esc(e.role)}</div><div class="n">${esc(e.name)}</div>${e.term?`<div class="small muted">${esc(e.term)}</div>`:""}</div>${e.phone?`<a class="tel" href="tel:${esc(e.phone.replace(/[^\d+]/g,""))}">📞 Call</a>`:""}</div>`;
+  const execRow=e=>`<div class="exec">${avatar(e.name,"","av sm")}<div style="min-width:0;flex:1"><div class="r">${esc(e.role)}</div><div class="n">${esc(e.name)}</div>${e.term?`<div class="small muted">${esc(e.term)}</div>`:""}</div>${e.phone?`<a class="tel" href="tel:${esc(e.phone.replace(/[^\d+]/g,""))}">📞 Call</a>`:""}</div>`;
   return `<button class="back" onclick="history.length>1?history.back():location.hash='#choirs'">‹ Back</button>
   <div class="chead">${c.photo?`<img class="cphoto" src="${esc(imgUrl(c.photo))}" alt="">`:""}
     ${c.division?`<div class="badge">${esc(c.division)}</div>`:""}<h1>${esc(c.name)}</h1><div class="loc">${esc(loc)}</div></div>
@@ -607,7 +619,7 @@ function viewChoir(id){
       :ml&&c.location?`<a class="btn full" href="${esc(ml)}" target="_blank" rel="noopener">📍 Find on map</a>`
       :`<p class="small muted">Map location coming soon.</p>`}</div>
   <div class="card"><h2 class="sec" style="margin-top:0">Executives</h2>
-    ${cur.length?groupsOrder.map(g=>`${groupsOrder.length>1?`<div class="grp">${esc(g==="Choir Executive"?"Choir Executives":g)}</div>`:""}${cur.filter(e=>e.group===g).map(execRow).join("")}`).join(""):`<p class="small muted">Executives will be added soon.</p>`}
+    ${cur.length?groupsOrder.map(g=>`${groupsOrder.length>1?`<div class="grp">${esc(g==="Choir Executive"?"Choir Executives":g)}</div>`:""}${cur.filter(e=>e.group===g).map(execRow).join("")}`).join("")+`<p class="small muted" style="margin:8px 0 0">🎹 Want to know more about a leader? <a href="#music">Ask Music AI</a></p>`:`<p class="small muted">Executives will be added soon.</p>`}
 </div>
   <div class="card"><h2 class="sec" style="margin-top:0">Past Executives</h2>
     ${past.length?`<input class="pfilter" type="search" placeholder="Search by name, role or year" oninput="filterPast(this)" autocomplete="off">
@@ -622,6 +634,11 @@ function viewChoir(id){
   ${c.contact?`<div class="card"><h2 class="sec" style="margin-top:0">Contact</h2><p>${esc(c.contact)}</p></div>`:""}
   <button class="btn ghost full" onclick="shareChoir('${esc(c.id)}')">Share this choir</button>
   ${c.updated?`<p class="foot">Last updated ${esc(c.updated)}</p>`:""}`;
+}
+function showBio(kind,i){
+  const p=kind==="f"?D.fellow[i]:D.execs[i]; if(!p) return;
+  const c=kind==="e"?D.byId[p.id]:null, role=kind==="f"?p.office:p.role;
+  sheet(`<div class="bio"><div class="office">${esc(role)}${c?` · ${esc(c.name)}`:""}</div><div class="pname">${esc(p.name)}</div>${p.bio?`<p class="pre">${esc(p.bio)}</p>`:`<p class="muted">Bio unavailable.</p>`}</div>`,[],"Close");
 }
 function plural(r){r=v(r);return /man$/i.test(r)?r.slice(0,-3)+"men":/[^aeiou]y$/i.test(r)?r.slice(0,-1)+"ies":/s$/i.test(r)?r:r+"s";}
 function termYear(t){const m=v(t).match(/(\d{4})(?!.*\d{4})/)||v(t).match(/(\d{4})/);return m?+m[1]:-1;}
@@ -683,9 +700,18 @@ function aiUsed(){try{return +(localStorage.getItem(todayKey())||0)}catch(e){ret
 function aiAddUse(){try{localStorage.setItem(todayKey(),aiUsed()+1)}catch(e){}}
 const aiLeft=()=>Math.max(0,AI_DAILY_LIMIT-aiUsed());
 function saveChat(){try{sessionStorage.setItem("bcs_chat",JSON.stringify(CHAT.slice(-30)))}catch(e){}}
-function aiContext(){
-  const lead=D.fellow.filter(f=>f.current&&f.section.toLowerCase()!=="panel of judges").map(f=>f.office+": "+f.name).join("; ");
-  return `Fellowship: ${D.settings.fName} (${D.settings.fShort}). Leaders: ${lead}. Choir divisions from highest: ${D.divisions.join(", ")}. Number of choirs listed in the app: ${D.choirs.length}.`;
+function aiContext(q){
+  const fl=D.fellow.filter(f=>f.current&&!/^to be added$/i.test(f.name));
+  let ctx=`App data (use it for questions about our choirs and leaders; if a bio says "not available", say it isn't available yet). Fellowship: ${D.settings.fName} (${D.settings.fShort}). Choir divisions from highest: ${D.divisions.join(", ")}. Number of choirs listed in the app: ${D.choirs.length}.\nFellowship leaders: `+fl.map(f=>`${f.office}: ${f.name}${f.bio?` (bio: ${f.bio})`:" (bio: not available)"}`).join("; ");
+  const qn=" "+norm(q||"")+" ", has=w=>w.length>2&&qn.includes(" "+w+" ");
+  const skip=new Set("choir choirs bethel fellowship the of and road chapel natural division bro sis hg pcs".split(" "));
+  const score=c=>norm(c.name).split(" ").filter(w=>!skip.has(w)&&has(w)).length+(qn.includes(norm(c.name))?5:0);
+  const choirs=D.choirs.map(c=>[c,score(c)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
+  const persons=[...D.execs.filter(e=>e.current),...fl].filter(p=>norm(p.name).split(" ").some(w=>!skip.has(w)&&w.length>3&&has(w))).slice(0,6);
+  choirs.forEach(c=>{ const ex=D.execs.filter(e=>e.id===c.id&&e.current&&!/^to be added$/i.test(e.name)).sort((a,b)=>a.order-b.order);
+    ctx+=`\nChoir: ${c.name} — ${c.division||"division not set"}; ${[c.area,c.zone,c.state,c.country].filter(Boolean).join(", ")}${c.strength?`; about ${c.strength} members`:""}${c.founded?`; founded ${c.founded}`:""}${c.about?`; about: ${c.about}`:""}. Executives: `+(ex.map(e=>`${e.role}: ${e.name}${e.bio?` (bio: ${e.bio})`:" (bio: not available)"}`).join("; ")||"not added yet"); });
+  persons.forEach(p=>{ const c=D.byId[p.id]; if(c&&choirs.includes(c)) return; ctx+=`\nPerson: ${p.name} — ${p.role||p.office}${c?` of ${c.name}`:" (fellowship)"}; bio: ${p.bio||"not available"}`; });
+  return ctx.slice(0,6000);
 }
 function viewMusic(){
   const starters=["Explain tonic sol-fa for a beginner","Give me a 10-minute choir warm-up","How do I teach a new song to my choir?","What is the difference between 6/8 and 3/4?","How can my choir blend better?","Write d r m f s in staff notation, key of G"];
@@ -707,7 +733,7 @@ async function askAI(text){
   document.getElementById("aisend").disabled=true; window.scrollTo(0,document.body.scrollHeight);
   let answer="", err="";
   try{
-    const r=await fetch(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:CHAT.slice(-8),context:aiContext()})});
+    const r=await fetch(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:CHAT.slice(-8),context:aiContext(CHAT.filter(m=>m.role==="user").slice(-2).map(m=>m.content).join(" "))})});
     const j=await r.json().catch(()=>({}));
     if(r.ok&&j.answer){answer=v(j.answer);aiAddUse();}
     else err="The music assistant is resting right now. Please try again later.";
@@ -1099,7 +1125,23 @@ function delCmt(k,id){ sheet("Delete this comment?",[["Yes, delete",async()=>{ t
 
 /* ---------- "You are invited": choir invitations (room admins send, app admin approves) ---------- */
 let INV=[];
-const invEv=i=>({id:i.choir,title:i.title,date:i.date,time:i.time,venue:i.venue,maps:i.maps,details:i.details,poster:"",invite:i.choirName||"a choir"});
+const flyerUrl=id=>CHAT_URL.replace(/\/+$/,"")+"/flyer?id="+id;
+const invEv=i=>({id:i.choir,title:i.title,date:i.date,time:i.time,venue:i.venue,maps:i.maps,details:i.details,poster:i.flyer?flyerUrl(i.id):"",flyerImg:i.flyer?flyerUrl(i.id):"",invite:i.choirName||"a choir"});
+/* shrink a phone photo before uploading (max 1280px, JPEG) */
+async function shrinkPhoto(file){
+  const url=URL.createObjectURL(file);
+  try{ const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url;});
+    const k=Math.min(1,1280/Math.max(img.naturalWidth,img.naturalHeight)), c=document.createElement("canvas");
+    c.width=Math.round(img.naturalWidth*k); c.height=Math.round(img.naturalHeight*k); c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    for(const q of [0.82,0.7,0.55,0.4]){ const b=await new Promise(r=>c.toBlob(r,"image/jpeg",q)); if(b&&b.size<850000) return b; }
+    throw new Error("big");
+  }catch(e){ throw new Error("Couldn't use that photo. Please choose another one."); } finally{ URL.revokeObjectURL(url); }
+}
+/* flyers waiting for approval need sign-in to view */
+async function hydrateFlyers(root){ (root||document).querySelectorAll("img[data-authsrc]").forEach(async im=>{ const src=im.dataset.authsrc; im.removeAttribute("data-authsrc");
+  try{ const r=await api(src,{raw:true}); im.src=URL.createObjectURL(await r.blob()); }catch(e){ im.remove(); } }); }
+function flyerPreview(inp){ const pv=inp.closest("form").querySelector(".flyprev"); pv.innerHTML=""; const f=inp.files&&inp.files[0]; if(!f) return;
+  const u=URL.createObjectURL(f); pv.innerHTML=`<img src="${u}" alt="Flyer preview"><button type="button" class="lbtn" onclick="const i=this.closest('form').querySelector('input[name=flyer]');i.value='';flyerPreview(i)">Remove photo</button>`; }
 async function loadInvites(){
   if(!chatOn()) return;
   try{ const j=await api("/invites"); INV=j.invites||[];
@@ -1112,7 +1154,7 @@ async function invitesSection(box){
   const el=document.createElement("div"); el.innerHTML=`<h2 class="sec">📣 You are invited</h2><div class="card"><p class="small muted" style="margin-top:0">Invite everyone to your choir's programme. The app admin approves it before it appears on the Events page.</p><button class="btn full" onclick="inviteForm()">Send an invitation</button><div id="myinv"></div></div>`;
   box.prepend(el);
   try{ const j=await api("/invites/choir?choir="+encodeURIComponent(ROOM.id)); const L=j.invites||[]; const b=document.getElementById("myinv"); if(!b) return;
-    b.innerHTML=L.length?`<div class="grp" style="margin-top:14px">Sent by your choir</div>`+L.map(i=>`<div class="hist"><div style="min-width:0"><b>${esc(i.title)}</b><div class="small muted">${fmtDate(i.date)} · ${esc(ST_LABEL[i.status]||i.status)}</div></div><button class="lbtn" onclick="delInvite(${i.id})">Delete</button></div>`).join(""):"";
+    b.innerHTML=L.length?`<div class="grp" style="margin-top:14px">Sent by your choir</div>`+L.map(i=>`<div class="hist"><div style="min-width:0"><b>${esc(i.title)}</b><div class="small muted">${fmtDate(i.date)}${i.flyer?" · 📷 flyer":""} · ${esc(ST_LABEL[i.status]||i.status)}</div></div><button class="lbtn" onclick="delInvite(${i.id})">Delete</button></div>`).join(""):"";
   }catch(e){}
 }
 function inviteForm(){
@@ -1123,21 +1165,25 @@ function inviteForm(){
    <label class="fl">Venue<input name="venue" maxlength="120" placeholder="e.g. 21 Mbak Road Bethel, Uyo" required></label>
    <label class="fl">Details (optional, up to 80 words)<textarea name="details" rows="4" maxlength="600" placeholder="Tell everyone what to expect…"></textarea></label>
    <label class="fl">Google Maps link (optional)<input name="maps" type="url" placeholder="https://maps.app.goo.gl/…"></label>
+   <label class="fl">Flyer photo (optional)<input name="flyer" type="file" accept="image/*" onchange="flyerPreview(this)"></label><div class="flyprev"></div>
    <button class="btn full">Send for approval</button><p class="small ferr"></p></form></div>
    <p class="small muted" style="text-align:center">It will show on the Events page as “📣 You are invited by ${esc(ROOM.name)}” once approved.</p>`;
 }
 async function sendInvite(f){
   const el=n=>f.elements.namedItem(n), b=f.querySelector("button.btn"), er=f.querySelector(".ferr"); b.disabled=true; er.textContent="";
-  try{ await api("/invite",{body:{choir:ROOM.id,title:el("title").value,date:el("date").value,time:el("time").value,venue:el("venue").value,details:el("details").value,maps:el("maps").value}});
+  try{ const file=el("flyer").files&&el("flyer").files[0]; const photo=file?await shrinkPhoto(file):null;
+    const j=await api("/invite",{body:{choir:ROOM.id,title:el("title").value,date:el("date").value,time:el("time").value,venue:el("venue").value,details:el("details").value,maps:el("maps").value}});
+    if(photo&&j.id){ try{ await api("/flyer?invite="+j.id,{body:photo,headers:{"Content-Type":"image/jpeg"}}); }catch(e){ alertLite("Invitation sent, but the flyer didn't upload: "+e.message); adminPanel(); return; } }
     alertLite("Sent! It will appear on Events once approved."); adminPanel();
   }catch(e){ er.textContent=e.message; b.disabled=false; }
 }
 function delInvite(id){ sheet("Delete this invitation?",[["Yes, delete",async()=>{ try{ await api("/invite/delete",{body:{id}}); INV=INV.filter(i=>i.id!==id); if(document.getElementById("myinv")) adminPanel(); else loadReview(); }catch(e){ alertLite(e.message); } },"danger"]]); }
 const invCard=(i,btns)=>`<div class="card inv"><div class="invb">📣 From ${esc(i.choirName||i.choir)}${i.by?` · sent by ${esc(i.by)}`:""}</div><b>${esc(i.title)}</b>
-  <div class="small muted">${fmtDate(i.date)}${i.time?" · "+esc(i.time):""}<br>${esc(i.venue)}</div>${i.details?`<p class="small pre">${esc(i.details)}</p>`:""}${i.maps?`<a class="link" href="${esc(i.maps)}" target="_blank" rel="noopener">📍 Map link</a>`:""}<div class="row" style="margin-top:8px">${btns}</div></div>`;
+  ${i.flyer?`<img class="evfly" alt="Flyer" data-authsrc="/flyer?id=${i.id}">`:""}<div class="small muted">${fmtDate(i.date)}${i.time?" · "+esc(i.time):""}<br>${esc(i.venue)}</div>${i.details?`<p class="small pre">${esc(i.details)}</p>`:""}${i.maps?`<a class="link" href="${esc(i.maps)}" target="_blank" rel="noopener">📍 Map link</a>`:""}<div class="row" style="margin-top:8px">${btns}</div></div>`;
 async function loadReview(){
   const box=document.getElementById("revbox"); if(!box) return;
   try{ const j=await api("/review"); const L=j.invites||[]; const h=document.getElementById("revh"); if(h) h.innerHTML=`📣 Invitations to review${L.length?` <span class="nb">${L.length}</span>`:""}`;
+    setTimeout(()=>hydrateFlyers(box),0);
     box.innerHTML=L.length?L.map(i=>invCard(i,`<button class="btn sm" onclick="review(${i.id},'approve')">✅ Approve</button><button class="btn ghost sm" onclick="review(${i.id},'decline')">Decline</button>`)).join(""):`<div class="card"><p class="small muted" style="margin:0">Nothing waiting for approval.</p></div>`;
   }catch(e){ box.innerHTML=`<div class="card"><p class="small">${esc(e.message)}</p></div>`; }
 }
