@@ -134,6 +134,9 @@ body.show-search header.top .search{display:block}
 .splash img{position:relative;width:100%;max-width:760px;max-height:60vh;object-fit:contain;box-shadow:0 10px 40px rgba(0,0,0,.5)}
 .splash .scap{position:relative;margin-top:22px;padding:0 20px;text-align:center;font-family:Georgia,serif;color:#fff;font-weight:700;letter-spacing:.1em;font-size:clamp(18px,5.4vw,28px);line-height:1.35;text-shadow:0 2px 10px rgba(0,0,0,.6)}
 .splash .scap::after{content:"";display:block;width:64px;height:2px;background:#d14a64;margin:14px auto 0;opacity:.75}
+.splash .ssub span{display:block}
+.splash .ssub .l1{white-space:nowrap;font-size:min(1em,3.15vw);letter-spacing:.05em}
+.splash .ssub .l2{margin-top:4px}
 .splash .ssub{position:relative;margin-top:12px;padding:0 24px;max-width:640px;text-align:center;font-family:Georgia,serif;color:#f4e3b5;font-weight:700;letter-spacing:.08em;font-size:clamp(13px,3.7vw,19px);line-height:1.45;text-shadow:0 2px 10px rgba(0,0,0,.6)}
 body.music main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 .aihead{text-align:center;padding:16px 14px;background:linear-gradient(135deg,var(--crimson),var(--crimson-2));color:#fff;border-radius:18px;margin-bottom:14px}
@@ -165,6 +168,10 @@ body.music main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 .gist{display:block;text-decoration:none;color:var(--ink);padding:0;overflow:hidden}
 .gist img{width:100%;max-height:220px;object-fit:cover;display:block}
 .gist .in{padding:14px 16px}
+.gnew summary{font-weight:700;color:var(--crimson);cursor:pointer;list-style:none}
+.gnew summary::-webkit-details-marker{display:none}
+.gnew form{margin-top:12px}
+.gnew .flyprev img{max-width:100%;border-radius:10px;margin:6px 0;display:block}
 .gcat{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:#fbeef1;border-radius:999px;padding:3px 9px}
 .gtitle{font-family:Nunito,system-ui,sans-serif;font-size:20px;font-weight:800;line-height:1.25;margin:8px 0 4px;color:var(--ink)}
 .gmeta{font-size:12.5px;color:var(--muted)}
@@ -473,6 +480,7 @@ const v = x => (x==null?"":String(x)).trim();
 const yes = x => /^y(es)?$/i.test(v(x));
 
 async function loadAll(){
+  const appG=chatOn()?fetch(CHAT_URL.replace(/\/+$/,"")+"/gists").then(r=>r.ok?r.json():null).catch(()=>null):Promise.resolve(null);
   const keys=Object.keys(GIDS);
   const t = await Promise.all(keys.map(getTable));
   const T={}; keys.forEach((k,i)=>T[k]=(t[i]||[]).slice(1));
@@ -504,7 +512,13 @@ async function loadAll(){
   }));
   D.gists = (T.gists||[]).filter(r=>v(r[3])&&/^approved$/i.test(v(r[7]))).map((r,i)=>({
     id:v(r[0])||("g"+i),date:v(r[1]),cat:v(r[2])||"Other",title:v(r[3]),body:v(r[4]),photo:v(r[5]),by:v(r[6])
-  })).sort((a,b)=>(parseDate(b.date)||0)-(parseDate(a.date)||0));
+  }));
+  { const ag=await appG; if(ag){ APPG=ag; }
+    const hid=new Set((APPG.hidden||[]).map(String));
+    D.gists=D.gists.filter(g=>!hid.has(g.id)).map(g=>({...g,t:+(parseDate(g.date)||0)}))
+      .concat((APPG.posts||[]).map(g=>({id:"A"+g.id,date:new Date(g.created).toISOString().slice(0,10),t:g.created,cat:g.cat||"Other",title:g.title,body:g.body,by:g.by||"",
+        photo:g.photo?CHAT_URL.replace(/\/+$/,"")+"/gist/photo?id="+g.id+"&v="+g.pv:(g.photoUrl||""),app:true})))
+      .sort((a,b)=>b.t-a.t); }
   D.fellow = T.fellowship.filter(r=>v(r[2])||v(r[3])).map(r=>({
     section:v(r[0])||"Leadership",order:parseFloat(r[1])||999,office:v(r[2]),name:v(r[3]),photo:v(r[4]),
     from:v(r[5]),to:v(r[6]),current:yes(r[7]),bio:v(r[8])
@@ -563,10 +577,15 @@ const offices = () => { const seen=new Map(); D.fellow.filter(f=>f.section.toLow
 /* ============ VIEWS ============ */
 const V = document.getElementById("view");
 
+/* opening caption: title on line 1, name on line 2 (a line break in the Sheet also works) */
+function subLines(t){
+  const parts=/\n/.test(t)?t.split(/\n+/):(m=>m?[m[1],m[2]]:[t])(t.match(/^(.*?LORD OF LORDS)\s+(.+)$/i));
+  return parts.map((p,i)=>`<span class="${i===0&&parts.length>1?"l1":"l2"}">${esc(p.trim())}</span>`).join("");
+}
 function viewHome(){
   const s=D.settings, u=esc(imgUrl(s.heroImg));
   return `<div class="splash"><div class="bg" style="background-image:url('${u}')"></div>
-    <img src="${u}" alt="${esc(s.heroCap)}">${s.heroCap?`<div class="scap">${esc(s.heroCap)}</div>`:""}${s.heroSub?`<div class="ssub">${esc(s.heroSub)}</div>`:""}</div>`;
+    <img src="${u}" alt="${esc(s.heroCap)}">${s.heroCap?`<div class="scap">${esc(s.heroCap)}</div>`:""}${s.heroSub?`<div class="ssub">${subLines(s.heroSub)}</div>`:""}</div>`;
 }
 
 function viewFellowship(){
@@ -698,7 +717,7 @@ function viewGists(){
   const cats=["All",...new Set(D.gists.map(g=>g.cat))];
   if(!cats.includes(gistCat)) gistCat="All";
   const list=D.gists.filter(g=>gistCat==="All"||g.cat===gistCat);
-  return `<div class="ghead">${BUBBLE}<div class="n">GISTS &amp; MORE</div><div class="s">Choir stories, health tips, etiquette, morals, spirituality and self improvement</div></div>${pushBar()}
+  return `<div class="ghead">${BUBBLE}<div class="n">GISTS &amp; MORE</div><div class="s">Choir stories, health tips, etiquette, morals, spirituality and self improvement</div></div>${pushBar()}${isAdmin()?gistForm(cats.filter(c=>c!=="All")):""}
   ${D.gists.length?`<div class="cats">${cats.map(c=>`<button class="${c===gistCat?"on":""}" onclick="gistCat=this.textContent;render()">${esc(c)}</button>`).join("")}</div>`:""}
   ${list.length?list.map(g=>{const ex=g.body.length>170?g.body.slice(0,170).replace(/\s+\S*$/,"")+"…":g.body;
     return `<a class="card gist" href="#gist/${slug(g.id)}">${g.photo?`<img src="${esc(imgUrl(g.photo))}" alt="" loading="lazy" onerror="this.remove()">`:""}<div class="in">
@@ -709,13 +728,15 @@ function viewGists(){
 }
 function viewGist(id){
   const g=D.gists.find(x=>x.id===id);
+  if(g&&EDITING===id&&isAdmin()) return `<button class="back" onclick="EDITING='';render()">‹ Cancel editing</button>`+gistForm([...new Set(D.gists.map(x=>x.cat))],g);
   if(!g) return `<button class="back" onclick="location.hash='#gists'">‹ Gists</button><div class="card">Post not found.</div>`;
   return `<button class="back" onclick="history.length>1?history.back():location.hash='#gists'">‹ Back</button>
   <div class="card gfull"><span class="gcat">${esc(g.cat)}</span><h1 class="gtitle" style="font-size:24px">${esc(g.title)}</h1>
    <div class="gmeta">${[gDate(g),g.by?"By "+g.by:""].filter(Boolean).map(esc).join(" · ")}</div>
    ${g.photo?`<img src="${esc(imgUrl(g.photo))}" alt="" onerror="this.remove()">`:""}
    <div class="body" style="margin-top:12px">${esc(g.body)}</div></div>
-  <button class="btn ghost full" onclick="shareGist('${esc(g.id)}')">Share this post</button>`;
+  <button class="btn ghost full" onclick="shareGist('${esc(g.id)}')">Share this post</button>
+  ${isAdmin()?`<div class="row" style="margin-top:10px"><button class="btn ghost" style="flex:1" onclick="EDITING='${esc(g.id)}';render();scrollTo(0,0)">✏️ Edit</button><button class="btn ghost" style="flex:1;color:#b00020;border-color:#b00020" onclick="delGist('${esc(g.id)}')">🗑 Delete</button></div>`:""}`;
 }
 function shareGist(id){
   const g=D.gists.find(x=>x.id===id); const url=location.href.split("#")[0]+"#gist/"+encodeURIComponent(id);
@@ -810,6 +831,63 @@ async function getMe(force){ if(!TOKEN){ME=null;return null;} if(ME&&!force) ret
 function goSignIn(){ try{sessionStorage.setItem("bcs_after",location.hash)}catch(e){} location.hash="#chat"; }
 async function signOut(){ try{await api("/logout",{body:{}})}catch(e){} TOKEN="";store("bcs_tok","");ME=null;pushSync();render(); }
 
+
+
+/* ============ GISTS: write & delete in the app (app admin only) ============ */
+const isAdmin=()=>!!(ME&&ME.user&&ME.user.isSuper);
+let EDITING="";
+function gistForm(cats,g){
+  const list=[...new Set([...cats,"Choir Story","Health Tip","Etiquette","Morals","Spirituality","Self Improvement","Fun Fact"])];
+  const val=k=>g?esc(g[k]||""):"";
+  return `<details class="card gnew" id="gnew"${g?" open":""}><summary>${g?"✏️ Edit post":"✏️ Write a new post"}</summary>
+  <form class="gform" onsubmit="event.preventDefault();${g?`saveGist(this,'${esc(g.id)}')`:"postGist(this)"}" oninput="this.classList.add('dirty')">
+   <label class="fl">Category<input class="pfilter" name="cat" list="gcats" maxlength="30" placeholder="e.g. Fun Fact" value="${val("cat")}" required></label>
+   <datalist id="gcats">${list.map(c=>`<option value="${esc(c)}">`).join("")}</datalist>
+   <label class="fl">Title<input class="pfilter" name="title" maxlength="120" placeholder="Post title" value="${val("title")}" required></label>
+   <label class="fl">Post<textarea class="pfilter" name="text" rows="9" maxlength="5000" placeholder="Write your post… emojis are fine 🎶" required>${val("body")}</textarea></label>
+   <label class="fl">Written by (optional)<input class="pfilter" name="by" maxlength="60" placeholder="Leave empty to show no name" value="${val("by")}"></label>
+   ${g&&g.photo?`<img src="${esc(imgUrl(g.photo))}" alt="" style="max-width:100%;border-radius:10px;display:block;margin-bottom:6px" onerror="this.remove()">
+   <label class="small" style="display:flex;gap:8px;align-items:center;margin:0 0 10px"><input type="checkbox" name="rmphoto"> Remove this photo</label>`:""}
+   <label class="fl">${g&&g.photo?"Replace photo (optional)":"Photo (optional)"}<input name="flyer" type="file" accept="image/*" onchange="this.form.classList.add('dirty');flyerPreview(this)"></label>
+   <div class="flyprev"></div>
+   ${g?"":`<label class="small" style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" name="notify" checked> Send a notification to everyone</label>`}
+   <div class="ferr small" style="color:#b00020"></div>
+   <button class="btn full">${g?"Save changes":"Post"}</button></form></details>`;
+}
+async function saveGist(f,id){
+  const g=D.gists.find(x=>x.id===id); if(!g) return;
+  const b=f.querySelector("button.btn"), er=f.querySelector(".ferr"), el=n=>f.elements.namedItem(n);
+  er.textContent=""; b.disabled=true; b.textContent="Saving…";
+  try{
+    const file=el("flyer").files&&el("flyer").files[0];
+    const photo=file?await shrinkPhoto(file):null;
+    const rm=!!(el("rmphoto")&&el("rmphoto").checked);
+    const j=await api("/gist/edit",{body:{id,cat:el("cat").value,title:el("title").value,text:el("text").value,by:el("by").value,
+      removePhoto:rm||!!photo, created:g.t||Date.now(), photoUrl:g.app?"":g.photo}});
+    if(photo){ try{ await api("/gist/photo?id="+j.id,{body:photo,headers:{"Content-Type":"image/jpeg"}}); }catch(e){ alertLite("Saved, but the photo didn't upload."); } }
+    f.classList.remove("dirty"); EDITING=""; await loadAll(); alertLite("✅ Saved");
+    location.hash="#gist/A"+j.id; render();
+  }catch(e){ er.textContent=e.message; b.disabled=false; b.textContent="Save changes"; }
+}
+async function postGist(f){
+  const b=f.querySelector("button.btn"), er=f.querySelector(".ferr"), el=n=>f.elements.namedItem(n);
+  er.textContent=""; b.disabled=true; b.textContent="Posting…";
+  try{
+    const file=el("flyer").files&&el("flyer").files[0];
+    const photo=file?await shrinkPhoto(file):null;
+    const j=await api("/gist",{body:{cat:el("cat").value,title:el("title").value,text:el("text").value,by:el("by").value,notify:el("notify").checked}});
+    if(photo){ try{ await api("/gist/photo?id="+j.id,{body:photo,headers:{"Content-Type":"image/jpeg"}}); }catch(e){ alertLite("Posted, but the photo didn't upload."); } }
+    f.classList.remove("dirty"); await loadAll(); alertLite("✅ Posted");
+    location.hash="#gist/A"+j.id; render();
+  }catch(e){ er.textContent=e.message; b.disabled=false; b.textContent="Post"; }
+}
+function delGist(id){
+  const g=D.gists.find(x=>x.id===id);
+  sheet(`Delete <b>${esc(g?g.title:"this post")}</b>?${g&&!g.app?"<br><br><span class='small'>This post is in your Google Sheet. It will be hidden from the app; the Sheet row stays.</span>":""}`,[["Yes, delete it",async()=>{
+    try{ await api("/gist/delete",{body:{id}}); if(g&&g.app) APPG.posts=APPG.posts.filter(p=>"A"+p.id!==id); else APPG.hidden=[...(APPG.hidden||[]),id];
+      D.gists=D.gists.filter(x=>x.id!==id); alertLite("🗑 Deleted"); location.hash="#gists"; render(); }
+    catch(e){ alertLite(e.message); } },"danger"]]);
+}
 
 /* ============ NOTIFICATIONS ============ */
 const pushOK=()=>chatOn()&&"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window&&location.protocol==="https:";
@@ -1235,7 +1313,7 @@ function delCmt(k,id){ sheet("Delete this comment?",[["Yes, delete",async()=>{ t
 
 
 /* ---------- "You are invited": choir invitations (room admins send, app admin approves) ---------- */
-let INV=[];
+let INV=[], APPG={posts:[],hidden:[]};
 const flyerUrl=id=>CHAT_URL.replace(/\/+$/,"")+"/flyer?id="+id;
 const invEv=i=>({invId:i.id,id:i.choir,title:i.title,date:i.date,time:i.time,venue:i.venue,maps:i.maps,details:i.details,poster:i.flyer?flyerUrl(i.id):"",flyerImg:i.flyer?flyerUrl(i.id):"",invite:i.choirName||"a choir"});
 /* shrink a phone photo before uploading (max 1280px, JPEG) */
@@ -1312,7 +1390,7 @@ async function refreshLive(){
     const before=dataSig();
     await loadAll();
     if(chatOn()){ try{ const j=await api("/invites"); INV=j.invites||[]; }catch(e){} }
-    const pg=curPage(), quiet=!qEl.value&&!document.getElementById("panel")&&!document.getElementById("sheet")&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName));
+    const pg=curPage(), quiet=!document.querySelector("form.gform.dirty")&&!qEl.value&&!document.getElementById("panel")&&!document.getElementById("sheet")&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName));
     const openCmts=[...document.querySelectorAll(".evsoc .cmts:not([hidden])")].length;
     if(dataSig()!==before&&quiet&&!openCmts&&["events","choirs","choir","fellowship","office","gists","gist"].includes(pg)){
       const y=window.scrollY; render(); window.scrollTo(0,y);
@@ -1399,6 +1477,7 @@ function render(){
     page==="choir"?viewChoir(arg): page==="office"?viewOffice(arg): viewHome();
   if(page==="chat") loadChatHome();
   else if(page==="room") openRoom(arg);
+  else if((page==="gists"||page==="gist")&&chatOn()&&TOKEN&&!ME){ getMe().then(()=>{ if(isAdmin()&&["gists","gist"].includes(curPage())) render(); }).catch(()=>{}); }
   else if(page==="events"&&chatOn()){ loadEventMeta(); if(TOKEN&&!ME) getMe().then(()=>{ if(ME&&ME.user.isSuper&&curPage()==="events") render(); }).catch(()=>{}); }
   V.querySelectorAll("details.div").forEach(d=>d.addEventListener("toggle",()=>{
     const open=[...V.querySelectorAll("details.div[open]")].map(x=>x.dataset.d);try{sessionStorage.setItem("bcs_open",JSON.stringify(open))}catch(e){}}));
@@ -1406,7 +1485,7 @@ function render(){
 let tmr; qEl.addEventListener("input",()=>{clearTimeout(tmr);tmr=setTimeout(()=>{render();window.scrollTo(0,0)},150)});
 qEl.addEventListener("keydown",e=>{if(e.key==="Enter")qEl.blur()});
 clr.addEventListener("click",()=>{qEl.value="";render();qEl.focus()});
-window.addEventListener("hashchange",()=>{if(qEl.value){qEl.value="";}render();window.scrollTo(0,0)});
+window.addEventListener("hashchange",()=>{EDITING="";if(qEl.value){qEl.value="";}render();window.scrollTo(0,0)});
 document.addEventListener("click",e=>{const a=e.target.closest("a[href^='#']");if(a&&qEl.value&&a.getAttribute("href")===location.hash){qEl.value="";render();window.scrollTo(0,0)}});
 
 {const nv=document.querySelector('nav.tabs');const setH=()=>document.documentElement.style.setProperty('--navh',nv.offsetHeight+'px');setH();try{new ResizeObserver(setH).observe(nv)}catch(e){addEventListener('resize',setH)}}
