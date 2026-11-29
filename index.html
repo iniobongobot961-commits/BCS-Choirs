@@ -340,6 +340,11 @@ body.t-night .rhd .rtitle{color:#ece8f4}
 .cmt .mt{font-size:14.5px}
 #chome .nm{font-weight:500}
 .panel .n{font-weight:500}
+.cstats{margin:0 0 6px}
+.cstats .stat{border:1px solid var(--line)}
+.cstats .stat:first-child{background:linear-gradient(135deg,var(--crimson),var(--crimson-2))}
+.cstats .stat:first-child b,.cstats .stat:first-child span{color:#fff}
+.cstats .stat span{display:block;line-height:1.25}
 </style>
 </head>
 <body>
@@ -609,7 +614,9 @@ function viewChoirs(){
   D.choirs.forEach(c=>{const g=groups.get(c.division.toLowerCase());(g||other).list.push(c);});
   const arr=[...groups.values()]; if(other.list.length) arr.push(other);
   const openSaved=(()=>{try{return JSON.parse(sessionStorage.getItem("bcs_open")||"[]")}catch(e){return[]}})();
-  return `<h2 class="sec">Choirs by Division</h2><p class="small muted" style="margin:0 2px 12px">Tap a division to see its choirs, or use the search bar.</p>
+  const states=new Set(D.choirs.map(c=>v(c.state).toLowerCase()).filter(Boolean)).size;
+  return `<div class="stats cstats"><div class="stat"><b>${D.choirs.length}</b><span>Choir${D.choirs.length===1?"":"s"} on the app</span></div><div class="stat"><b>${arr.filter(g=>g.list.length).length}</b><span>Divisions</span></div><div class="stat"><b>${states}</b><span>State${states===1?"":"s"}</span></div></div>
+  <h2 class="sec">Choirs by Division</h2><p class="small muted" style="margin:0 2px 12px">Tap a division to see its choirs, or use the search bar.</p>
   ${arr.map((g,i)=>`<details class="div" data-d="${esc(g.name)}" ${openSaved.includes(g.name)?"open":""}><summary><span class="rank">${g===other?"–":i+1}</span><span class="dn">${esc(g.name)}</span><span class="cnt">${g.list.length}</span><span class="chev">›</span></summary>
    <div class="clist">${g.list.length?g.list.map(choirRow).join(""):`<div class="empty">No choirs added yet.</div>`}</div></details>`).join("")}`;
 }
