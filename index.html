@@ -567,6 +567,14 @@ body.enter #view>*:nth-child(5){animation-delay:.16s}body.enter #view>*:nth-chil
 header.top{transition:box-shadow .3s}
 /* page glide (View Transitions) */
 header.top{view-transition-name:topbar}
+/* purple bottom bar */
+nav.tabs{background:var(--crimson);border-top:0;box-shadow:0 -4px 18px rgba(34,24,52,.18);padding-top:4px}
+nav.tabs .nrow + .nrow{padding-top:3px}
+nav.tabs .nrow + .nrow{border-top:1px solid rgba(255,255,255,.08)}
+nav.tabs a,body[data-sec] nav.tabs a{color:rgba(255,255,255,.66)}
+nav.tabs a.on,body[data-sec] nav.tabs a.on{color:#fff}
+nav.tabs a.on svg,body[data-sec] nav.tabs a.on svg{background:rgba(255,255,255,.16)}
+nav.tabs a:focus-visible{outline:2px solid rgba(255,255,255,.7);outline-offset:-2px;border-radius:10px}
 nav.tabs{view-transition-name:tabbar}
 nav.tabs a.on svg{view-transition-name:navpill}
 html{--d:1}html[data-dir=back]{--d:-1}
