@@ -524,6 +524,20 @@ nav.tabs a.on svg{transform:scale(1.22) translateY(-2px);background:var(--gold-s
 nav.tabs a.on{font-weight:800}
 nav.tabs a:active svg{transform:scale(1.05)}
 @media (prefers-reduced-motion:reduce){nav.tabs a svg{transition:none}}
+
+/* ---- one brand, a signature shade per section ---- */
+body{--sec1:var(--crimson);--sec2:var(--crimson-2);--secsoft:var(--gold-soft);--secink:var(--crimson)}
+body[data-sec=att]{--sec1:#17695a;--sec2:#2f1856;--secsoft:#ddf2ea;--secink:#17695a}
+body[data-sec=games]{--sec1:#7a1020;--sec2:#2f1856;--secsoft:#fbe3e6;--secink:#7a1020}
+body[data-sec=gists]{--sec1:#8a2d6b;--sec2:#3a1858;--secsoft:#f8e3f1;--secink:#8a2d6b}
+body[data-sec=chat]{--sec1:#2f4a9a;--sec2:#2f1856;--secsoft:#e3e9fb;--secink:#2f4a9a}
+body[data-sec=music]{--sec1:#1d5fa8;--sec2:#2f1856;--secsoft:#e0edfb;--secink:#1d5fa8}
+.ghead,.aihead,.clh{background:linear-gradient(135deg,var(--sec1),var(--sec2))}
+nav.tabs a.on{color:var(--secink)}
+nav.tabs a.on svg{background:var(--secsoft)}
+body[data-sec] .seg button.on{color:var(--secink)}
+.subbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.earn{margin:6px 0 8px;padding-left:18px}.earn li{margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -901,7 +915,7 @@ function viewGists(){
   const cats=["All",...new Set(D.gists.map(g=>g.cat))];
   if(!cats.includes(gistCat)) gistCat="All";
   const list=D.gists.filter(g=>gistCat==="All"||g.cat===gistCat);
-  return `<div class="ghead">${BUBBLE}<div class="n">GISTS &amp; MORE</div><div class="s">Choir stories, health tips, etiquette, morals, spirituality and self improvement</div></div>${pushBar()}${hubHTML()}${isAdmin()?gistForm(cats.filter(c=>c!=="All")):""}
+  return `<div class="ghead">${BUBBLE}<div class="n">GISTS &amp; MORE</div><div class="s">Choir stories, health tips, etiquette, morals, spirituality and self improvement</div></div>${pushBar()}${subBarHTML()}${isAdmin()?gistForm(cats.filter(c=>c!=="All")):""}${hubHTML()}
   ${D.gists.length?`<div class="cats">${cats.map(c=>`<button class="${c===gistCat?"on":""}" onclick="gistCat=this.textContent;render()">${esc(c)}</button>`).join("")}</div>`:""}
   ${list.length?list.map(g=>{const ex=g.body.length>170?g.body.slice(0,170).replace(/\s+\S*$/,"")+"…":g.body;
     return `<a class="card gist" href="#gist/${slug(g.id)}">${g.photo?`<img src="${esc(imgUrl(g.photo))}" alt="" loading="lazy" onerror="this.remove()">`:""}<div class="in">
@@ -2284,7 +2298,7 @@ function pollCard(p){
 async function loadPolls(){
   const box=document.getElementById("hpolls"); if(!box) return;
   try{ if(TOKEN&&!ME) await getMe().catch(()=>{}); const j=await rapi("/polls"); if(!document.getElementById("hpolls")) return;
-    const can=isAdmin()||myAdminChoirs().length;
+    const can=isAdmin();
     HUB.polls=(j.polls||[]).map(pollCard).join("")+(can?`<p style="text-align:center;margin:-4px 0 12px"><button class="btn ghost sm" onclick="pollForm()">📊 Make a poll</button></p>`:"");
     box.innerHTML=HUB.polls;
   }catch(e){}
@@ -2301,7 +2315,7 @@ function pollForm(){
   box.innerHTML=`<div class="card"><form onsubmit="event.preventDefault();sendPoll(this)">
    <label class="fl">Question<input name="q" maxlength="140" required placeholder="e.g. Which hymn should we sing on Sunday?"></label>
    ${[1,2,3,4,5,6].map(i=>`<label class="fl">Answer ${i}${i>2?" (optional)":""}<input name="o${i}" maxlength="60" ${i<=2?"required":""}></label>`).join("")}
-   <label class="fl">Who can vote<select name="choir" class="pfilter" style="margin-top:5px">${aud}</select></label>
+   <input type="hidden" name="choir" value="">
    <label class="fl">How long<select name="days" class="pfilter" style="margin-top:5px"><option value="1">1 day</option><option value="3">3 days</option><option value="7" selected>1 week</option><option value="14">2 weeks</option><option value="0">Until I close it</option></select></label>
    <p class="small ferr"></p><button class="btn full">Post poll</button></form></div>`;
 }
@@ -2316,7 +2330,12 @@ async function loadTop(){
   try{ const j=await rapi("/top"); if(!document.getElementById("htop")) return; const md=["🥇","🥈","🥉"], P=j.points||{};
     const row=x=>`<div class="rrow"><span class="rk">${md[x.rank-1]||x.rank}</span><div style="flex:1;min-width:0"><div class="nm">${esc(x.name)}${x.me?" (you)":""}</div>${x.badges.length?`<div>${x.badges.map(b=>`<span class="badge">${esc(b)}</span>`).join(" ")}</div>`:""}</div><div class="pts"><b>${x.points}</b><span>points</span></div></div>`;
     HUB.top=`<div class="card"><b>🏆 Top Contributors · ${esc(j.month)}</b>${TOKEN&&TODAY.cur?`<div style="margin-top:6px"><span class="streak">🔥 <b>${TODAY.cur}</b>-day streak${TODAY.best>TODAY.cur?` · best ${TODAY.best}`:""}</span></div>`:""}${j.top.length?j.top.map(row).join("")+(j.me&&j.me.rank>10?`<div style="border-top:2px dashed var(--line)">${row(j.me)}</div>`:""):`<p class="small muted">Be the first! Points start counting as soon as you take part.</p>`}
-     <details class="more"><summary class="small">How to earn points</summary><p class="small muted" style="margin:0">🎬 Approved reel: ${P.reel} · ❤️ Each like on your reels: ${P.like} · 📋 Approved attendance report: ${P.report} · 📊 Poll vote: ${P.vote} · 🎮 Games: 5 for playing, 10 per round won, 40 for the title · 📅 Opening the app each day: ${P.checkin}<br>🥇🥈🥉 Top 3 get the <b>Top Contributor</b> badge, the most-liked reels earn <b>🎬 Reel Star</b>, and 7 days in a row earns <b>🔥 Faithful</b>. Points start again each month.</p></details></div>`;
+     <details class="more"><summary class="small">How to earn points</summary><ul class="small muted earn">
+      <li>📅 Opening the app every day <b>(+${P.checkin})</b></li>
+      <li>✏️ Your posts published in Gists &amp; More. You can send up to 5 a day for the app admin to publish <b>(+${P.post} each)</b></li>
+      <li>❤️ Each ❤️ on your reels <b>(+${P.like} each)</b></li>
+      <li>🎮 Playing in Choir Games <b>(+${P.games.play})</b>, plus <b>+${P.games.perRound}</b> for each round you survive and <b>+${P.games.win}</b> for the champion</li></ul>
+     <p class="small muted" style="margin:0">🥇🥈🥉 The top 3 each month get the <b>Top Contributor</b> badge. Points start again each month.</p></details></div>`;
     box.innerHTML=HUB.top;
   }catch(e){}
 }
@@ -2354,7 +2373,7 @@ function paintClashHome(){
   else if(!open&&!i.isSuper) reg=`<p class="small muted" style="margin:0">${now<i.regOpen?`Registration opens <b>Wednesday at 8pm</b> (in ${fmtLeft(i.regOpen-now)}).`:"Registration has closed for this week."}</p>`;
   else if(full) reg=`<p class="small muted" style="margin:0">All ${i.max} places are taken this week. Be quick next Wednesday!</p>`;
   else if(elig.length||i.isSuper) reg=`<button class="btn full" onclick="clashRegister()">🎮 Represent my choir</button>`;
-  else if(blocked.length) reg=`<p class="small muted" style="margin:0">Your choir played last week, so it sits out this week to give other choirs a turn.</p>`;
+  else if(blocked.length) reg=`<p class="small muted" style="margin:0">Your choir played last week, so it won't play this week. This gives other choirs a turn.</p>`;
   else reg=`<p class="small muted" style="margin:0">Join your choir's chat room to represent it.</p>`;
   box.innerHTML=`<div class="card clnext"><div class="small muted">Next game</div><div class="clwhen">${esc(new Date(i.startAt).toLocaleString(undefined,{weekday:"long",day:"numeric",month:"short",hour:"numeric",minute:"2-digit",timeZone:"Africa/Lagos"}))} <span class="small muted" style="font-family:inherit">Nigeria time</span></div>
     <div class="clcount" id="clcount">${fmtLeft(i.startAt-now)}</div></div>
@@ -2362,11 +2381,11 @@ function paintClashHome(){
    <div class="card">${i.registered.length?`<div class="cgrid">${i.registered.map(r=>`<div style="position:relative">${tile({name:r.name,choirName:r.choirName})}${r.canRemove?`<button class="crm" onclick="clashUnreg('${esc(r.choir)}')" aria-label="Remove">×</button>`:""}</div>`).join("")}</div>`:`<p class="small muted" style="margin-top:0">No choirs yet.</p>`}
     <div style="margin-top:12px">${reg}</div></div>
    <details class="card more"><summary><b>How Choir Games works</b></summary><p class="small muted" style="margin-bottom:0">
-    • Registration opens every <b>Wednesday at 8pm</b>. The first ${i.max} choirs to send a representative play. Choirs that played last week sit out the next week.<br>
+    • Registration opens every <b>Wednesday at 8pm</b>. The first ${i.max} choirs to send a representative play. Choirs that played last week won't play the next week.<br>
     • The game starts automatically on <b>Thursday at 8pm</b>. Everyone can watch live.<br>
     • Each round has 5 questions with a <b>10-second</b> timer. Faster correct answers score more.<br>
     • The two lowest scores in each round get a <b>K.O.</b> and the rest climb the tower: 10 → 8 → 6 → 4 → final.<br>
-    • The champion's choir earns the <b>🎮 Games Champion</b> badge and Top Contributor points (${i.points.play} for playing, ${i.points.perRound} per round won, ${i.points.win} for the title).</p></details>
+    • Every player earns Top Contributor points: ${i.points.play} for playing, ${i.points.perRound} for each round survived, and ${i.points.win} more for the champion, whose choir also gets the <b>🎮 Games Champion</b> badge.</p></details>
    ${i.champions.length?`<h2 class="sec">🏆 Hall of Fame</h2><div class="card">${i.champions.map((c,k)=>`<div class="hist"><div><b>${k===0?"👑 ":""}${esc(c.choir_name)}</b><div class="small muted">${esc(c.name)}</div></div><div class="y">${esc(fmtDate(c.week))}</div></div>`).join("")}</div>`:""}
    ${i.isSuper?`<h2 class="sec">Admin</h2><div class="card">
      <div class="hist"><div><b>🔔 Automatic notifications</b><div class="small muted">Wednesday 8pm (registration), Thursday 7:50pm (starting soon) and the champion.${i.notifyStatus&&!i.notifyStatus.ok?" ⚠️ The last one failed. Turn it off and on again.":""}</div></div><button class="btn ${i.autoNotify?"ghost ":""}sm" onclick="clashAuto(${!i.autoNotify})">${i.autoNotify?"On ✓":"Turn on"}</button></div>
@@ -2453,6 +2472,73 @@ function paintLive(){
   box.innerHTML=h; clashTick();
 }
 
+/* ============ MEMBERS' POSTS FOR GISTS & MORE ============ */
+const SUBCATS=["Choir Story","Faith","Health Tip","Etiquette","Morals","Spirituality","Self Improvement","Fun Fact","Other"];
+let SUB={left:null,max:5,toReview:0};
+function subBarHTML(){
+  if(!reelsOn()) return "";
+  if(!TOKEN) return `<div class="card subbar"><div><b>✏️ Share a post</b><div class="small muted">Choir stories, faith, tips and more. Sign in to send yours.</div></div><button class="btn sm" onclick="goSignIn()">Sign in</button></div>`;
+  return `<div class="card subbar" id="subbar"><div><b>✏️ Share a post</b><div class="small muted" id="subleft">The app admin checks every post before it's published.</div></div>
+    <div class="abtns"><button class="btn sm" onclick="subForm()">Write</button><button class="btn ghost sm" onclick="subMine()">My posts</button>${isAdmin()?`<button class="btn ghost sm" onclick="subReview()">📝 Review${SUB.toReview?` <span class="nb">${SUB.toReview}</span>`:""}</button>`:""}</div></div>`;
+}
+async function loadSubInfo(){
+  if(!TOKEN||!reelsOn()) return;
+  try{ const j=await rapi("/gist/mine"); SUB.left=j.left; SUB.max=j.max; SUB.toReview=j.toReview||0;
+    const b=document.getElementById("subbar"); if(b) b.outerHTML=subBarHTML();
+    const l=document.getElementById("subleft"); if(l&&!isAdmin()) l.textContent=SUB.left>0?`You can send ${SUB.left} more today. The app admin checks every post before it's published.`:`You've sent today's ${SUB.max} posts. Send more tomorrow!`; }catch(e){}
+}
+function subForm(){
+  if(SUB.left===0&&!isAdmin()) return alertLite(`You've sent today's ${SUB.max} posts. Send more tomorrow!`);
+  const box=openPanel("Share a post","‹ Back");
+  box.innerHTML=`<div class="card"><form class="gform" onsubmit="event.preventDefault();subSend(this)">
+   <label class="fl">Category<select name="cat" class="pfilter" style="margin-top:5px">${SUBCATS.map(c=>`<option>${c}</option>`).join("")}</select></label>
+   <label class="fl">Your post<textarea name="text" rows="8" maxlength="2000" required placeholder="Write your post… emojis are fine 🎶"></textarea></label>
+   <label class="fl">📷 Photo (optional)<input name="flyer" type="file" accept="image/*" onchange="flyerPreview(this)"></label><div class="flyprev"></div>
+   <label class="small" style="display:flex;gap:8px;align-items:center;margin:4px 0 10px"><input type="checkbox" name="show" checked> Show my name on the post</label>
+   <p class="small ferr"></p><button class="btn full">Send to the app admin</button></form></div>
+   <p class="small muted" style="text-align:center">Each post that gets published earns you Top Contributor points.</p>`;
+}
+async function subSend(f){
+  const el=n=>f.elements.namedItem(n), b=f.querySelector("button.btn"), er=f.querySelector(".ferr"), ph=el("flyer").files&&el("flyer").files[0];
+  b.disabled=true; er.textContent="";
+  try{ const j=await rapi("/gist/submit",{body:{cat:el("cat").value,text:el("text").value,showName:el("show").checked}});
+    if(ph){ try{ await rapi("/gist/submit/photo?id="+j.id,{body:await shrinkPhoto(ph),headers:{"Content-Type":"image/jpeg"}}); }catch(e){ alertLite("Post sent, but the photo didn't upload."); } }
+    closePanel(); alertLite("✅ Sent! You'll see it in Gists & More once it's published."); loadSubInfo();
+  }catch(e){ er.textContent=e.message; b.disabled=false; }
+}
+async function subMine(){
+  const box=openPanel("My posts","‹ Back");
+  try{ const j=await rapi("/gist/mine"); const st={pending:"⏳ Waiting for the admin",published:"✅ Published",declined:"✖ Not published"};
+    box.innerHTML=j.posts.length?`<div class="card">${j.posts.map(x=>`<div class="hist"><div style="min-width:0"><span class="gcat">${esc(x.cat)}</span><div class="small" style="margin-top:4px">${esc(x.text.slice(0,120))}${x.text.length>120?"…":""}</div>
+      <div class="small muted">${esc(dayLabel(x.created))} · ${st[x.status]||x.status}${x.reason?` — ${esc(x.reason)}`:""}${x.photo?" · 📷":""}</div></div></div>`).join("")}</div>`
+      :`<div class="card"><p class="muted" style="margin:0">You haven't sent any posts yet.</p></div>`;
+  }catch(e){ box.innerHTML=`<div class="card"><p>${esc(e.message)}</p></div>`; }
+}
+async function subReview(){
+  const box=openPanel("Members' posts","‹ Back");
+  try{ const j=await rapi("/gist/subs"); const L=j.posts||[];
+    box.innerHTML=L.length?L.map(x=>`<div class="card" id="sr${x.id}"><div class="invb">From ${esc(x.name)}${x.by_name?"":" · wants no name shown"}</div>
+      <label class="fl">Category<input class="pfilter scat" maxlength="30" value="${esc(x.cat)}"></label>
+      <label class="fl">Post (you can correct it before publishing)<textarea class="stxt" rows="7" maxlength="5000">${esc(x.text)}</textarea></label>
+      ${x.photo?`<img class="evfly" src="${esc(RBASE()+"/gist/subphoto?id="+x.id+"&t="+encodeURIComponent(TOKEN))}" alt="" onerror="this.remove()">`:""}
+      <div class="row"><button class="btn sm" onclick="subPublish(${x.id},this)">✅ Publish</button><button class="btn ghost sm" onclick="subDecline(${x.id},this)">Decline</button></div></div>`).join("")
+      :`<div class="card"><p class="muted" style="margin:0">No posts waiting. 🙏</p></div>`;
+    window.SUBL=L;
+  }catch(e){ box.innerHTML=`<div class="card"><p>${esc(e.message)}</p></div>`; }
+}
+async function subPublish(id,btn){
+  const x=(window.SUBL||[]).find(s=>s.id===id), c=document.getElementById("sr"+id); if(!x||!c) return; btn.disabled=true;
+  try{
+    let blob=null; if(x.photo){ try{ const r=await fetch(RBASE()+"/gist/subphoto?id="+id+"&t="+encodeURIComponent(TOKEN)); if(r.ok) blob=await r.blob(); }catch(e){} }
+    const j=await api("/gist",{body:{cat:c.querySelector(".scat").value,title:"",text:c.querySelector(".stxt").value,by:x.by_name||"",notify:true}});
+    if(blob){ try{ await api("/gist/photo?id="+j.id,{body:blob,headers:{"Content-Type":"image/jpeg"}}); }catch(e){ alertLite("Published, but the photo didn't upload."); } }
+    await rapi("/gist/sub/review",{body:{id,action:"published",gid:j.id}});
+    c.remove(); SUB.toReview=Math.max(0,SUB.toReview-1); alertLite("✅ Published"); loadAll().then(()=>{ if(curPage()==="gists"&&!document.getElementById("panel")) render(); });
+  }catch(e){ alertLite(e.message); btn.disabled=false; }
+}
+function subDecline(id,btn){ const c=document.getElementById("sr"+id); if(!c.querySelector(".srsn")){ c.querySelector(".row").insertAdjacentHTML("beforebegin",`<input class="pfilter srsn" maxlength="200" placeholder="Reason (the member will see it)">`); btn.textContent="Confirm decline"; return; }
+  btn.disabled=true; rapi("/gist/sub/review",{body:{id,action:"declined",reason:c.querySelector(".srsn").value}}).then(()=>{ c.remove(); SUB.toReview=Math.max(0,SUB.toReview-1); alertLite("Declined"); }).catch(e=>{ alertLite(e.message); btn.disabled=false; }); }
+
 /* ============ SEARCH ============ */
 const STOP=new Set("names name of the all list show me who were was are is holder holders office offices past former previous ex current present now in for a an and to please give".split(" "));
 const norm=s=>v(s).toLowerCase().replace(/[^\p{L}\p{N}\s]/gu," ").replace(/\s+/g," ").trim();
@@ -2523,13 +2609,14 @@ function render(){
   if(page!=="room"||q){ stopPoll(); if(REC) stopRec(false); ROOM=null; }
   closeSheet(); closePanel();
   document.body.classList.toggle("home",isHome);
+  document.body.dataset.sec=q?"":(page==="attendance"?"att":page==="games"?"games":page==="gists"||page==="gist"?"gists":page==="chat"||page==="room"?"chat":page==="music"?"music":"");
   document.body.classList.toggle("show-search",page==="choirs"||!!q);
   if(q){ V.innerHTML=viewSearch(q); return; }
   if(page==="music"){V.innerHTML=viewMusic();window.scrollTo(0,document.body.scrollHeight);return;}
   V.innerHTML = isReels?viewReels(): page==="attendance"?viewAttendance(arg): page==="games"?viewClash(): page==="fellowship"?viewFellowship(): page==="choirs"?viewChoirs(): page==="events"?viewEvents(): page==="gists"?viewGists(): page==="gist"?viewGist(arg): page==="music"?viewMusic(): page==="chat"?viewChat(): page==="room"?viewRoom(arg):
     page==="choir"?viewChoir(arg): page==="office"?viewOffice(arg): viewHome();
   if((page==="gists"||page==="gist")&&chatOn()) loadEventMeta();
-  if(page==="gists"&&!q) loadHub();
+  if(page==="gists"&&!q){ loadHub(); loadSubInfo(); }
   if(isReels) loadReels(page==="reel"?arg:"");
   else if(page==="attendance") loadAttendance();
   else if(page==="games") loadClash();
