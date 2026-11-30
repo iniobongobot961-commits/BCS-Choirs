@@ -922,7 +922,8 @@ function viewGists(){
       <span class="gcat">${esc(g.cat)}</span>
       <div class="gmeta" style="margin-top:6px">${[gDate(g),g.by?"By "+g.by:""].filter(Boolean).map(esc).join(" · ")}</div>
       <p class="gex">${esc(ex)}</p><span class="gmore">Read more ›</span>${gistRx(g)}</div></a>`}).join("")
-   :`<div class="card"><p class="muted" style="margin:0">New posts are coming soon. Check back!</p></div>`}`;
+   :`<div class="card"><p class="muted" style="margin:0">New posts are coming soon. Check back!</p></div>`}
+  ${reelsOn()?`<div id="htop" style="margin-top:18px">${HUB.top||""}</div>`:""}`;
 }
 function viewGist(id){
   const g=D.gists.find(x=>x.id===id);
@@ -2249,7 +2250,7 @@ async function checkin(){
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden&&TODAY.day&&TODAY.day!==localDay()){ TODAY.done=false; checkin(); } });
 const vpillHTML=()=>reelsOn()?`<a class="vpill" id="vpill" href="#gists">📖 Verse of the day${TODAY.cur>1?` · 🔥 ${TODAY.cur}`:""} ›</a>`:"";
 
-function hubHTML(){ return reelsOn()?`<div id="hverse" hidden></div><div id="hpolls">${HUB.polls||""}</div><div id="htop">${HUB.top||""}</div>`:""; }
+function hubHTML(){ return reelsOn()?`<div id="hverse" hidden></div><div id="hpolls">${HUB.polls||""}</div>`:""; }
 function loadHub(){ if(!document.getElementById("hverse")) return; paintVerse(); if(!TODAY.done) checkin(); loadPolls(); loadTop(); }
 function paintVerse(){ return;
   const box=document.getElementById("hverse"); if(!box) return; const day=localDay(), vs=verseFor(day);
@@ -2331,10 +2332,10 @@ async function loadTop(){
     const row=x=>`<div class="rrow"><span class="rk">${md[x.rank-1]||x.rank}</span><div style="flex:1;min-width:0"><div class="nm">${esc(x.name)}${x.me?" (you)":""}</div>${x.badges.length?`<div>${x.badges.map(b=>`<span class="badge">${esc(b)}</span>`).join(" ")}</div>`:""}</div><div class="pts"><b>${x.points}</b><span>points</span></div></div>`;
     HUB.top=`<div class="card"><b>🏆 Top Contributors · ${esc(j.month)}</b>${TOKEN&&TODAY.cur?`<div style="margin-top:6px"><span class="streak">🔥 <b>${TODAY.cur}</b>-day streak${TODAY.best>TODAY.cur?` · best ${TODAY.best}`:""}</span></div>`:""}${j.top.length?j.top.map(row).join("")+(j.me&&j.me.rank>10?`<div style="border-top:2px dashed var(--line)">${row(j.me)}</div>`:""):`<p class="small muted">Be the first! Points start counting as soon as you take part.</p>`}
      <details class="more"><summary class="small">How to earn points</summary><ul class="small muted earn">
-      <li>📅 Opening the app every day <b>(+${P.checkin})</b></li>
-      <li>✏️ Your posts published in Gists &amp; More. You can send up to 5 a day for the app admin to publish <b>(+${P.post} each)</b></li>
-      <li>❤️ Each ❤️ on your reels <b>(+${P.like} each)</b></li>
-      <li>🎮 Playing in Choir Games <b>(+${P.games.play})</b>, plus <b>+${P.games.perRound}</b> for each round you survive and <b>+${P.games.win}</b> for the champion</li></ul>
+      <li>📅 Opening the app every day: <b>${P.checkin} pt</b></li>
+      <li>✏️ Your posts published in Gists &amp; More. You can send up to 5 a day for the app admin to publish: <b>${P.post} pts each</b></li>
+      <li>❤️ Each ❤️ on your reels: <b>${P.like} pts each</b></li>
+      <li>🎮 Playing in Choir Games: <b>${P.games.play} pts</b>, plus <b>${P.games.perRound} pts</b> for each round you survive and <b>${P.games.win} pts</b> for the champion</li></ul>
      <p class="small muted" style="margin:0">🥇🥈🥉 The top 3 each month get the <b>Top Contributor</b> badge. Points start again each month.</p></details></div>`;
     box.innerHTML=HUB.top;
   }catch(e){}
