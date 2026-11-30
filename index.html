@@ -102,6 +102,9 @@ h2.sec:first-child{margin-top:4px}
 .exec + .exec{border-top:1px solid var(--line)}
 .exec .r{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
 .exec .n{font-weight:600}
+.pbio{font-size:13.5px;color:#3d3550;line-height:1.5;margin-top:4px;white-space:pre-line}
+.pbio b{color:var(--muted);font-weight:700}
+.abt{flex:none;border:1px solid var(--line);background:#f7f5fb;color:var(--crimson);border-radius:999px;padding:6px 10px;font-size:12.5px;font-weight:700;cursor:pointer}
 .exec a.tel{margin-left:auto;font-size:13px;font-weight:700;text-decoration:none}
 .grp{font-size:13px;font-weight:800;color:var(--accent);margin:6px 0 2px;letter-spacing:.04em}
 details.more summary{cursor:pointer;font-weight:600;color:var(--crimson);padding:6px 0}
@@ -366,6 +369,161 @@ body.t-night .rhd .rtitle{color:#ece8f4}
 .cstats .stat:first-child{background:linear-gradient(135deg,var(--crimson),var(--crimson-2))}
 .cstats .stat:first-child b,.cstats .stat:first-child span{color:#fff}
 .cstats .stat span{display:block;line-height:1.25}
+
+/* ---- reels ---- */
+body.reels header.top{display:none}
+body.reels main{padding:0;max-width:none}
+body.reels{background:#000}
+body.reels .bell{display:none}
+.rfeed{position:fixed;left:0;right:0;top:0;bottom:var(--navh,62px);overflow-y:auto;scroll-snap-type:y mandatory;background:#000;overscroll-behavior:contain;scrollbar-width:none}
+.rfeed::-webkit-scrollbar{display:none}
+.rtop{position:fixed;top:0;left:0;right:0;z-index:6;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 14px 14px;background:linear-gradient(180deg,rgba(0,0,0,.6),transparent);color:#fff;pointer-events:none}
+.rtop>*{pointer-events:auto}
+.rtop b{font-family:Georgia,serif;font-size:21px;letter-spacing:.04em;flex:1}
+.rup{border:0;background:#fff;color:var(--crimson);font-weight:800;border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer}
+.rrev{border:1.5px solid #fff;background:rgba(0,0,0,.3);color:#fff;font-weight:700;border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer}
+.rnote{flex-basis:100%;text-align:center}.rnote span{display:inline-block;background:rgba(255,255,255,.92);color:var(--ink);font-size:12.5px;border-radius:999px;padding:5px 12px;font-weight:600}
+.reel{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;background:#000 center/cover no-repeat;overflow:hidden}
+.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.rtap{position:absolute;inset:0;z-index:1}
+.rflash{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;font-size:34px;color:#fff;background:rgba(0,0,0,.45);border-radius:50%;width:80px;height:80px;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity .3s}
+.rflash.show{opacity:1}
+.rside{position:absolute;right:8px;bottom:96px;z-index:3;display:flex;flex-direction:column;gap:14px;align-items:center}
+.rbtn{border:0;background:none;color:#fff;display:flex;flex-direction:column;align-items:center;cursor:pointer;padding:0;font:inherit;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.rbtn span{font-size:24px;line-height:1;width:48px;height:48px;border-radius:50%;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
+.rbtn small{font-size:12px;font-weight:700;margin-top:3px;min-height:1em}
+.rcap{position:absolute;left:0;right:68px;bottom:0;z-index:3;padding:50px 14px 16px;color:#fff;background:linear-gradient(0deg,rgba(0,0,0,.7),transparent);text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.rcap .rn{font-weight:700;font-size:15px}
+.rcap a{color:#e2d4ff;font-size:13px;font-weight:600;text-decoration:none}
+.rcap p{margin:5px 0 0;font-size:14.5px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere;max-height:4.2em;overflow:hidden;cursor:pointer}
+.rcap.full p{max-height:40vh;overflow-y:auto}
+.rmsg{height:100%;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;color:#d8cfe8;text-align:center;padding:30px;scroll-snap-align:start}
+.rmsg .big{font-size:44px}
+.rprog{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:10px 0 4px}
+.rprog div{height:100%;width:0;background:var(--crimson);transition:width .2s}
+.rprev video{display:block;width:100%;max-height:340px;background:#000;border-radius:12px;margin:-2px 0 10px}
+select.pfilter{color:var(--ink)}
+
+/* ---- attendance ---- */
+.att .atop{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.att .aev{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.att .aname{display:block;font-family:Georgia,serif;font-weight:700;font-size:18px;text-decoration:none;margin:4px 0 8px;color:var(--ink)}
+.abar{position:relative;height:10px;background:#f0ecf6;border-radius:10px;overflow:visible;margin-bottom:6px}
+.abar div{height:100%;border-radius:10px;background:#e0902a}.abar div.ok{background:#1f9d55}
+.abar i{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.35}
+.arow{font-size:14.5px;margin-bottom:2px}.arow b{font-size:18px;font-family:Georgia,serif;color:var(--crimson)}
+.tag.low{color:#8a4b00;background:#fdeed9}
+.champ{background:linear-gradient(135deg,var(--crimson),var(--crimson-2));color:#fff;border:0}
+.champ .cname{display:block;color:#fff;font-family:Georgia,serif;font-size:21px;font-weight:700;text-decoration:none;margin:4px 0}
+.rrow{display:flex;align-items:center;gap:12px;padding:11px 0;text-decoration:none;color:var(--ink)}
+.rrow + .rrow{border-top:1px solid var(--line)}
+.rrow .rk{width:30px;text-align:center;font-weight:800;color:var(--crimson);font-size:17px;flex:none}
+.rrow .nm{font-weight:700}
+.rrow .pts{text-align:right;flex:none}.rrow .pts b{display:block;font-size:20px;font-family:Georgia,serif;color:var(--crimson)}.rrow .pts span{font-size:11px;color:var(--muted)}
+.aweek{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.aweek div{display:flex;flex-direction:column;gap:3px;align-items:center}
+.aweek span{font-size:11px;font-weight:700;color:var(--muted)}
+.aweek i{font-style:normal;font-size:15px;width:100%;border-radius:8px;background:#f4f1f9;padding:3px 0;display:flex;flex-direction:column;align-items:center}
+.aweek i small{font-size:11px;font-weight:700;color:var(--muted)}
+.aweek i.ok{background:#e2f4e8}.aweek i.ok small{color:#1a7a43}.aweek i.low{background:#fdeed9}.aweek i.low small{color:#8a4b00}
+video.evfly{background:#000}
+
+/* ---- verse, polls, contributors ---- */
+.vcard{background:linear-gradient(160deg,#fff,#f6f1fd);border-color:#e2d8f3}
+.vk{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--accent)}
+.vt{font-family:Georgia,serif;font-size:18.5px;line-height:1.55;margin:8px 0 4px;color:#2a2238}
+.vr{font-weight:700;color:var(--crimson);font-size:14px}
+.vfoot{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+.streak{font-size:13.5px;background:#fff3e3;color:#8a4b00;border-radius:999px;padding:4px 10px}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;background:var(--gold-soft);color:var(--crimson);border-radius:999px;padding:2px 8px;margin:2px 2px 0 0}
+.rbadge{display:inline-block;font-size:11px;font-weight:700;background:rgba(255,255,255,.22);border-radius:999px;padding:1px 7px;margin-left:5px;vertical-align:middle}
+.pq{font-family:Georgia,serif;font-size:18px;font-weight:700;margin:8px 0 10px;line-height:1.3}
+.popt{position:relative;display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:1.5px solid #ddd3ee;background:#fff;border-radius:12px;padding:11px 12px;margin-bottom:8px;font:inherit;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;overflow:hidden}
+.popt.res{border-color:var(--line)}.popt.me{border-color:var(--crimson)}
+.popt .pf{position:absolute;left:0;top:0;bottom:0;background:var(--gold-soft);z-index:0}
+.popt.me .pf{background:#dccdf3}
+.popt .pl,.popt b{position:relative;z-index:1}.popt .pl{flex:1}.popt b{color:var(--crimson)}
+.popt:disabled{cursor:default;opacity:1}
+.vpill{position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:calc(78px + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);color:var(--crimson);font-weight:800;font-size:14px;border-radius:999px;padding:10px 18px;text-decoration:none;box-shadow:0 4px 18px rgba(0,0,0,.35);white-space:nowrap}
+
+.psearch{position:relative;margin-bottom:8px}
+.apsug{display:flex;flex-direction:column;gap:4px}
+.apsug button{display:flex;gap:8px;align-items:baseline;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;text-align:left;font:inherit;font-size:14.5px;cursor:pointer;color:var(--ink)}
+.apsug button span{margin-left:auto;font-size:12px;color:var(--muted)}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:4px 2px 12px;font-size:14px;color:var(--muted)}
+.crumbs button{border:0;background:none;padding:4px 2px;font:inherit;font-weight:600;color:var(--crimson);cursor:pointer}
+.crumbs button.on{color:var(--ink);font-weight:800}
+.rrow.kid{width:100%;border:0;background:none;font:inherit;cursor:pointer}
+.rkchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.rkchip{border:0;background:var(--gold-soft);color:var(--crimson);font-weight:800;font-size:12.5px;border-radius:999px;padding:5px 10px;cursor:pointer}
+details.card.more summary{padding:0}
+
+/* ---- choir clash ---- */
+.clh{background:linear-gradient(135deg,#7a1020,#2f1856)}
+.clnext{text-align:center}.clwhen{font-family:Georgia,serif;font-weight:700;font-size:18px;color:var(--crimson)}
+.clcount{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.02em;margin-top:4px;color:var(--accent)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.ctile{position:relative;background:#fff;border:1.5px solid #ddd3ee;border-radius:14px;padding:8px 6px;text-align:center;min-width:0}
+.ctile.me{border-color:#e0902a;box-shadow:0 0 0 2px #fde3b8}
+.ctile.ko{filter:grayscale(1);opacity:.55}
+.ctile.up{animation:climb .8s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes climb{from{transform:translateY(46px);opacity:.3}to{transform:none;opacity:1}}
+.cav{width:40px;height:40px;border-radius:50%;margin:0 auto 4px;background:linear-gradient(135deg,var(--crimson),var(--accent));color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+.cav.sm{width:34px;height:34px;font-size:13px;margin:0;flex:none}
+.cnm{font-weight:800;font-size:12.5px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cpn{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kost{position:absolute;top:30%;left:50%;transform:translate(-50%,-50%) rotate(-14deg);background:#b00020;color:#fff;font-weight:900;font-size:13px;padding:2px 7px;border-radius:6px;letter-spacing:.06em}
+.crm{position:absolute;top:2px;right:4px;border:0;background:none;color:var(--muted);font-size:18px;cursor:pointer}
+.arena{background:radial-gradient(circle at 50% 0,#5a2a8f,#1d0b38);color:#fff;border-radius:20px;padding:14px 16px 18px;text-align:center;margin-bottom:12px;box-shadow:0 8px 26px rgba(30,10,60,.35)}
+.arena.big{padding:22px 16px}
+.ahd{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;opacity:.9;margin-bottom:6px}
+.arena .clcount{color:#ffd77a}
+.rname{font-family:Georgia,serif;font-size:32px;font-weight:900;letter-spacing:.08em;color:#ffd77a;text-shadow:0 3px 14px rgba(0,0,0,.5);animation:pop .5s ease}
+.rname.sm{font-size:26px;color:#ff8a8a}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.vs{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px}.vs b{font-size:28px;color:#ffd77a;font-family:Georgia,serif}.vs .ctile{width:110px;color:var(--ink)}
+.qwrap{position:relative;width:76px;height:76px;margin:4px auto 6px}
+.ring{width:76px;height:76px;transform:rotate(-90deg)}.rbg{fill:none;stroke:rgba(255,255,255,.15);stroke-width:5}
+.rfg{fill:none;stroke:#ffd77a;stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset .25s linear}.rfg.hot{stroke:#ff6b6b}
+.tnum{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900}
+.qcat{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.qtxt{font-family:Georgia,serif;font-size:20px;font-weight:700;line-height:1.35;margin-top:4px}
+.opts{display:grid;gap:8px;margin-bottom:8px}
+.copt{display:flex;gap:10px;align-items:center;text-align:left;border:2px solid #ddd3ee;background:#fff;border-radius:14px;padding:13px 12px;font:inherit;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer}
+.copt span{width:28px;height:28px;border-radius:8px;background:var(--gold-soft);color:var(--crimson);display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.copt:disabled{cursor:default}.copt.picked{border-color:var(--crimson);background:#f2ecfb}
+.copt.right{border-color:#1f9d55;background:#e2f4e8}.copt.right span{background:#1f9d55;color:#fff}
+.copt.wrong{border-color:#b00020;background:#fdecee}
+.plist{background:#fff;border:1px solid var(--line);border-radius:16px;padding:4px 12px;margin-bottom:12px}
+.prow{display:flex;align-items:center;gap:10px;padding:8px 0}.prow + .prow{border-top:1px solid var(--line)}
+.prow.me b{color:#b8650a}.prow.out{opacity:.55}
+.pst{font-size:13px;white-space:nowrap}.psc{min-width:42px;text-align:right;font-weight:900;font-family:Georgia,serif;color:var(--crimson);font-size:17px}
+.tower{background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px 10px;margin-bottom:12px}
+.trow{display:flex;gap:8px;align-items:center;padding:6px 0}.trow + .trow{border-top:1px dashed var(--line)}
+.tlab{width:64px;flex:none;font-size:10.5px;font-weight:800;letter-spacing:.05em;color:var(--muted)}
+.ttop .tlab{color:#b8650a}
+.tps{display:flex;flex-wrap:wrap;gap:6px;flex:1}.tps .ctile{width:78px;padding:6px 4px}.tps .cav{width:30px;height:30px;font-size:12px}
+.champ2{background:radial-gradient(circle at 50% 0,#a86b00,#3a1458)}
+
+/* ---- two-row bottom bar ---- */
+nav.tabs{flex-direction:column}
+nav.tabs .nrow{display:flex}
+nav.tabs .nrow + .nrow{border-top:1px solid var(--line)}
+nav.tabs a{padding:5px 1px 5px;font-size:10px;line-height:1.1}
+nav.tabs a svg{width:20px;height:20px;margin-bottom:1px}
+main{padding-bottom:calc(var(--navh,110px) + 24px)}
+.splash{padding-bottom:var(--navh,110px)}
+body.room main{padding-bottom:calc(var(--navh,110px) + 100px)}
+body.music main{padding-bottom:calc(var(--navh,110px) + 90px)}
+.vpill{display:none}
+
+/* ---- active tab grows, others stay small ---- */
+nav.tabs a{position:relative;transition:color .25s}
+nav.tabs a svg{transform:scale(.9);transition:transform .35s cubic-bezier(.3,1.6,.5,1),background-color .3s;border-radius:12px;box-sizing:content-box;padding:3px 10px}
+nav.tabs a.on svg{transform:scale(1.22) translateY(-2px);background:var(--gold-soft)}
+nav.tabs a.on{font-weight:800}
+nav.tabs a:active svg{transform:scale(1.05)}
+@media (prefers-reduced-motion:reduce){nav.tabs a svg{transition:none}}
 </style>
 </head>
 <body>
@@ -406,13 +564,20 @@ body.t-night .rhd .rtitle{color:#ece8f4}
 <main id="view"><div class="loading">Loading…</div></main>
 
 <nav class="tabs">
+ <div class="nrow">
   <a href="#home" data-t="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
-  <a href="#fellowship" data-t="fellowship"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.9 0 5 2 5 5"/></svg>Intl Executive</a>
+  <a href="#fellowship" data-t="fellowship"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.9 0 5 2 5 5"/></svg>Intl Execs</a>
   <a href="#choirs" data-t="choirs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Choirs</a>
-  <a href="#events" data-t="events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Events</a>
+  <a href="#attendance" data-t="attendance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/></svg>Attendance</a>
   <a href="#chat" data-t="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10a6 6 0 0 1-8.6 5.4L3 16.5l1.1-3.3A6 6 0 1 1 15 10z"/><path d="M17.5 7.6A6 6 0 0 1 19.9 17l1.1 3.3-3.4-1.1A6 6 0 0 1 10 18.4"/></svg>Chat</a>
-  <a href="#gists" data-t="gists"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12z"/><circle cx="8.5" cy="12" r=".6" fill="currentColor"/><circle cx="12.5" cy="12" r=".6" fill="currentColor"/><circle cx="16.5" cy="12" r=".6" fill="currentColor"/></svg>Gists</a>
+  <a href="#events" data-t="events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Events</a>
+ </div>
+ <div class="nrow">
+  <a href="#gists" data-t="gists"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12z"/><circle cx="8.5" cy="12" r=".6" fill="currentColor"/><circle cx="12.5" cy="12" r=".6" fill="currentColor"/><circle cx="16.5" cy="12" r=".6" fill="currentColor"/></svg>Gists &amp; More</a>
+  <a href="#games" data-t="games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4M8 9v4"/><circle cx="15.5" cy="12.5" r=".8" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".8" fill="currentColor"/><path d="M7 6h10a4 4 0 0 1 4 4l.6 5.5a2.7 2.7 0 0 1-4.8 2L15 15H9l-1.8 2.5a2.7 2.7 0 0 1-4.8-2L3 10a4 4 0 0 1 4-4z"/></svg>Games</a>
+  <a href="#reels" data-t="reels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg>Reels</a>
   <a href="#music" data-t="music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V6l9-2v10"/><circle cx="6.5" cy="17" r="2.5"/><circle cx="15.5" cy="14" r="2.5"/><path d="M19.5 2.5v3M18 4h3"/></svg>Music AI</a>
+ </div>
 </nav>
 
 <script>
@@ -428,6 +593,10 @@ const AI_DAILY_LIMIT = 10;
 /* Choir chat rooms & event comments: address of the "bcs-chat" Cloudflare Worker.
    Leave it empty ("") and the Chat tab will just say "coming soon". */
 const CHAT_URL = "https://bcs-chat.iniobongobot961.workers.dev";
+/* Reels: address of the "bcs-reels" Cloudflare Worker. Leave it empty ("") and the Reels tab will say "coming soon".
+   Keep REEL_MAX_SEC / REEL_MAX_MB the same as MAX_SEC / MAX_MB in the worker. */
+const REELS_URL = "https://bcs-reels.iniobongobot961.workers.dev";
+const REEL_MAX_SEC = 90, REEL_MAX_MB = 30;   /* MB = size after the app shrinks the video */
 const GIDS = { choirs: 8, execs: 9, achievements: 2, events: 3, fellowship: 6, lists: 4, settings: 7, gists: 10 };
 
 /* Built-in copy of the data, used until the Sheet is published (and if offline with nothing saved). */
@@ -558,8 +727,10 @@ function avatar(name,photo,cls="av"){
 function years(f,t,current){
   f=v(f); t=v(t);
   if(current) return f?`Since ${esc(f)}`:"";
-  if(!f&&!t) return NOT_RECORDED;
-  return `${esc(f||NOT_RECORDED)} – ${esc(t||NOT_RECORDED)}`;
+  if(!f&&!t) return "";
+  if(!f) return `Until ${esc(t)}`;
+  if(!t) return `From ${esc(f)}`;
+  return `${esc(f)} – ${esc(t)}`;
 }
 const slug = s => encodeURIComponent(v(s));
 function mapsLink(maps,loc,extra){
@@ -597,7 +768,7 @@ function subLines(t){
 function viewHome(){
   const s=D.settings, u=esc(imgUrl(s.heroImg));
   return `<div class="splash"><div class="bg" style="background-image:url('${u}')"></div>
-    <img src="${u}" alt="${esc(s.heroCap)}">${s.heroCap?`<div class="scap">${esc(s.heroCap)}</div>`:""}${s.heroSub?`<div class="ssub">${subLines(s.heroSub)}</div>`:""}</div>`;
+    <img src="${u}" alt="${esc(s.heroCap)}">${s.heroCap?`<div class="scap">${esc(s.heroCap)}</div>`:""}${s.heroSub?`<div class="ssub">${subLines(s.heroSub)}</div>`:""}${vpillHTML()}</div>`;
 }
 
 function viewFellowship(){
@@ -632,7 +803,7 @@ function holdersHTML(office,onlyPast){
   const {cur,past,title}=officeHolders(office);
   let h=`<div class="card"><div class="office" style="margin-bottom:6px">${esc(title)}</div>`;
   if(!onlyPast&&cur.length) h+=cur.map(f=>`<div class="hist"><div><b>${esc(f.name)}</b><span class="tag">Current</span></div><div class="y">${years(f.from,f.to,true)}</div></div>`).join("");
-  h+= past.length?past.map(f=>`<div class="hist"><div><b>${esc(f.name)}</b>${f.office&&title==="International Panel of Judges"?`<div class="small muted">${esc(f.office)}</div>`:""}</div><div class="y">${years(f.from,f.to,false)}</div></div>`).join("")
+  h+= past.length?past.map(f=>`<div class="hist"><div style="min-width:0"><b>${esc(f.name)}</b>${f.office&&title==="International Panel of Judges"?`<div class="small muted">${esc(f.office)}</div>`:""}${f.bio?`<div class="pbio"><b>About:</b> ${esc(f.bio)}</div>`:""}</div><div class="y">${years(f.from,f.to,false)}</div></div>`).join("")
      :`<p class="small muted" style="margin-top:6px">Past holders have not been added yet.</p>`;
   return h+"</div>";
 }
@@ -669,11 +840,12 @@ function viewChoir(id){
   const ml=mapsLink(c.maps,c.location||c.venue,[c.area,c.state,c.country].filter(Boolean).join(", "));
   const loc=[c.area,c.zone,c.state,c.country].filter(Boolean).join(" · ");
   const facts=[["Division",c.division],["Approx. strength",c.strength],["Founded",c.founded],["Rehearsal venue",c.venue],["Rehearsals",c.rehearsal]].filter(f=>f[1]);
-  const execRow=e=>`<div class="exec">${avatar(e.name,"","av sm")}<div style="min-width:0;flex:1"><div class="r">${esc(e.role)}</div><div class="n">${esc(e.name)}</div>${e.term?`<div class="small muted">${esc(e.term)}</div>`:""}</div>${e.phone?`<a class="tel" href="tel:${esc(e.phone.replace(/[^\d+]/g,""))}">📞 Call</a>`:""}</div>`;
+  const execRow=(e,isPast)=>`<div class="exec">${avatar(e.name,"","av sm")}<div style="min-width:0;flex:1"><div class="r">${esc(e.role)}</div><div class="n">${esc(e.name)}</div>${e.term?`<div class="small muted">${esc(e.term)}</div>`:""}${isPast&&e.bio?`<div class="pbio"><b>About:</b> ${esc(e.bio)}</div>`:""}</div>${e.phone?`<a class="tel" href="tel:${esc(e.phone.replace(/[^\d+]/g,""))}">📞 Call</a>`:""}${!isPast&&e.bio?`<button type="button" class="abt" onclick="askAbout(${JSON.stringify(e.role+" "+e.name+" of "+c.name).replace(/"/g,"&quot;")})">ℹ️ About</button>`:""}</div>`;
   return `<button class="back" onclick="history.length>1?history.back():location.hash='#choirs'">‹ Back</button>
   <div class="chead">${c.photo?`<img class="cphoto" src="${esc(imgUrl(c.photo))}" alt="">`:""}
     ${c.division?`<div class="badge">${esc(c.division)}</div>`:""}<h1>${esc(c.name)}</h1><div class="loc">${esc(loc)}</div></div>
   ${chatOn()&&!isSabbath(c)?`<a class="btn full" style="margin-bottom:14px" href="#room/${slug(c.id)}">💬 Open the choir's chat room</a>`:""}
+  <div id="attc"></div>
   ${c.about?`<div class="card"><h2 class="sec" style="margin-top:0">About the Choir</h2><p class="pre">${esc(c.about)}</p></div>`:""}
   ${facts.length?`<div class="card"><div class="facts">${facts.map(f=>`<div class="fact"><div class="k">${esc(f[0])}</div><div class="v">${esc(f[1])}</div></div>`).join("")}</div></div>`:""}
   <div class="card"><h2 class="sec" style="margin-top:0">Location</h2>
@@ -682,11 +854,11 @@ function viewChoir(id){
       :ml&&c.location?`<a class="btn full" href="${esc(ml)}" target="_blank" rel="noopener">📍 Find on map</a>`
       :`<p class="small muted">Map location coming soon.</p>`}</div>
   <div class="card"><h2 class="sec" style="margin-top:0">Executives</h2>
-    ${cur.length?groupsOrder.map(g=>`${groupsOrder.length>1?`<div class="grp">${esc(g==="Choir Executive"?"Choir Executives":g)}</div>`:""}${cur.filter(e=>e.group===g).map(execRow).join("")}`).join("")+`<p class="small muted" style="margin:8px 0 0">🎹 Want to know more about a leader? <a href="#music">Ask Music AI</a></p>`:`<p class="small muted">Executives will be added soon.</p>`}
+    ${cur.length?groupsOrder.map(g=>`${groupsOrder.length>1?`<div class="grp">${esc(g==="Choir Executive"?"Choir Executives":g)}</div>`:""}${cur.filter(e=>e.group===g).map(e=>execRow(e,false)).join("")}`).join("")+`<p class="small muted" style="margin:8px 0 0">🎹 Want to know more about a leader? <a href="#music">Ask Music AI</a></p>`:`<p class="small muted">Executives will be added soon.</p>`}
 </div>
   <div class="card"><h2 class="sec" style="margin-top:0">Past Executives</h2>
     ${past.length?`<input class="pfilter" type="search" placeholder="Search by name, role or year" oninput="filterPast(this)" autocomplete="off">
-      <div class="plist">${past.sort((a,b)=>termYear(b.term)-termYear(a.term)).map(e=>`<div class="pexec" data-s="${esc(norm([e.name,e.role,e.term].join(" ")))}">${execRow({...e,term:e.term||NOT_RECORDED})}</div>`).join("")}</div>
+      <div class="plist">${past.sort((a,b)=>termYear(b.term)-termYear(a.term)).map(e=>`<div class="pexec" data-s="${esc(norm([e.name,e.role,e.term,e.bio].join(" ")))}">${execRow(e,true)}</div>`).join("")}</div>
       <p class="small muted pnone" style="display:none">No past executive matches that.</p>`
     :`<p class="small muted">Past executives will be added soon.</p>`}</div>
   <div class="card"><h2 class="sec" style="margin-top:0">A Brief History of the Choir</h2>
@@ -729,7 +901,7 @@ function viewGists(){
   const cats=["All",...new Set(D.gists.map(g=>g.cat))];
   if(!cats.includes(gistCat)) gistCat="All";
   const list=D.gists.filter(g=>gistCat==="All"||g.cat===gistCat);
-  return `<div class="ghead">${BUBBLE}<div class="n">GISTS &amp; MORE</div><div class="s">Choir stories, health tips, etiquette, morals, spirituality and self improvement</div></div>${pushBar()}${isAdmin()?gistForm(cats.filter(c=>c!=="All")):""}
+  return `<div class="ghead">${BUBBLE}<div class="n">GISTS &amp; MORE</div><div class="s">Choir stories, health tips, etiquette, morals, spirituality and self improvement</div></div>${pushBar()}${hubHTML()}${isAdmin()?gistForm(cats.filter(c=>c!=="All")):""}
   ${D.gists.length?`<div class="cats">${cats.map(c=>`<button class="${c===gistCat?"on":""}" onclick="gistCat=this.textContent;render()">${esc(c)}</button>`).join("")}</div>`:""}
   ${list.length?list.map(g=>{const ex=g.body.length>170?g.body.slice(0,170).replace(/\s+\S*$/,"")+"…":g.body;
     return `<a class="card gist" href="#gist/${slug(g.id)}">${g.photo?`<img src="${esc(imgUrl(g.photo))}" alt="" loading="lazy" onerror="this.remove()">`:""}<div class="in">
@@ -794,6 +966,10 @@ function viewMusic(){
   <div class="aibar"><form onsubmit="event.preventDefault();askAI()"><textarea id="aiq" rows="1" placeholder="Ask a music question…" oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,120)+'px'" onkeydown="if(event.key==='Enter'&&!event.shiftKey&&window.innerWidth>700){event.preventDefault();askAI()}"></textarea>
   <button id="aisend" ${aiLeft()?"":"disabled"}>Ask</button></form><div class="left" id="aileft">${aiLeft()?`${aiLeft()} of ${AI_DAILY_LIMIT} questions left today`:"You've used today's questions. Come back tomorrow."}</div></div>`;
 }
+function askAbout(who){
+  location.hash="#music";
+  setTimeout(()=>askAI("Tell me about "+who+"."),150);
+}
 async function askAI(text){
   const box=document.getElementById("aiq"); const q=v(text||(box&&box.value));
   if(!q||aiBusy) return;
@@ -855,7 +1031,7 @@ async function signOut(){ try{await api("/logout",{body:{}})}catch(e){} TOKEN=""
 const isAdmin=()=>!!(ME&&ME.user&&ME.user.isSuper);
 let EDITING="";
 function gistForm(cats,g){
-  const list=[...new Set([...cats,"Choir Story","Health Tip","Etiquette","Morals","Spirituality","Self Improvement","Fun Fact"])];
+  const list=[...new Set([...cats,"Choir Story","Health Tip","Etiquette","Morals","Faith","Spirituality","Self Improvement","Fun Fact"])];
   const val=k=>g?esc(g[k]||""):"";
   return `<details class="card gnew" id="gnew"${g?" open":""}><summary>${g?"✏️ Edit post":"✏️ Write a new post"}</summary>
   <form class="gform" onsubmit="event.preventDefault();${g?`saveGist(this,'${esc(g.id)}')`:"postGist(this)"}" oninput="this.classList.add('dirty')">
@@ -1004,8 +1180,8 @@ function sheet(title,opts,closeLabel){ closeSheet(); SHEET=opts; const d=documen
   document.body.appendChild(d); }
 function pickSheet(i){ const f=SHEET[i]&&SHEET[i][1]; closeSheet(); if(f) f(); }
 function closeSheet(){ const s=document.getElementById("sheet"); if(s) s.remove(); }
-function openPanel(title){ closePanel(); const d=document.createElement("div"); d.className="panel"; d.id="panel";
-  d.innerHTML=`<div class="phead"><button class="back" style="margin:0" onclick="closePanel()">‹ Back to room</button><b>${esc(title)}</b></div><div class="pbody" id="pbody"><div class="loading">Loading…</div></div>`;
+function openPanel(title,back){ closePanel(); const d=document.createElement("div"); d.className="panel"; d.id="panel";
+  d.innerHTML=`<div class="phead"><button class="back" style="margin:0" onclick="closePanel()">${esc(back||"‹ Back to room")}</button><b>${esc(title)}</b></div><div class="pbody" id="pbody"><div class="loading">Loading…</div></div>`;
   document.body.appendChild(d); return d.querySelector("#pbody"); }
 function closePanel(){ const p=document.getElementById("panel"); if(p) p.remove(); }
 
@@ -1468,7 +1644,7 @@ async function review(id,action){ try{ await api("/review",{body:{id,action}}); 
 
 
 /* ============ LIVE UPDATES: refresh content while the app is open ============ */
-const curPage=()=>decodeURIComponent((location.hash||"#home").slice(1)).split("/")[0];
+const curPage=()=>{ const p=decodeURIComponent((location.hash||"#home").slice(1)).split("/")[0]; return p==="clash"?"games":p; };
 const dataSig=()=>JSON.stringify([D.events,D.choirs.length,D.execs.length,D.gists.map(g=>g.id),D.fellow.length,D.settings,INV.map(i=>[i.id,i.flyer])]);
 let liveBusy=false, lastLive=0;
 async function refreshLive(){
@@ -1488,6 +1664,793 @@ function startLive(){
   setInterval(refreshLive,90000);
   document.addEventListener("visibilitychange",()=>{ if(!document.hidden) refreshLive(); });
   window.addEventListener("focus",refreshLive);
+}
+
+/* ============ REELS: short videos ============ */
+const reelsOn=()=>!!REELS_URL;
+const RBASE=()=>REELS_URL.replace(/\/+$/,"");
+let REELS={list:[],more:false,busy:false,mine:0,review:0}, REEL_MUTED=true, RIO=null;
+const reelVid=(id,auth)=>RBASE()+"/reel/video?id="+id+(auth&&TOKEN?"&t="+encodeURIComponent(TOKEN):"");
+const reelThumb=(id,auth)=>RBASE()+"/reel/thumb?id="+id+(auth&&TOKEN?"&t="+encodeURIComponent(TOKEN):"");
+async function rapi(path,o={}){
+  const h={...(o.headers||{})}; if(TOKEN) h.Authorization="Bearer "+TOKEN;
+  let body=o.body; if(body!=null&&!(body instanceof Blob)){h["Content-Type"]="application/json";body=JSON.stringify(body);}
+  let r; try{ r=await fetch(RBASE()+path,{method:body!=null?"POST":"GET",headers:h,body}); }
+  catch(e){ throw new Error("Couldn't connect. Check your internet and try again."); }
+  const j=await r.json().catch(()=>({error:"Something went wrong. Please try again."}));
+  if(!r.ok) throw new Error(j.error||"Something went wrong. Please try again.");
+  return j;
+}
+/* upload with a progress bar (fetch can't report upload progress) */
+function xhrUpload(path,blob,onProg){ return new Promise((ok,no)=>{ const x=new XMLHttpRequest(); x.open("POST",RBASE()+path);
+  if(TOKEN) x.setRequestHeader("Authorization","Bearer "+TOKEN); x.setRequestHeader("Content-Type",blob.type||"video/mp4");
+  x.upload.onprogress=e=>{ if(e.lengthComputable) onProg(e.loaded/e.total); };
+  x.onload=()=>{ let j={}; try{j=JSON.parse(x.responseText)}catch(e){} x.status>=200&&x.status<300?ok(j):no(new Error(j.error||"Upload failed. Please try again.")); };
+  x.onerror=()=>no(new Error("Upload failed. Check your internet and try again.")); x.send(blob); }); }
+
+function viewReels(){
+  return `<div class="rtop" id="rtop"><b>Reels</b>${reelsOn()?`<button class="rup" onclick="reelUpload()">＋ Upload</button>`:""}</div>
+  <div class="rfeed" id="rfeed"><div class="rmsg">${reelsOn()?"Loading reels…":`<div class="big">🎬</div>Reels are coming soon.`}</div></div>`;
+}
+function reelHTML(r){
+  const th=r.thumb?reelThumb(r.id):"";
+  return `<section class="reel" data-id="${r.id}"${th?` style="background-image:url('${esc(th)}')"`:""}>
+   <video playsinline webkit-playsinline loop muted preload="none"${th?` poster="${esc(th)}"`:""} data-src="${esc(reelVid(r.id))}"></video>
+   <div class="rtap" onclick="reelTap(this)"></div><div class="rflash"></div>
+   <div class="rside">
+    <button class="rbtn${r.liked?" on":""}" onclick="reelLike(${r.id},this)"><span>${r.liked?"❤️":"🤍"}</span><small>${r.likes||""}</small></button>
+    <button class="rbtn rmute" onclick="reelMute()"><span>${REEL_MUTED?"🔇":"🔊"}</span><small></small></button>
+    <button class="rbtn" onclick="reelShare(${r.id})"><span>↗️</span><small>Share</small></button>
+    <button class="rbtn" onclick="reelMenu(${r.id})"><span>⋯</span><small></small></button>
+   </div>
+   <div class="rcap"><div class="rn">${esc(r.name)}${(r.badges||[]).map(b=>`<span class="rbadge">${esc(b)}</span>`).join("")}</div>${r.choir&&D.byId[r.choir]?`<a href="#choir/${slug(r.choir)}">🎶 ${esc(D.byId[r.choir].name)}</a>`:r.choirName?`<span class="small">🎶 ${esc(r.choirName)}</span>`:""}
+    ${r.caption?`<p onclick="this.parentNode.classList.toggle('full')">${esc(r.caption)}</p>`:""}</div></section>`;
+}
+function reelTop(){
+  const t=document.getElementById("rtop"); if(!t) return;
+  t.innerHTML=`<b>Reels</b>${REELS.review?`<button class="rrev" onclick="reelReview()">🛡 Review <span class="nb">${REELS.review}</span></button>`:""}<button class="rup" onclick="reelUpload()">＋ Upload</button>
+   ${REELS.mine?`<div class="rnote"><span>⏳ ${REELS.mine} of your reels ${REELS.mine===1?"is":"are"} waiting for approval</span></div>`:""}`;
+}
+async function loadReels(focus){
+  const box=document.getElementById("rfeed"); if(!box||!reelsOn()) return;
+  REELS={list:[],more:false,busy:true,mine:0,review:0};
+  try{
+    if(TOKEN&&!ME) await getMe().catch(()=>{});
+    const [j,one]=await Promise.all([rapi("/reels"),focus?rapi("/reel?id="+encodeURIComponent(focus)).catch(()=>null):null]);
+    if(!document.getElementById("rfeed")) return;
+    let list=j.reels||[]; if(one&&one.reel) list=[one.reel,...list.filter(r=>r.id!==one.reel.id)];
+    REELS={list,more:!!j.more,busy:false,mine:j.pending||0,review:j.review||0};
+    reelTop();
+    box.innerHTML=list.length?list.map(reelHTML).join(""):`<div class="rmsg"><div class="big">🎬</div><b style="color:#fff">No reels yet</b>Be the first to share a short video from your choir.<button class="btn" onclick="reelUpload()">＋ Upload a reel</button></div>`;
+    box.scrollTop=0; watchReels();
+  }catch(e){ REELS.busy=false; box.innerHTML=`<div class="rmsg"><p>${esc(e.message)}</p><button class="btn" onclick="loadReels()">Try again</button></div>`; }
+}
+async function moreReels(){
+  if(REELS.busy||!REELS.more||!REELS.list.length) return; REELS.busy=true;
+  try{ const j=await rapi("/reels?before="+REELS.list[REELS.list.length-1].id); const box=document.getElementById("rfeed"); if(!box) return;
+    const have=new Set(REELS.list.map(r=>r.id)), add=(j.reels||[]).filter(r=>!have.has(r.id));
+    REELS.list.push(...add); REELS.more=!!j.more; box.insertAdjacentHTML("beforeend",add.map(reelHTML).join("")); watchReels();
+  }catch(e){} REELS.busy=false;
+}
+function watchReels(){
+  const root=document.getElementById("rfeed"); if(!root||!("IntersectionObserver" in window)) return;
+  if(!RIO) RIO=new IntersectionObserver(es=>es.forEach(e=>{
+    const s=e.target, vd=s.querySelector("video");
+    if(e.isIntersecting&&e.intersectionRatio>=.6){
+      if(!vd.getAttribute("src")) vd.src=vd.dataset.src;
+      vd.muted=REEL_MUTED; vd.play().catch(()=>{ if(!vd.muted){ vd.muted=true; vd.play().catch(()=>{}); } });
+      const all=[...root.querySelectorAll(".reel")], i=all.indexOf(s);
+      const nx=all[i+1]; if(nx){ const v2=nx.querySelector("video"); if(!v2.getAttribute("src")){ v2.preload="metadata"; v2.src=v2.dataset.src; } }
+      all.forEach((x,k)=>{ if(Math.abs(k-i)>2){ const v3=x.querySelector("video"); if(v3.getAttribute("src")){ v3.pause(); v3.removeAttribute("src"); v3.load(); } } });
+      if(i>=all.length-3) moreReels();
+    } else vd.pause();
+  }),{root,threshold:[0,.6]});
+  root.querySelectorAll(".reel:not([data-w])").forEach(s=>{ s.dataset.w="1"; RIO.observe(s); });
+}
+function stopReels(){ if(RIO){ RIO.disconnect(); RIO=null; } document.querySelectorAll(".rfeed video").forEach(v=>v.pause()); }
+function pauseReels(){ document.querySelectorAll(".rfeed video").forEach(v=>v.pause()); }
+document.addEventListener("visibilitychange",()=>{ if(document.hidden) pauseReels(); });
+function flash(s,t){ const f=s.querySelector(".rflash"); f.textContent=t; f.classList.add("show"); clearTimeout(f._t); f._t=setTimeout(()=>f.classList.remove("show"),600); }
+function reelTap(el){
+  const s=el.closest(".reel"), vd=s.querySelector("video");
+  if(!vd.getAttribute("src")) vd.src=vd.dataset.src;
+  if(REEL_MUTED||vd.muted){ REEL_MUTED=false; vd.muted=false; if(vd.paused) vd.play().catch(()=>{}); updMute(); return flash(s,"🔊"); }
+  if(vd.paused){ vd.play().catch(()=>{}); flash(s,"▶"); } else { vd.pause(); flash(s,"❚❚"); }
+}
+function reelMute(){ REEL_MUTED=!REEL_MUTED; document.querySelectorAll(".rfeed video").forEach(v=>v.muted=REEL_MUTED); updMute(); }
+function updMute(){ document.querySelectorAll(".rmute span").forEach(x=>x.textContent=REEL_MUTED?"🔇":"🔊"); }
+async function reelLike(id,b){
+  if(!TOKEN) return sheet("Sign in to like reels.",[["Sign in or register",goSignIn]]);
+  const r=REELS.list.find(x=>x.id===id); if(!r) return;
+  r.liked=!r.liked; r.likes=Math.max(0,(r.likes||0)+(r.liked?1:-1));
+  b.querySelector("span").textContent=r.liked?"❤️":"🤍"; b.querySelector("small").textContent=r.likes||"";
+  try{ const j=await rapi("/reel/like",{body:{id}}); r.liked=j.liked; r.likes=j.likes; b.querySelector("span").textContent=r.liked?"❤️":"🤍"; b.querySelector("small").textContent=r.likes||""; }
+  catch(e){ alertLite(e.message); }
+}
+function reelShare(id){
+  const r=REELS.list.find(x=>x.id===id); const url=location.href.split("#")[0]+"#reel/"+id;
+  const text="🎬 Reel by "+(r?r.name:"a member")+(r&&r.caption?": "+r.caption.slice(0,80):"")+"\n— "+D.settings.appName;
+  if(navigator.share) navigator.share({title:"Reel",text,url}).catch(()=>{});
+  else if(navigator.clipboard) navigator.clipboard.writeText(text+"\n"+url).then(()=>alertLite("Link copied"));
+}
+function reelMenu(id){
+  const r=REELS.list.find(x=>x.id===id); if(!r) return; const opts=[];
+  if(!r.mine) opts.push(["🚩 Report this reel",async()=>{ if(!TOKEN) return goSignIn(); try{ await rapi("/reel/report",{body:{id}}); alertLite("Reported to the app admin. Thank you."); }catch(e){ alertLite(e.message); } }]);
+  if(r.canDelete) opts.push(["🗑 Delete this reel",()=>sheet("Delete this reel for everyone?",[["Yes, delete it",async()=>{ try{ await rapi("/reel/delete",{body:{id}});
+    REELS.list=REELS.list.filter(x=>x.id!==id); const s=document.querySelector(`.reel[data-id="${id}"]`); if(s) s.remove(); alertLite("🗑 Reel deleted"); }catch(e){ alertLite(e.message); } },"danger"]]),"danger"]);
+  sheet(`Reel by <b>${esc(r.name)}</b> · ${esc(dayLabel(r.created))}`,opts,"Close");
+}
+
+/* ---------- upload ---------- */
+async function reelUpload(){
+  if(!reelsOn()) return;
+  if(!TOKEN) return sheet("Sign in to upload a reel.",[["Sign in or register",goSignIn]]);
+  pauseReels(); const box=openPanel("Upload a reel","‹ Back to reels");
+  try{ await getMe(); }catch(e){}
+  if(!ME){ box.innerHTML=`<div class="card"><p>Please sign in again to upload.</p><button class="btn" onclick="closePanel();goSignIn()">Sign in</button></div>`; return; }
+  const mine=(ME.rooms||[]).filter(r=>inRoomS(r.status)).map(r=>r.choir_id);
+  const others=D.choirs.filter(c=>!mine.includes(c.id));
+  const opt=c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`;
+  box.innerHTML=`<div class="card"><form class="rform" onsubmit="event.preventDefault();sendReel(this)">
+   <label class="fl">Video (up to ${REEL_MAX_SEC} seconds)<input name="vid" type="file" accept="video/*" onchange="reelPick(this)" required></label>
+   <div class="rprev"></div>
+   <label class="fl">Caption (optional)<textarea name="cap" rows="3" maxlength="150" placeholder="Say something about this reel… 🎶"></textarea></label>
+   <label class="fl">Which choir is this? (optional)<select name="choir" class="pfilter" style="margin-top:5px"><option value="">— Not about a choir —</option>
+    ${mine.length?`<optgroup label="My choir">${mine.map(id=>D.byId[id]).filter(Boolean).map(opt).join("")}</optgroup>`:""}
+    ${others.length?`<optgroup label="All choirs">${others.map(opt).join("")}</optgroup>`:""}</select></label>
+   <div class="rprog" hidden><div></div></div><p class="small muted rpct" style="margin:0"></p>
+   <p class="small ferr"></p>
+   <button class="btn full">Upload reel</button></form></div>
+  <p class="small muted" style="text-align:center">Please keep reels church-friendly 🙏. Reels from members are checked by the app admin before they show for everyone.</p>`;
+}
+function reelPick(inp){
+  const f=inp.form, pv=f.querySelector(".rprev"), er=f.querySelector(".ferr"), file=inp.files&&inp.files[0];
+  pv.innerHTML=""; er.textContent=""; f._dur=0; if(!file) return;
+  if(file.size>(canShrink()?1024:REEL_MAX_MB)*1048576){ er.textContent=`That video is ${(file.size/1048576).toFixed(0)} MB, which is too big for this phone. Please choose a shorter clip, or record in 720p.`; inp.value=""; return; }
+  const u=URL.createObjectURL(file);
+  pv.innerHTML=`<video src="${u}" controls playsinline muted preload="metadata"></video>`;
+  const vd=pv.querySelector("video");
+  vd.onloadedmetadata=()=>{ const d=vd.duration;
+    if(isFinite(d)&&d>REEL_MAX_SEC+0.5){ er.textContent=`That video is ${fmtDur(d)} long. Reels can be up to ${fmtDur(REEL_MAX_SEC)}. Please trim it on your phone first.`; inp.value=""; pv.innerHTML=""; URL.revokeObjectURL(u); return; }
+    f._dur=isFinite(d)?Math.max(1,Math.round(d)):1; };
+  vd.onerror=()=>{ er.textContent="This video can't be played on this phone, so others may not see it either. Please choose another one."; inp.value=""; pv.innerHTML=""; };
+}
+/* grab a frame from the video to use as the cover picture */
+function reelCover(file){ return new Promise(ok=>{
+  const u=URL.createObjectURL(file), vd=document.createElement("video"); let done=false;
+  const end=b=>{ if(done) return; done=true; URL.revokeObjectURL(u); ok(b||null); };
+  setTimeout(()=>end(null),8000);
+  vd.muted=true; vd.playsInline=true; vd.preload="auto"; vd.src=u;
+  vd.onloadeddata=()=>{ try{ vd.currentTime=Math.min(0.6,(vd.duration||1)/2); }catch(e){ end(null); } };
+  vd.onseeked=()=>{ try{ const k=Math.min(1,720/Math.max(vd.videoWidth,vd.videoHeight)), c=document.createElement("canvas");
+    c.width=Math.round(vd.videoWidth*k); c.height=Math.round(vd.videoHeight*k); if(!c.width) return end(null);
+    c.getContext("2d").drawImage(vd,0,0,c.width,c.height); c.toBlob(b=>end(b&&b.size<500000?b:null),"image/jpeg",.72); }catch(e){ end(null); } };
+  vd.onerror=()=>end(null); vd.load(); }); }
+/* make a phone video smaller (720p, about 1.7 Mbps) before uploading: a 90-second reel comes out around 15–20 MB.
+   It plays the video once in the background while recording it, so it takes about as long as the video. */
+const SHRINK_OVER_MB = 12;
+const canShrink=()=>!!(window.MediaRecorder&&HTMLCanvasElement.prototype.captureStream&&(window.AudioContext||window.webkitAudioContext));
+function shrinkVideo(file,onProg){
+  /* the AudioContext and play() are started right away, while the tap still counts (iPhones need this) */
+  const AC=window.AudioContext||window.webkitAudioContext, ctx=new AC(), u=URL.createObjectURL(file), vd=document.createElement("video");
+  vd.playsInline=true; vd.preload="auto"; vd.src=u;
+  const src=ctx.createMediaElementSource(vd), dest=ctx.createMediaStreamDestination(); src.connect(dest);
+  const playing=vd.play(); ctx.resume&&ctx.resume();
+  return new Promise((ok,no)=>{
+    let done=false, rec=null, guard=null;
+    const clean=()=>{ clearTimeout(guard); try{vd.pause()}catch(e){} try{ctx.close()}catch(e){} URL.revokeObjectURL(u); };
+    const fail=e=>{ if(done) return; done=true; try{ rec&&rec.state!=="inactive"&&rec.stop(); }catch(x){} clean(); no(e||new Error("shrink")); };
+    playing&&playing.catch&&playing.catch(()=>fail());
+    vd.onerror=()=>fail();
+    const setup=()=>{ try{
+      const k=Math.min(1,1280/Math.max(vd.videoWidth,vd.videoHeight)), c=document.createElement("canvas");
+      c.width=Math.round(vd.videoWidth*k/2)*2; c.height=Math.round(vd.videoHeight*k/2)*2; if(!c.width) return fail();
+      const g=c.getContext("2d");
+      const stream=new MediaStream([...c.captureStream(30).getVideoTracks(),...dest.stream.getAudioTracks()]);
+      const mt=["video/mp4;codecs=avc1,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"].find(t=>MediaRecorder.isTypeSupported(t));
+      rec=new MediaRecorder(stream,{...(mt?{mimeType:mt}:{}),videoBitsPerSecond:1600000,audioBitsPerSecond:96000});
+      const chunks=[]; rec.ondataavailable=e=>{ if(e.data&&e.data.size) chunks.push(e.data); };
+      rec.onstop=()=>{ if(done) return; done=true; clean(); const type=(rec.mimeType||mt||"video/webm").split(";")[0];
+        ok(new File([new Blob(chunks,{type})],"reel."+(type.includes("mp4")?"mp4":"webm"),{type})); };
+      const draw=()=>{ if(done) return; g.drawImage(vd,0,0,c.width,c.height); onProg(Math.min(1,vd.currentTime/(vd.duration||1)));
+        if(!vd.ended) vd.requestVideoFrameCallback?vd.requestVideoFrameCallback(draw):requestAnimationFrame(draw); };
+      vd.onended=()=>setTimeout(()=>{ if(rec.state!=="inactive") rec.stop(); },250);
+      rec.start(1000); vd.currentTime=0; draw();
+      guard=setTimeout(()=>fail(),((vd.duration||REEL_MAX_SEC)*1.6+30)*1000);
+    }catch(e){ fail(e); } };
+    if(vd.readyState>=1) setup(); else vd.onloadedmetadata=setup;
+  });
+}
+async function sendReel(f){
+  const el=n=>f.elements.namedItem(n), b=f.querySelector("button.btn"), er=f.querySelector(".ferr");
+  const pick=el("vid").files&&el("vid").files[0]; er.textContent="";
+  if(!pick) return; if(!f._dur){ er.textContent="Please wait for the video to load, then try again."; return; }
+  const bar=f.querySelector(".rprog"), pct=f.querySelector(".rpct"), MAX=REEL_MAX_MB*1048576;
+  const setBar=p=>{ bar.firstElementChild.style.width=Math.round(p*100)+"%"; };
+  b.disabled=true; b.textContent="Preparing…";
+  let file=pick;
+  try{
+    if(pick.size>SHRINK_OVER_MB*1048576&&canShrink()){
+      bar.hidden=false; b.textContent="Making video smaller…";
+      try{ const small=await shrinkVideo(pick,p=>{ setBar(p); pct.textContent=`Making your video smaller… ${Math.round(p*100)}%  (keep the screen on and the app open)`; });
+        if(small.size>100000&&small.size<pick.size) file=small; }
+      catch(e){ if(pick.size>MAX) throw new Error(`Couldn't make this video smaller on this phone. Please choose one under ${REEL_MAX_MB} MB, or record in 720p.`); }
+      setBar(0);
+    }
+    if(file.size>MAX) throw new Error(`Even after shrinking, this video is ${(file.size/1048576).toFixed(0)} MB. Please choose a shorter clip (max ${REEL_MAX_MB} MB).`);
+    const cover=await reelCover(pick);
+    const ch=el("choir").value, chn=ch&&D.byId[ch]?D.byId[ch].name:"";
+    bar.hidden=false; b.textContent="Uploading…";
+    const q=`/reel/video?dur=${f._dur}&caption=${encodeURIComponent(el("cap").value.trim())}&choir=${encodeURIComponent(ch)}&choirName=${encodeURIComponent(chn)}`;
+    const j=await xhrUpload(q,file,p=>{ setBar(p); pct.textContent=p<1?`Uploading ${(file.size/1048576).toFixed(1)} MB… ${Math.round(p*100)}%  (please keep the app open)`:"Finishing…"; });
+    if(cover&&j.id){ try{ await rapi("/reel/thumb?id="+j.id,{body:cover,headers:{"Content-Type":"image/jpeg"}}); }catch(e){} }
+    closePanel(); alertLite(j.status==="live"?"✅ Your reel is live!":"⏳ Sent! Your reel will show once the app admin approves it.");
+    loadReels(j.status==="live"?String(j.id):"");
+  }catch(e){ er.textContent=e.message; b.disabled=false; b.textContent="Upload reel"; bar.hidden=true; pct.textContent=""; }
+}
+
+/* ---------- app admin: approve new reels & check reported ones ---------- */
+async function reelReview(){
+  pauseReels(); const box=openPanel("Review reels","‹ Back to reels");
+  try{ const j=await rapi("/reel/review"); const L=j.reels||[];
+    const b=(id,a,l,cls="ghost")=>`<button class="btn ${cls} sm" onclick="reviewReel(${id},'${a}',this)">${l}</button>`;
+    box.innerHTML=L.length?L.map(r=>`<div class="card" id="rv${r.id}"><div class="invb">${r.status==="pending"?"⏳ Waiting for approval":"🚩 Reported "+r.reports+"×"}</div>
+      <div class="small muted"><b>${esc(r.name)}</b>${r.choirName?" · "+esc(r.choirName):""} · ${esc(dayLabel(r.created))} · ${fmtDur(r.dur)}</div>
+      <video controls playsinline preload="metadata"${r.thumb?` poster="${esc(reelThumb(r.id,true))}"`:""} src="${esc(reelVid(r.id,true))}" style="display:block;width:100%;max-height:420px;background:#000;border-radius:12px;margin:8px 0"></video>
+      ${r.caption?`<p class="small pre">${esc(r.caption)}</p>`:""}
+      <div class="row">${r.status==="pending"?b(r.id,"approve","✅ Approve","")+b(r.id,"decline","Decline"):b(r.id,"keep","Keep it","")+b(r.id,"decline","🗑 Remove")}</div></div>`).join("")
+      :`<div class="card"><p class="muted" style="margin:0">Nothing to review. 🙏</p></div>`;
+  }catch(e){ box.innerHTML=`<div class="card"><p>${esc(e.message)}</p></div>`; }
+}
+async function reviewReel(id,action,btn){
+  btn.disabled=true;
+  try{ await rapi("/reel/review",{body:{id,action}}); const c=document.getElementById("rv"+id); if(c) c.remove();
+    REELS.review=Math.max(0,REELS.review-1); reelTop();
+    alertLite(action==="approve"?"✅ Approved. It's now on Reels.":action==="keep"?"Kept":"🗑 Removed");
+    if(action!=="keep"&&action!=="approve"){ REELS.list=REELS.list.filter(x=>x.id!==id); const s=document.querySelector(`.reel[data-id="${id}"]`); if(s) s.remove(); }
+  }catch(e){ alertLite(e.message); btn.disabled=false; }
+}
+
+/* ============ CHOIR ATTENDANCE ============ */
+const ATTEV={md:["🌅","Morning Devotion"],wp:["🕯️","Watch & Pray"],ds:["⛪","Sunday Divine Service"],combined:["🤝","Combined activity"]};
+const PASS_PCT=70;
+let ATT={tab:"latest",period:"month",choir:"",me:null,feed:[],more:false,place:null,rank:null,all:0};
+const localDay=(t=new Date())=>{const d=new Date(t);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
+const dayAdd=(d,n)=>{const x=new Date(d+"T12:00:00");x.setDate(x.getDate()+n);return localDay(x);};
+const dueOnC=d=>{const w=new Date(d+"T12:00:00").getDay();return["md",...(w===3?["wp"]:[]),...(w===0?["ds"]:[])];};
+const attPhoto=(id,auth)=>RBASE()+"/att/photo?id="+id+(auth&&TOKEN?"&t="+encodeURIComponent(TOKEN):"");
+const attVideo=(id,auth)=>RBASE()+"/att/video?id="+id+(auth&&TOKEN?"&t="+encodeURIComponent(TOKEN):"");
+const choirStrength=id=>{const c=D.byId[id];const m=c&&String(c.strength).replace(/,/g,"").match(/\d+/);return m?+m[0]:0;};
+const ATTICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/></svg>';
+const evLabel=a=>ATTEV[a.event]?(a.event==="combined"?"🤝 "+(a.eventName||"Combined activity")+(a.level?` (${a.level})`:""):ATTEV[a.event].join(" ")):a.eventName;
+
+function viewAttendance(arg){
+  ATT.choir=arg||"";
+  if(arg) ATT.tab="latest";
+  const seg=(k,l)=>`<button class="${ATT.tab===k?"on":""}" onclick="attTab('${k}')">${l}</button>`;
+  return `<div class="ghead">${ATTICON}<div class="n">CHOIR ATTENDANCE</div><div class="s">Morning Devotion · Watch &amp; Pray · Sunday Divine Service</div></div>
+  <div class="seg">${seg("latest","Latest")}${seg("rank","🏆 Rankings")}</div>
+  <div id="attme"></div><div id="attbody"><div class="loading">Loading…</div></div>`;
+}
+function attTab(t){ ATT.tab=t; if(t!=="latest"){ ATT.choir=""; if(location.hash!=="#attendance"){ location.hash="#attendance"; return; } } render(); }
+async function loadAttendance(){
+  if(!reelsOn()){ document.getElementById("attbody").innerHTML=`<div class="card"><p class="muted" style="margin:0">Attendance is coming soon.</p></div>`; return; }
+  attMe(); ATT.tab==="rank"?loadAttRank():loadAttFeed();
+}
+/* ---- tools for reporters, room admins and the app admin ---- */
+async function attMe(){
+  const box=document.getElementById("attme"); if(!box) return;
+  const t=localDay(), today=`<p class="small muted" style="margin:0 2px 10px">Today, ${esc(fmtDate(t))}: ${dueOnC(t).map(e=>ATTEV[e].join(" ")).join(" · ")}</p>`;
+  if(ATT.tab==="rank"){ box.innerHTML=""; return; }
+  box.innerHTML=today;
+  if(!TOKEN) return;
+  try{ if(!ME) await getMe().catch(()=>{}); const m=await rapi("/att/me"); ATT.me=m; if(!document.getElementById("attme")) return;
+    const ok=(m.reporterOf||[]).filter(r=>r.status==="ok"), pend=(m.reporterOf||[]).filter(r=>r.status==="pending");
+    const reqs=(m.reporters||[]).filter(r=>r.status==="pending"), canAsk=(m.memberOf||[]).filter(c=>!(m.reporterOf||[]).some(r=>r.choir===c));
+    let h=today;
+    if(m.isSuper) h+=`<div class="row" style="flex-wrap:wrap;margin-bottom:10px"><button class="btn sm" onclick="attReview()">🛡 Approve reports${m.toApprove?` <span class="nb">${m.toApprove}</span>`:""}</button><button class="btn ghost sm" onclick="attMissing()">📭 Not reported</button><button class="btn ghost sm" onclick="attReporters()">👥 Reporters${reqs.length?` <span class="nb">${reqs.length}</span>`:""}</button></div>`;
+    else if(reqs.length) h+=`<button class="btn ghost sm" style="margin-bottom:10px" onclick="attReporters()">👥 Reporter requests <span class="nb">${reqs.length}</span></button>`;
+    if(ok.length||m.isSuper) h+=`<button class="btn full" style="margin-bottom:8px" onclick="attForm()">📋 Submit attendance</button><p style="text-align:center;margin:0 0 12px"><button class="lbtn" onclick="attMine()">My reports</button></p>`;
+    pend.forEach(r=>{ h+=`<div class="notice">⏳ You asked to be the attendance reporter for <b>${esc((D.byId[r.choir]||{}).name||r.choir)}</b>. Waiting for your choir's room admin to approve you.</div>`; });
+    if(!ok.length&&!m.isSuper&&canAsk.length) h+=`<p class="small muted" style="margin:0 2px 12px">Are you your choir's attendance reporter? <button class="lbtn" onclick="attAsk()">Ask to be approved ›</button></p>`;
+    box.innerHTML=h;
+  }catch(e){}
+}
+function attAsk(){
+  const list=(ATT.me&&ATT.me.memberOf||[]).filter(c=>!(ATT.me.reporterOf||[]).some(r=>r.choir===c));
+  sheet("Which choir do you report attendance for? Your choir's room admin will approve you.",list.map(c=>[(D.byId[c]||{}).name||c,async()=>{
+    try{ const j=await rapi("/att/reporter/request",{body:{choir:c}}); alertLite(j.status==="ok"?"✅ You're now this choir's reporter":"⏳ Request sent to your room admin"); attMe(); }catch(e){ alertLite(e.message); } }]));
+}
+async function attReporters(){
+  const box=openPanel("Attendance reporters","‹ Back");
+  try{ const m=await rapi("/att/me"); ATT.me=m; const L=m.reporters||[];
+    const btn=(r,a,l,c="ghost")=>`<button class="btn ${c} sm" onclick="attSetRep('${esc(r.choir)}','${esc(r.uid)}','${a}')">${l}</button>`;
+    const row=r=>`<div class="exec"><div class="av sm">${esc(initials(r.name))}</div><div style="flex:1;min-width:0"><div class="n">${esc(r.name)}${r.me?" (you)":""}</div><div class="small muted">${esc((D.byId[r.choir]||{}).name||r.choir)}</div></div><div class="abtns">${r.status==="pending"?btn(r,"approve","Approve","")+btn(r,"remove","Decline"):btn(r,"remove","Remove")}</div></div>`;
+    const p=L.filter(r=>r.status==="pending"), o=L.filter(r=>r.status==="ok");
+    box.innerHTML=`<p class="small muted">Each choir chooses its own reporter. Only approve the person your choir picked. They will send the daily attendance.</p>
+     <h2 class="sec">Waiting for approval (${p.length})</h2><div class="card">${p.length?p.map(row).join(""):`<p class="small muted" style="margin:0">No one is waiting.</p>`}</div>
+     <h2 class="sec">Approved reporters (${o.length})</h2><div class="card">${o.length?o.map(row).join(""):`<p class="small muted" style="margin:0">None yet.</p>`}</div>`;
+  }catch(e){ box.innerHTML=`<div class="card"><p>${esc(e.message)}</p></div>`; }
+}
+async function attSetRep(choir,uid,action){ try{ await rapi("/att/reporter/set",{body:{choir,uid,action}}); alertLite("Done"); attReporters(); attMe(); }catch(e){ alertLite(e.message); } }
+
+/* ---- the report form ---- */
+function attForm(){
+  const m=ATT.me||{}, mine=(m.reporterOf||[]).filter(r=>r.status==="ok").map(r=>r.choir);
+  const choirs=m.isSuper?[...new Set([...mine,...D.choirs.map(c=>c.id)])]:mine, t=localDay();
+  const box=openPanel("Submit attendance","‹ Back");
+  box.innerHTML=`<div class="card"><form class="attf" onsubmit="event.preventDefault();attSend(this)" onchange="attFormSync(this)">
+   <label class="fl">Choir<select name="choir" class="pfilter" style="margin-top:5px">${choirs.map(c=>`<option value="${esc(c)}">${esc((D.byId[c]||{}).name||c)}</option>`).join("")}</select></label>
+   <label class="fl">Date<input name="day" type="date" value="${t}" min="${dayAdd(t,-3)}" max="${t}" required></label>
+   <label class="fl">Event<select name="event" class="pfilter" style="margin-top:5px"></select></label>
+   <div class="combf" hidden><label class="fl">Name of the activity<input name="title" maxlength="100" placeholder="e.g. Zone 1 Combined Choir Rehearsal"></label>
+    <label class="fl">Level<select name="level" class="pfilter" style="margin-top:5px"><option>Zone</option><option>Area</option><option>State</option></select></label></div>
+   <label class="fl">Number of choristers present<input name="present" type="number" inputmode="numeric" min="1" max="3000" required placeholder="e.g. 42"></label>
+   <label class="fl rollf" hidden>Choristers on your choir's roll this month<input name="declared" type="number" inputmode="numeric" min="1" max="3000" placeholder="e.g. 50"></label>
+   <p class="small strh" style="margin:-4px 2px 12px"></p>
+   <label class="fl">Officiating priest<input name="priest" maxlength="80" placeholder="e.g. Pastor John Udo"></label>
+   <label class="fl">Note (optional)<textarea name="note" rows="2" maxlength="300" placeholder="Anything the admin should know"></textarea></label>
+   <label class="fl">📷 Photo of the choir (recommended)<input name="flyer" type="file" accept="image/*" onchange="flyerPreview(this)"></label><div class="flyprev"></div>
+   <label class="fl">🎥 Short video (optional, up to 90 seconds)<input name="vid" type="file" accept="video/*" onchange="attVidPick(this)"></label><div class="rprev"></div>
+   <div class="rprog" hidden><div></div></div><p class="small muted rpct" style="margin:0"></p><p class="small ferr"></p>
+   <button class="btn full">Send for approval</button></form></div>
+  <p class="small muted" style="text-align:center">Reports are checked by the app admin before they're posted. You can send a report for today or up to 3 days back.</p>`;
+  attFormSync(box.querySelector("form"));
+}
+function attFormSync(f){
+  const el=n=>f.elements.namedItem(n), day=el("day").value||localDay(), cur=el("event").value;
+  const evs=[...dueOnC(day),"combined"];
+  el("event").innerHTML=evs.map(e=>`<option value="${e}"${e===cur?" selected":""}>${ATTEV[e].join(" ")}</option>`).join("");
+  const comb=el("event").value==="combined"; f.querySelector(".combf").hidden=!comb;
+  el("title").required=comb; el("priest").required=!comb; el("priest").placeholder=comb?"Optional for combined activities":"e.g. Pastor John Udo";
+  attStrHint(f);
+}
+ATT.str={};
+async function attStrHint(f){
+  const el=n=>f.elements.namedItem(n), ch=el("choir").value, day=el("day").value||localDay(), key=ch+"|"+day.slice(0,7), h=f.querySelector(".strh"), roll=f.querySelector(".rollf");
+  let i=ATT.str[key]; if(!i){ try{ i=ATT.str[key]=await rapi(`/att/strength?choir=${encodeURIComponent(ch)}&day=${day}`); }catch(e){ return; } }
+  if(el("choir").value!==ch) return;
+  const need=i.declared==null&&i.pending==null; roll.hidden=!need; el("declared").required=need;
+  const dec=+el("declared").value||i.pending||i.declared||i.latest||0, n=+el("present").value||0, st=Math.max(dec,i.peak,el("event").value==="combined"?0:n), pm=Math.ceil(st*i.passMark);
+  h.innerHTML=(need?`📝 <b>First report this month:</b> please enter your choir's roll above. `:"")+
+    (st?`Scored against <b>${st}</b> choristers${i.peak>dec?` (your highest attendance in the last ${i.peakDays} days)`:""} · pass mark <b>${pm}</b>${n&&el("event").value!=="combined"?` · ${n>=pm?"✅ that's a pass":"⚠️ below the pass mark"}`:""}`:"");
+}
+function attVidPick(inp){
+  const f=inp.form, pv=f.querySelector(".rprev"), er=f.querySelector(".ferr"), file=inp.files&&inp.files[0]; pv.innerHTML=""; f._vdur=0; er.textContent=""; if(!file) return;
+  const u=URL.createObjectURL(file); pv.innerHTML=`<video src="${u}" controls playsinline muted preload="metadata"></video>`; const vd=pv.querySelector("video");
+  vd.onloadedmetadata=()=>{ const d=vd.duration; if(isFinite(d)&&d>REEL_MAX_SEC+0.5){ er.textContent=`That video is ${fmtDur(d)} long. Please keep it to ${fmtDur(REEL_MAX_SEC)}.`; inp.value=""; pv.innerHTML=""; return; } f._vdur=isFinite(d)?Math.max(1,Math.round(d)):1; };
+  vd.onerror=()=>{ er.textContent="This video can't be played on this phone. Please choose another one."; inp.value=""; pv.innerHTML=""; };
+}
+async function attSend(f){
+  const el=n=>f.elements.namedItem(n), b=f.querySelector("button.btn"), er=f.querySelector(".ferr"), bar=f.querySelector(".rprog"), pct=f.querySelector(".rpct");
+  const ph=el("flyer").files&&el("flyer").files[0], vid=el("vid").files&&el("vid").files[0];
+  er.textContent="";
+  if(vid&&!f._vdur){ er.textContent="Please wait for the video to load, then try again."; return; }
+  if(!ph&&!vid&&!f._nophoto){ f._nophoto=1; er.textContent="📷 A photo is recommended so the admin can confirm the report. Tap Send again to send without one."; return; }
+  b.disabled=true; b.textContent="Sending…";
+  const ch=el("choir").value;
+  /* start shrinking the video straight away, while the tap still counts (iPhones need this) */
+  const shrinkP=vid&&vid.size>SHRINK_OVER_MB*1048576&&canShrink()?shrinkVideo(vid,p=>{ bar.hidden=false; bar.firstElementChild.style.width=Math.round(p*100)+"%"; pct.textContent=`Making the video smaller… ${Math.round(p*100)}% (keep the screen on)`; }).catch(()=>null):null;
+  try{
+    const j=await rapi("/att/report",{body:{choir:ch,choirName:(D.byId[ch]||{}).name||"",day:el("day").value,event:el("event").value,present:+el("present").value,
+      priest:el("priest").value,title:el("title").value,level:el("level").value,note:el("note").value,declared:+el("declared").value||0}});
+    if(ph){ try{ const blob=await shrinkPhoto(ph); await rapi("/att/photo?id="+j.id,{body:blob,headers:{"Content-Type":"image/jpeg"}}); }catch(e){ alertLite("Report saved, but the photo didn't upload: "+e.message); } }
+    if(vid){ let file=vid; const small=shrinkP?await shrinkP:null; if(small&&small.size>100000&&small.size<vid.size) file=small;
+      if(file.size>REEL_MAX_MB*1048576) alertLite(`Report saved, but the video is too big (max ${REEL_MAX_MB} MB).`);
+      else { bar.hidden=false; b.textContent="Uploading video…"; try{ await xhrUpload(`/att/video?id=${j.id}&dur=${f._vdur}`,file,p=>{ bar.firstElementChild.style.width=Math.round(p*100)+"%"; pct.textContent=`Uploading video… ${Math.round(p*100)}%`; }); }
+        catch(e){ alertLite("Report saved, but the video didn't upload: "+e.message); } } }
+    ATT.str={}; closePanel(); alertLite(j.updated?"✅ Report updated. Waiting for approval.":"✅ Sent! It will be posted once the app admin approves it."); attMe();
+  }catch(e){ er.textContent=e.message; b.disabled=false; b.textContent="Send for approval"; bar.hidden=true; pct.textContent=""; }
+}
+async function attMine(){
+  const box=openPanel("My attendance reports","‹ Back");
+  try{ const j=await rapi("/att/mine"); const L=j.reports||[], st={pending:"⏳ Waiting for approval",live:"✅ Approved · posted",declined:"✖ Not approved"};
+    box.innerHTML=L.length?`<div class="card">${L.map(a=>`<div class="hist"><div style="min-width:0"><b>${esc(a.choirName)}</b><div class="small muted">${esc(evLabel(a))} · ${esc(fmtDate(a.day))} · ${a.present} present${a.photo?" · 📷":""}${a.video?" · 🎥":""}</div><div class="small">${st[a.status]||a.status}${a.reason?` — ${esc(a.reason)}`:""}</div></div>${a.status!=="live"?`<button class="lbtn rmv" onclick="attDel(${a.id},attMine)">Delete</button>`:""}</div>`).join("")}</div><p class="small muted">To correct a report that's still waiting, just send it again for the same event and date.</p>`
+      :`<div class="card"><p class="muted" style="margin:0">You haven't sent any reports yet.</p></div>`;
+  }catch(e){ box.innerHTML=`<div class="card"><p>${esc(e.message)}</p></div>`; }
+}
+function attDel(id,after){ sheet("Delete this report?",[["Yes, delete",async()=>{ try{ await rapi("/att/delete",{body:{id}}); alertLite("Deleted"); after&&after(); }catch(e){ alertLite(e.message); } },"danger"]]); }
+
+/* ---- app admin: approve, and see who hasn't reported ---- */
+async function attReview(){
+  const box=openPanel("Approve attendance","‹ Back");
+  try{ const j=await rapi("/att/pending"); const L=j.reports||[];
+    box.innerHTML=L.length?L.map(a=>`<div class="card" id="ar${a.id}"><div class="invb">${esc(evLabel(a))}</div><div><b>${esc(a.choirName)}</b></div>
+      <div class="small muted">${esc(fmtDate(a.day))} · reported by ${esc(a.reporter)}${a.priest?` · officiating: ${esc(a.priest)}`:""}</div>
+      ${a.photo?`<img class="evfly" src="${esc(attPhoto(a.id,true))}" alt="Choir photo" loading="lazy" onerror="this.remove()">`:`<p class="small muted">📷 No photo sent</p>`}
+      ${a.video?`<video controls playsinline preload="metadata" src="${esc(attVideo(a.id,true))}" style="display:block;width:100%;max-height:360px;background:#000;border-radius:12px;margin:6px 0"></video>`:""}
+      ${a.note?`<p class="small pre">📝 ${esc(a.note)}</p>`:""}
+      <div class="row" style="margin-top:8px"><label class="fl" style="flex:1">Present<input type="number" class="apres" value="${a.present}" min="1"></label>
+       ${a.declared?`<label class="fl" style="flex:1">Roll this month (new)<input type="number" class="adecl" value="${a.declared}" min="1"></label>`:""}</div>
+      <p class="small muted" style="margin:-4px 0 8px">Scored against <b>${a.strength||"?"}</b>: roll ${a.declared||a.latestDeclared||"not set"}, highest in the last ${j.peakDays} days ${a.peak||"none"} · ${a.pct!=null?`${a.pct}% ${a.pass?"✅ pass":"⚠️ below pass"}`:""}</p>
+      ${a.latestDeclared&&a.declared&&Math.abs(a.declared-a.latestDeclared)>a.latestDeclared*0.3?`<p class="small" style="color:#b00020;margin-top:-4px">⚠️ The roll changed a lot from last time (${a.latestDeclared})</p>`:""}
+      <div class="row"><button class="btn sm" onclick="attDo(${a.id},'approve',this)">✅ Approve &amp; post</button><button class="btn ghost sm" onclick="attDecline(${a.id},this)">Decline</button></div></div>`).join("")
+      :`<div class="card"><p class="muted" style="margin:0">Nothing waiting. 🙏</p></div>`;
+  }catch(e){ box.innerHTML=`<div class="card"><p>${esc(e.message)}</p></div>`; }
+}
+function attDecline(id,btn){ const c=btn.closest(".card"); if(c.querySelector(".arsn")) return attDo(id,"decline",btn);
+  c.querySelector(".row").insertAdjacentHTML("beforebegin",`<input class="pfilter arsn" maxlength="200" placeholder="Reason (the reporter will see it), e.g. wrong date">`); btn.textContent="Confirm decline"; }
+async function attDo(id,action,btn){
+  const c=document.getElementById("ar"+id); btn.disabled=true;
+  try{ await rapi("/att/review",{body:{id,action,present:+(c.querySelector(".apres")||{}).value||0,declared:+(c.querySelector(".adecl")||{}).value||0,reason:(c.querySelector(".arsn")||{}).value||""}});
+    c.remove(); alertLite(action==="approve"?"✅ Approved and posted":"Declined"); if(ATT.me&&ATT.me.toApprove) ATT.me.toApprove--; }
+  catch(e){ alertLite(e.message); btn.disabled=false; }
+}
+async function attMissing(){
+  const box=openPanel("Not reported yet","‹ Back");
+  try{ const j=await rapi("/att/missing"); const L=j.missing||[], g={};
+    L.forEach(x=>{ const k=x.day+"|"+x.event; (g[k]=g[k]||[]).push(x); });
+    box.innerHTML=`<p class="small muted">Choirs that have an approved reporter but haven't sent today's or yesterday's report. ${j.withReporter} of ${j.totalChoirs} choirs have a reporter.</p>`+
+      (L.length?Object.entries(g).map(([k,xs])=>`<h2 class="sec">${esc(xs[0].event)} · ${esc(fmtDate(xs[0].day))} (${xs.length})</h2><div class="card">${xs.map(x=>`<div class="hist"><a href="#choir/${slug(x.choir)}" onclick="closePanel()">${esc(x.name)}</a></div>`).join("")}</div>`).join("")
+       :`<div class="card"><p class="muted" style="margin:0">Everyone has reported. 🙏</p></div>`);
+  }catch(e){ box.innerHTML=`<div class="card"><p>${esc(e.message)}</p></div>`; }
+}
+
+/* ---- public: latest reports ---- */
+function attRx(a){ if(!chatOn()) return ""; const k="att"+a.id;
+  return `<div class="evsoc gsoc" data-ev="${k}"><div class="rxs">${REACTS.map(r=>`<button type="button" class="rx" data-e="${r}" onclick="react('${k}','${r}')">${r}<span></span></button>`).join("")}</div></div>`; }
+function attCard(a){
+  const pc=a.pct, w=pc==null?0:Math.min(100,pc);
+  return `<div class="card att"><div class="atop"><span class="aev">${esc(evLabel(a))}</span><span class="small muted">${esc(fmtDate(a.day))}</span></div>
+   <a class="aname" href="#choir/${slug(a.choir)}">${esc(a.choirName)}</a>
+   ${pc!=null?`<div class="abar"><div class="${a.pass?"ok":""}" style="width:${w}%"></div><i style="left:${PASS_PCT}%"></i></div>`:""}
+   <div class="arow"><b>${a.present}</b> ${a.strength?`of ~${a.strength} present · ${pc}% ${a.pass?`<span class="tag">✅ Pass</span>`:`<span class="tag low">Below ${PASS_PCT}%</span>`}`:"choristers present"}</div>
+   <div class="small muted">${a.priest?`⛪ Officiating: ${esc(a.priest)} · `:""}Reported by ${esc(a.reporter)}</div>
+   ${a.photo?`<img class="evfly" src="${esc(attPhoto(a.id))}" alt="${esc(a.choirName)}" loading="lazy" onerror="this.remove()">`:""}
+   ${a.video?`<video class="evfly" controls playsinline preload="none"${a.photo?` poster="${esc(attPhoto(a.id))}"`:""} src="${esc(attVideo(a.id))}"></video>`:""}
+   ${attRx(a)}</div>`;
+}
+async function loadAttFeed(more){
+  const box=document.getElementById("attbody"); if(!box) return;
+  try{ const j=await rapi("/att/feed?"+(ATT.choir?"choir="+encodeURIComponent(ATT.choir)+"&":"")+(more&&ATT.feed.length?"before="+ATT.feed[ATT.feed.length-1].id:""));
+    if(!document.getElementById("attbody")) return;
+    ATT.feed=more?[...ATT.feed,...j.reports]:j.reports; ATT.more=!!j.more;
+    const cn=ATT.choir&&D.byId[ATT.choir]?D.byId[ATT.choir].name:"";
+    box.innerHTML=(cn?`<div class="notice">Showing reports for <b>${esc(cn)}</b> · <a href="#attendance">Show all choirs</a></div>`:"")+
+      (ATT.feed.length?ATT.feed.map(attCard).join("")+(ATT.more?`<p style="text-align:center"><button class="lbtn" onclick="this.disabled=true;loadAttFeed(true)">Show more</button></p>`:"")
+       :`<div class="card"><p class="muted" style="margin:0">No approved reports yet. Once choirs start reporting, every Morning Devotion, Watch &amp; Pray and Sunday Service will show here.</p></div>`);
+    loadEventMeta();
+  }catch(e){ box.innerHTML=errCard(e.message); }
+}
+
+/* ---- public: rankings ---- */
+function leaderOf(choir,re){ const e=D.execs.find(x=>x.id===choir&&x.current&&re.test(x.role)&&!/assist|vice|deputy/i.test(x.role)&&!/^to be added$/i.test(x.name)); return e?e.name:""; }
+/* ---- places: Country › State › Area › Zone (a level is skipped when a choir doesn't have it) ---- */
+const PLACE_T={country:"country",state:"state",area:"area",zone:"zone"};
+const placePath=c=>[["country",c.country],["state",c.state],["area",c.area],["zone",c.zone]].filter(x=>v(x[1])).map(x=>[x[0],v(x[1])]);
+const samePl=(a,b)=>v(a).toLowerCase()===v(b).toLowerCase();
+const inPlace=(c,pl)=>{ const p=placePath(c); return pl.every((x,i)=>p[i]&&samePl(p[i][1],x)); };
+const RANKC={};
+async function attRankData(period){ const c=RANKC[period]; if(c&&Date.now()-c.t<60000) return c.j; const j=await rapi("/att/rank?period="+period); RANKC[period]={t:Date.now(),j}; return j; }
+function attPlace(i){ ATT.place=i<0?[]:ATT.place.slice(0,i+1); attPaint(); window.scrollTo(0,0); }
+function attGo(path){ ATT.place=path; const s=document.getElementById("apq"); if(s) s.value=""; attPaint(); }
+function attSearch(q){
+  const box=document.getElementById("apsug"); if(!box) return; const w=norm(q); if(!w){ box.innerHTML=""; return; }
+  const seen=new Map(), out=[];
+  D.choirs.forEach(c=>{ const p=placePath(c); p.forEach((x,i)=>{ const key=p.slice(0,i+1).map(y=>y[1].toLowerCase()).join("|"); if(seen.has(key)) return;
+    seen.set(key,1); if(norm(x[1]).includes(w)) out.push({path:p.slice(0,i+1).map(y=>y[1]),label:x[1],sub:PLACE_T[x[0]][0].toUpperCase()+PLACE_T[x[0]].slice(1)+(i?` · ${p[i-1][1]}`:"")}); }); });
+  const ch=D.choirs.filter(c=>norm([c.name,c.keywords].join(" ")).includes(w)).slice(0,4);
+  box.innerHTML=out.slice(0,6).map((o,i)=>`<button type="button" onclick='attGo(${JSON.stringify(o.path).replace(/'/g,"&#39;")})'>📍 <b>${esc(o.label)}</b><span>${esc(o.sub)}</span></button>`).join("")+
+    ch.map(c=>`<button type="button" onclick="location.hash='#choir/${slug(c.id)}'">🎶 <b>${esc(c.name)}</b><span>${esc([c.area||c.zone,c.state].filter(Boolean).join(" · "))}</span></button>`).join("")||`<p class="small muted" style="margin:6px 4px">No place or choir matches that.</p>`;
+}
+async function loadAttRank(){
+  const box=document.getElementById("attbody"); if(!box) return;
+  if(!ATT.place){ const cs=[...new Set(D.choirs.map(c=>v(c.country)).filter(Boolean))]; ATT.place=cs.length===1?[cs[0]]:[]; }
+  box.innerHTML=`<div class="loading">Loading…</div>`;
+  try{ ATT.rank=await attRankData(ATT.period); attPaint(); }catch(e){ box.innerHTML=errCard(e.message); }
+}
+function attPaint(){
+  const box=document.getElementById("attbody"); if(!box||!ATT.rank) return; const j=ATT.rank;
+  const per=[["week","This week"],["month","This month"],["year","This year"]], lbl=per.find(p=>p[0]===ATT.period)[1].toLowerCase(), md=["🥇","🥈","🥉"];
+  const pl=ATT.place, here=pl.length?pl[pl.length-1]:"All places";
+  const L=j.list.filter(x=>inPlace(x,pl));
+  /* next level down: leader of each state / area / zone */
+  const kids=new Map(); L.forEach(x=>{ const p=placePath(x)[pl.length]; if(!p) return; const k=p[1].toLowerCase(); if(!kids.has(k)) kids.set(k,{name:p[1],type:p[0],lead:x,n:0}); kids.get(k).n++; });
+  const kidType=kids.size?[...kids.values()][0].type:"";
+  const top=L[0], cm=top?leaderOf(top.choir,/choirmaster/i):"", chm=top?leaderOf(top.choir,/chairm/i):"";
+  const show=ATT.all?L:L.slice(0,15);
+  box.innerHTML=`<div class="cats">${per.map(([k,l])=>`<button class="${ATT.period===k?"on":""}" onclick="ATT.period='${k}';loadAttRank()">${l}</button>`).join("")}</div>
+   <div class="psearch"><input id="apq" class="pfilter" type="search" placeholder="🔍 Search a state, area, zone or choir…" oninput="attSearch(this.value)" autocomplete="off"><div id="apsug" class="apsug"></div></div>
+   <div class="crumbs"><button onclick="attPlace(-1)" class="${pl.length?"":"on"}">🌍 All</button>${pl.map((x,i)=>` <span>›</span> <button onclick="attPlace(${i})" class="${i===pl.length-1?"on":""}">${esc(x)}</button>`).join("")}</div>
+   ${top?`<div class="card champ"><div class="small" style="opacity:.85">🏆 Leading in ${esc(here)} · ${esc(lbl)}</div><a href="#choir/${slug(top.choir)}" class="cname">${esc(top.name)}</a>
+     <div class="small">${top.points} points · turnout ${top.turnout}% · ✅ ${top.passed}/${top.expected} passed${top.combined?` · 🤝 ${top.combined} combined`:""}</div>
+     ${cm||chm?`<div class="small" style="margin-top:6px">${cm?`🎼 Choirmaster: <b>${esc(cm)}</b>`:""}${cm&&chm?"<br>":""}${chm?`🪑 Chairman: <b>${esc(chm)}</b>`:""}</div>`:""}</div>`
+    :`<div class="card"><p class="muted" style="margin:0">No approved attendance in ${esc(here)} ${esc(lbl)} yet.</p></div>`}
+   ${L.length?`<h2 class="sec">Ranking · ${esc(here)} <span class="small muted" style="font-family:inherit">(${L.length})</span></h2><div class="card">${show.map((x,i)=>`<a class="rrow" href="#choir/${slug(x.choir)}"><span class="rk">${md[i]||i+1}</span><div style="flex:1;min-width:0"><div class="nm">${esc(x.name)}</div>
+      <div class="small muted">${esc([x.area||x.zone,x.state].filter(Boolean).join(" · "))} · ✅ ${x.passed}/${x.expected}${x.combined?` · 🤝 ${x.combined}`:""}${x.noStrength?" · ⚠️ no strength yet":""}</div></div>
+      <div class="pts"><b>${x.points}</b><span>${x.turnout}% turnout</span></div></a>`).join("")}${L.length>show.length?`<p style="text-align:center;margin:8px 0 0"><button class="lbtn" onclick="ATT.all=1;attPaint()">Show all ${L.length}</button></p>`:""}</div>`:""}
+   ${kids.size>1||(kids.size===1&&L.length>1)?`<h2 class="sec">Leaders by ${esc(PLACE_T[kidType]||"place")}</h2><div class="card">${[...kids.values()].map(k=>`<button class="rrow kid" onclick='attGo(${JSON.stringify([...pl,k.name]).replace(/'/g,"&#39;")})'><span class="rk">📍</span><div style="flex:1;min-width:0;text-align:left"><div class="nm">${esc(k.name)}</div><div class="small muted">🏆 ${esc(k.lead.name)} · ${k.n} choir${k.n===1?"":"s"}</div></div><span class="go">›</span></button>`).join("")}</div>`:""}
+   <details class="card more"><summary><b>How choirs are judged</b></summary><p class="small muted" style="margin-bottom:0">Every Morning Devotion (daily), Watch &amp; Pray (Wednesday) and Sunday Divine Service counts, for all divisions together. A choir <b>passes</b> an event when at least ${Math.round(j.passMark*100)}% of its strength is present.<br><br>
+     <b>Strength</b> is the bigger of the roll the choir declares each month and its highest attendance in the last 60 days, so it keeps itself honest.<br><br>
+     <b>Points</b> = average turnout across all events since the choir's first report (a missed report counts as 0), plus <b>${j.bonus}</b> for each approved combined zone, area or state activity (up to ${j.bonusCap} ${esc(lbl)}). Ties go to the choir with more passes.</p></details>`;
+}
+
+/* ---- on each choir's page ---- */
+async function loadAttChoir(id){
+  const box=document.getElementById("attc"); if(!box||!reelsOn()) return;
+  try{ const [j,r]=await Promise.all([rapi("/att/choir?id="+encodeURIComponent(id)),attRankData("month").catch(()=>null)]); if(!document.getElementById("attc")) return;
+    const m=j.month, wd=d=>new Date(d+"T12:00:00").toLocaleDateString(undefined,{weekday:"short"}), c=D.byId[id]||m||{};
+    const ranks=m&&r?placePath(c).slice().reverse().map((x,i,arr)=>{ const path=placePath(c).slice(0,arr.length-i).map(y=>y[1]); const L=r.list.filter(y=>inPlace(y,path));
+      const pos=L.findIndex(y=>y.choir===id)+1; return pos?`<button class="rkchip" onclick='ATT.tab="rank";ATT.place=${JSON.stringify(path).replace(/'/g,"&#39;")};location.hash="#attendance"'>#${pos} in ${esc(x[1])}</button>`:""; }).join(""):"";
+    box.innerHTML=`<div class="card"><h2 class="sec" style="margin-top:0">📋 Attendance</h2>
+     ${m?`<div class="stats" style="margin:0 0 8px"><div class="stat"><b>${m.points}</b><span>points this month</span></div><div class="stat"><b>${m.turnout}%</b><span>turnout</span></div><div class="stat"><b>${m.passed}/${m.expected}</b><span>passed</span></div></div>
+        <div class="rkchips">${ranks}</div>`:`<p class="small muted">No approved attendance this month yet.</p>`}
+     <div class="aweek">${j.days.map(d=>`<div><span>${esc(wd(d.day))}</span>${d.events.map(e=>`<i title="${esc(e.name)}" class="${e.present==null?"":e.pass?"ok":"low"}">${ATTEV[e.event][0]}<small>${e.present==null?"–":e.present}</small></i>`).join("")}</div>`).join("")}</div>
+     <p class="small muted" style="margin:8px 0 0">Last 7 days · green = pass, orange = below ${Math.round(j.passMark*100)}%, – = not reported</p>
+     <a class="link" href="#attendance/${slug(id)}">See all reports ›</a></div>`;
+  }catch(e){ box.innerHTML=""; }
+}
+
+/* ============ DAILY VERSE, STREAKS, POLLS, TOP CONTRIBUTORS (top of Gists & More) ============ */
+/* Built-in verses (King James Version), used on days the admin hasn't set one */
+const VERSES=[
+ ["Psalm 100:1-2","Make a joyful noise unto the LORD, all ye lands. Serve the LORD with gladness: come before his presence with singing."],
+ ["Psalm 96:1","O sing unto the LORD a new song: sing unto the LORD, all the earth."],
+ ["Colossians 3:16","Let the word of Christ dwell in you richly in all wisdom; teaching and admonishing one another in psalms and hymns and spiritual songs, singing with grace in your hearts to the Lord."],
+ ["Psalm 150:6","Let every thing that hath breath praise the LORD. Praise ye the LORD."],
+ ["John 3:16","For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life."],
+ ["Psalm 95:1","O come, let us sing unto the LORD: let us make a joyful noise to the rock of our salvation."],
+ ["Philippians 4:13","I can do all things through Christ which strengtheneth me."],
+ ["Proverbs 3:5-6","Trust in the LORD with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths."],
+ ["Ephesians 5:19","Speaking to yourselves in psalms and hymns and spiritual songs, singing and making melody in your heart to the Lord;"],
+ ["Psalm 23:1","The LORD is my shepherd; I shall not want."],
+ ["John 13:34","A new commandment I give unto you, That ye love one another; as I have loved you, that ye also love one another."],
+ ["Psalm 118:24","This is the day which the LORD hath made; we will rejoice and be glad in it."],
+ ["Matthew 5:16","Let your light so shine before men, that they may see your good works, and glorify your Father which is in heaven."],
+ ["Psalm 133:1","Behold, how good and how pleasant it is for brethren to dwell together in unity!"],
+ ["Isaiah 40:31","But they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint."],
+ ["Psalm 147:1","Praise ye the LORD: for it is good to sing praises unto our God; for it is pleasant; and praise is comely."],
+ ["1 Corinthians 13:13","And now abideth faith, hope, charity, these three; but the greatest of these is charity."],
+ ["Romans 12:10","Be kindly affectioned one to another with brotherly love; in honour preferring one another;"],
+ ["Psalm 34:1","I will bless the LORD at all times: his praise shall continually be in my mouth."],
+ ["Galatians 6:9","And let us not be weary in well doing: for in due season we shall reap, if we faint not."],
+ ["Hebrews 13:15","By him therefore let us offer the sacrifice of praise to God continually, that is, the fruit of our lips giving thanks to his name."],
+ ["Matthew 22:39","And the second is like unto it, Thou shalt love thy neighbour as thyself."],
+ ["Psalm 104:33","I will sing unto the LORD as long as I live: I will sing praise to my God while I have my being."],
+ ["1 John 4:8","He that loveth not knoweth not God; for God is love."],
+ ["Micah 6:8","He hath shewed thee, O man, what is good; and what doth the LORD require of thee, but to do justly, and to love mercy, and to walk humbly with thy God?"],
+ ["1 Thessalonians 5:16-18","Rejoice evermore. Pray without ceasing. In every thing give thanks: for this is the will of God in Christ Jesus concerning you."],
+ ["Matthew 5:9","Blessed are the peacemakers: for they shall be called the children of God."],
+ ["Psalm 121:1-2","I will lift up mine eyes unto the hills, from whence cometh my help. My help cometh from the LORD, which made heaven and earth."],
+ ["John 15:12","This is my commandment, That ye love one another, as I have loved you."],
+ ["Matthew 7:12","Therefore all things whatsoever ye would that men should do to you, do ye even so to them: for this is the law and the prophets."],
+ ["Psalm 46:10","Be still, and know that I am God: I will be exalted among the heathen, I will be exalted in the earth."]
+];
+let TODAY={day:"",verse:null,cur:0,best:0,badges:[],done:false}, HUB={};
+function verseFor(day){
+  if(TODAY.day===day&&TODAY.verse) return {...TODAY.verse,own:true};
+  const n=Math.floor(Date.parse(day+"T12:00:00Z")/864e5), x=VERSES[((n%VERSES.length)+VERSES.length)%VERSES.length];
+  return {ref:x[0],text:x[1],note:"",own:false};
+}
+async function checkin(){
+  if(!reelsOn()) return; const day=localDay();
+  if(TODAY.done&&TODAY.day===day) return;
+  try{
+    if(TOKEN){ const j=await rapi("/checkin",{body:{day}}); TODAY={day,verse:j.verse,cur:j.cur,best:j.best,badges:j.badges||[],done:true}; }
+    else { const j=await rapi("/today?day="+day); TODAY={day,verse:j.verse,cur:0,best:0,badges:[],done:true}; }
+  }catch(e){ TODAY.day=day; }
+  if(document.getElementById("htop")) loadTop();
+  if(document.getElementById("hverse")) paintVerse();
+}
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden&&TODAY.day&&TODAY.day!==localDay()){ TODAY.done=false; checkin(); } });
+const vpillHTML=()=>reelsOn()?`<a class="vpill" id="vpill" href="#gists">📖 Verse of the day${TODAY.cur>1?` · 🔥 ${TODAY.cur}`:""} ›</a>`:"";
+
+function hubHTML(){ return reelsOn()?`<div id="hverse" hidden></div><div id="hpolls">${HUB.polls||""}</div><div id="htop">${HUB.top||""}</div>`:""; }
+function loadHub(){ if(!document.getElementById("hverse")) return; paintVerse(); if(!TODAY.done) checkin(); loadPolls(); loadTop(); }
+function paintVerse(){ return;
+  const box=document.getElementById("hverse"); if(!box) return; const day=localDay(), vs=verseFor(day);
+  const streak=TOKEN?(TODAY.cur?`<span class="streak">🔥 <b>${TODAY.cur}</b>-day streak${TODAY.best>TODAY.cur?` · best ${TODAY.best}`:""}</span>`:"")
+    :`<button class="lbtn" onclick="goSignIn()">🔥 Sign in to keep a daily streak</button>`;
+  HUB.verse=`<div class="card vcard"><div class="vk">📖 VERSE OF THE DAY · ${esc(new Date(day+"T12:00:00").toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"}))}</div>
+   <p class="vt">“${esc(vs.text)}”</p><div class="vr">— ${esc(vs.ref)}${vs.own?"":" (KJV)"}</div>${vs.note?`<p class="small pre" style="margin-top:8px">${esc(vs.note)}</p>`:""}
+   ${TODAY.badges&&TODAY.badges.length?`<div style="margin-top:8px">${TODAY.badges.map(b=>`<span class="badge">${esc(b)}</span>`).join(" ")}</div>`:""}
+   <div class="vfoot">${streak}<span style="margin-left:auto"></span>${isAdmin()?`<button class="lbtn" onclick="verseForm()">✏️ Set verses</button>`:""}<button class="lbtn" onclick="shareVerse()">↗️ Share</button></div></div>`;
+  box.innerHTML=HUB.verse;
+}
+function shareVerse(){ const vs=verseFor(localDay()); const text=`📖 Verse of the Day\n“${vs.text}”\n— ${vs.ref}\n\n${D.settings.appName}`, url=location.href.split("#")[0]+"#gists";
+  if(navigator.share) navigator.share({title:"Verse of the Day",text,url}).catch(()=>{}); else if(navigator.clipboard) navigator.clipboard.writeText(text+"\n"+url).then(()=>alertLite("Copied")); }
+async function verseForm(){
+  const box=openPanel("Verse of the Day","‹ Back"), t=localDay();
+  box.innerHTML=`<div class="card"><form onsubmit="event.preventDefault();saveVerse(this)">
+   <p class="small muted" style="margin-top:0">Set the verse for any day. Days you leave empty use the app's built-in verses.</p>
+   <label class="fl">Date<input name="day" type="date" value="${dayAdd(t,1)}" min="${t}" required></label>
+   <label class="fl">Verse<textarea name="text" rows="4" maxlength="600" required placeholder="Write the verse…"></textarea></label>
+   <label class="fl">Where it's from<input name="ref" maxlength="60" required placeholder="e.g. Psalm 100:1 (KJV)"></label>
+   <label class="fl">A short word (optional)<textarea name="note" rows="3" maxlength="400" placeholder="A thought or prayer for the day"></textarea></label>
+   <p class="small ferr"></p><button class="btn full">Save</button></form></div><h2 class="sec">Coming up</h2><div id="vlist"><div class="loading">Loading…</div></div>`;
+  try{ const j=await rapi("/verses"); const L=j.verses||[]; const vl=document.getElementById("vlist"); if(!vl) return;
+    vl.innerHTML=L.length?`<div class="card">${L.map(x=>`<div class="hist"><div style="min-width:0"><b>${esc(fmtDate(x.day))}</b><div class="small muted">${esc(x.ref)} · ${esc(x.text.slice(0,60))}…</div></div><button class="lbtn rmv" onclick="delVerse('${esc(x.day)}')">Delete</button></div>`).join("")}</div>`:`<div class="card"><p class="small muted" style="margin:0">No verses set yet, so the built-in ones are used.</p></div>`;
+  }catch(e){}
+}
+async function saveVerse(f){ const el=n=>f.elements.namedItem(n), er=f.querySelector(".ferr"), b=f.querySelector("button.btn"); b.disabled=true; er.textContent="";
+  try{ await rapi("/verse",{body:{day:el("day").value,text:el("text").value,ref:el("ref").value,note:el("note").value}}); alertLite("✅ Saved");
+    if(el("day").value===localDay()){ TODAY.done=false; checkin(); } verseForm(); }catch(e){ er.textContent=e.message; b.disabled=false; } }
+async function delVerse(day){ try{ await rapi("/verse/delete",{body:{day}}); if(day===localDay()){ TODAY.done=false; checkin(); } verseForm(); }catch(e){ alertLite(e.message); } }
+
+/* ---- polls ---- */
+const myAdminChoirs=()=>((ME&&ME.rooms)||[]).filter(r=>r.status==="admin").map(r=>r.choir_id);
+function pollCard(p){
+  const left=p.ends?Math.ceil((p.ends-Date.now())/864e5):0;
+  const st=!p.open?"Closed":p.ends?(left<=1?"Ends today":`Ends in ${left} days`):"";
+  const rows=p.options.map((o,i)=>{ const mine=p.myVote===i;
+    if(!p.counts) return `<button class="popt" onclick="pollVote(${p.id},${i})">${esc(o)}</button>`;
+    const pc=p.total?Math.round(p.counts[i]/p.total*100):0;
+    return `<button class="popt res${mine?" me":""}" ${p.open?`onclick="pollVote(${p.id},${i})"`:"disabled"}><span class="pf" style="width:${pc}%"></span><span class="pl">${esc(o)}${mine?" ✓":""}</span><b>${pc}%</b></button>`; }).join("");
+  return `<div class="card poll" id="pl${p.id}"><div class="row" style="justify-content:space-between;align-items:center"><span class="gcat">📊 Poll${p.choirName?` · ${esc(p.choirName)}`:""}</span><span class="small muted">${st}</span></div>
+   <div class="pq">${esc(p.question)}</div>${rows}
+   <div class="small muted" style="margin-top:6px">${p.total} vote${p.total===1?"":"s"}${p.myVote!=null&&p.open?" · tap another answer to change your vote":""}${p.open&&!p.counts?" · vote to see the results":""}</div>
+   ${p.canManage?`<div class="row" style="margin-top:4px">${p.open?`<button class="lbtn" onclick="pollAct(${p.id},'close')">Close poll</button>`:""}<button class="lbtn rmv" onclick="pollAct(${p.id},'delete')">Delete</button></div>`:""}</div>`;
+}
+async function loadPolls(){
+  const box=document.getElementById("hpolls"); if(!box) return;
+  try{ if(TOKEN&&!ME) await getMe().catch(()=>{}); const j=await rapi("/polls"); if(!document.getElementById("hpolls")) return;
+    const can=isAdmin()||myAdminChoirs().length;
+    HUB.polls=(j.polls||[]).map(pollCard).join("")+(can?`<p style="text-align:center;margin:-4px 0 12px"><button class="btn ghost sm" onclick="pollForm()">📊 Make a poll</button></p>`:"");
+    box.innerHTML=HUB.polls;
+  }catch(e){}
+}
+async function pollVote(id,opt){
+  if(!TOKEN) return sheet("Sign in to vote.",[["Sign in or register",goSignIn]]);
+  try{ const j=await rapi("/poll/vote",{body:{id,opt}}); const c=document.getElementById("pl"+id); if(c) c.outerHTML=pollCard(j.poll); }catch(e){ alertLite(e.message); }
+}
+function pollAct(id,a){ sheet(a==="close"?"Close this poll? Nobody will be able to vote, but the results stay.":"Delete this poll and its votes?",[[a==="close"?"Close poll":"Yes, delete",async()=>{
+  try{ await rapi("/poll/"+a,{body:{id}}); alertLite("Done"); loadPolls(); }catch(e){ alertLite(e.message); } },a==="delete"?"danger":""]]); }
+function pollForm(){
+  const box=openPanel("Make a poll","‹ Back"), adm=myAdminChoirs();
+  const aud=(isAdmin()?`<option value="">Everyone</option>`:"")+adm.map(c=>`<option value="${esc(c)}">Only ${esc((D.byId[c]||{}).name||c)} members</option>`).join("");
+  box.innerHTML=`<div class="card"><form onsubmit="event.preventDefault();sendPoll(this)">
+   <label class="fl">Question<input name="q" maxlength="140" required placeholder="e.g. Which hymn should we sing on Sunday?"></label>
+   ${[1,2,3,4,5,6].map(i=>`<label class="fl">Answer ${i}${i>2?" (optional)":""}<input name="o${i}" maxlength="60" ${i<=2?"required":""}></label>`).join("")}
+   <label class="fl">Who can vote<select name="choir" class="pfilter" style="margin-top:5px">${aud}</select></label>
+   <label class="fl">How long<select name="days" class="pfilter" style="margin-top:5px"><option value="1">1 day</option><option value="3">3 days</option><option value="7" selected>1 week</option><option value="14">2 weeks</option><option value="0">Until I close it</option></select></label>
+   <p class="small ferr"></p><button class="btn full">Post poll</button></form></div>`;
+}
+async function sendPoll(f){ const el=n=>f.elements.namedItem(n), er=f.querySelector(".ferr"), b=f.querySelector("button.btn"); b.disabled=true; er.textContent="";
+  const ch=el("choir").value;
+  try{ await rapi("/poll",{body:{question:el("q").value,options:[1,2,3,4,5,6].map(i=>el("o"+i).value),choir:ch,choirName:ch&&D.byId[ch]?D.byId[ch].name:"",days:+el("days").value}});
+    closePanel(); alertLite("📊 Poll posted"); loadPolls(); }catch(e){ er.textContent=e.message; b.disabled=false; } }
+
+/* ---- top contributors ---- */
+async function loadTop(){
+  const box=document.getElementById("htop"); if(!box) return;
+  try{ const j=await rapi("/top"); if(!document.getElementById("htop")) return; const md=["🥇","🥈","🥉"], P=j.points||{};
+    const row=x=>`<div class="rrow"><span class="rk">${md[x.rank-1]||x.rank}</span><div style="flex:1;min-width:0"><div class="nm">${esc(x.name)}${x.me?" (you)":""}</div>${x.badges.length?`<div>${x.badges.map(b=>`<span class="badge">${esc(b)}</span>`).join(" ")}</div>`:""}</div><div class="pts"><b>${x.points}</b><span>points</span></div></div>`;
+    HUB.top=`<div class="card"><b>🏆 Top Contributors · ${esc(j.month)}</b>${TOKEN&&TODAY.cur?`<div style="margin-top:6px"><span class="streak">🔥 <b>${TODAY.cur}</b>-day streak${TODAY.best>TODAY.cur?` · best ${TODAY.best}`:""}</span></div>`:""}${j.top.length?j.top.map(row).join("")+(j.me&&j.me.rank>10?`<div style="border-top:2px dashed var(--line)">${row(j.me)}</div>`:""):`<p class="small muted">Be the first! Points start counting as soon as you take part.</p>`}
+     <details class="more"><summary class="small">How to earn points</summary><p class="small muted" style="margin:0">🎬 Approved reel: ${P.reel} · ❤️ Each like on your reels: ${P.like} · 📋 Approved attendance report: ${P.report} · 📊 Poll vote: ${P.vote} · 🎮 Games: 5 for playing, 10 per round won, 40 for the title · 📅 Opening the app each day: ${P.checkin}<br>🥇🥈🥉 Top 3 get the <b>Top Contributor</b> badge, the most-liked reels earn <b>🎬 Reel Star</b>, and 7 days in a row earns <b>🔥 Faithful</b>. Points start again each month.</p></details></div>`;
+    box.innerHTML=HUB.top;
+  }catch(e){}
+}
+
+/* ============ CHOIR GAMES ============ */
+const CLASHICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4M8 9v4"/><circle cx="15.5" cy="12.5" r=".8" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".8" fill="currentColor"/><path d="M7 6h10a4 4 0 0 1 4 4l.6 5.5a2.7 2.7 0 0 1-4.8 2L15 15H9l-1.8 2.5a2.7 2.7 0 0 1-4.8-2L3 10a4 4 0 0 1 4-4z"/></svg>';
+let CL={info:null,ws:null,gid:null,g:null,off:0,me:-1,my:null,tick:null,poll:null,prev:null};
+const clNow=()=>Date.now()+CL.off;
+const short=s=>v(s).replace(/\s+(Bethel|Chapel|Fellowship)?\s*Choir$/i,"").replace(/^No\.\s*/i,"");
+function viewClash(){
+  return `<div class="ghead clh">${CLASHICON}<div class="n">CHOIR GAMES</div><div class="s">Every Thursday · 8pm (Nigeria time) · live</div></div><div id="clbody"><div class="loading">Loading…</div></div>`;
+}
+function clashStop(){ clearInterval(CL.tick); clearInterval(CL.poll); CL.tick=CL.poll=null; if(CL.ws){ CL.gid=null; try{CL.ws.close()}catch(e){} CL.ws=null; } CL.g=null; }
+async function loadClash(){
+  if(!reelsOn()) return;
+  if(TOKEN&&!ME) await getMe().catch(()=>{});
+  try{ CL.info=await rapi("/clash/info"); CL.off=CL.info.now-Date.now(); }catch(e){ const b=document.getElementById("clbody"); if(b) b.innerHTML=errCard(e.message); return; }
+  if(curPage()!=="games") return;
+  const L=CL.info.live, showLive=L&&["lobby","intro","question","reveal","results","done"].includes(L.status)&&!(L.status==="done"&&CL.dismissed===L.gid);
+  if(showLive) clashConnect(L.gid); else paintClashHome();
+  clearInterval(CL.tick); CL.tick=setInterval(clashTick,250);
+  clearInterval(CL.poll); CL.poll=setInterval(()=>{ if(curPage()!=="games") return clashStop(); if(!CL.ws&&!document.hidden) rapi("/clash/info").then(i=>{ CL.info=i; if(i.live&&i.live.status&&i.live.status!=="done"&&i.live.status!=="cancelled") clashConnect(i.live.gid); else paintClashHome(); }).catch(()=>{}); },30000);
+}
+const fmtLeft=ms=>{ ms=Math.max(0,ms); const s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60;
+  return d?`${d}d ${h}h ${m}m`:h?`${h}h ${m}m ${x}s`:`${m}m ${String(x).padStart(2,"0")}s`; };
+const tile=(p,cls="")=>`<div class="ctile ${cls}${p.alive===false?" ko":""}"><div class="cav">${esc(initials(p.name))}</div><div class="cnm">${esc(short(p.choirName))}</div><div class="cpn">${esc(p.name)}</div>${p.alive===false?`<span class="kost">K.O.</span>`:""}</div>`;
+function paintClashHome(){
+  const box=document.getElementById("clbody"), i=CL.info; if(!box||!i) return;
+  const now=clNow(), open=now>=i.regOpen&&now<i.regClose, full=i.registered.length>=i.max, mine=i.registered.find(r=>r.me);
+  const elig=(i.myChoirs||[]).filter(c=>!i.registered.some(r=>r.choir===c)&&!i.sittingOut.includes(c));
+  const blocked=(i.myChoirs||[]).filter(c=>i.sittingOut.includes(c));
+  let reg="";
+  if(!TOKEN) reg=`<button class="btn full" onclick="goSignIn()">Sign in to represent your choir</button>`;
+  else if(mine) reg=`<div class="notice">✅ You're representing <b>${esc(mine.choirName)}</b> on Thursday. Be in the app by 7:55pm!</div>`;
+  else if(!open&&!i.isSuper) reg=`<p class="small muted" style="margin:0">${now<i.regOpen?`Registration opens <b>Wednesday at 8pm</b> (in ${fmtLeft(i.regOpen-now)}).`:"Registration has closed for this week."}</p>`;
+  else if(full) reg=`<p class="small muted" style="margin:0">All ${i.max} places are taken this week. Be quick next Wednesday!</p>`;
+  else if(elig.length||i.isSuper) reg=`<button class="btn full" onclick="clashRegister()">🎮 Represent my choir</button>`;
+  else if(blocked.length) reg=`<p class="small muted" style="margin:0">Your choir played last week, so it sits out this week to give other choirs a turn.</p>`;
+  else reg=`<p class="small muted" style="margin:0">Join your choir's chat room to represent it.</p>`;
+  box.innerHTML=`<div class="card clnext"><div class="small muted">Next game</div><div class="clwhen">${esc(new Date(i.startAt).toLocaleString(undefined,{weekday:"long",day:"numeric",month:"short",hour:"numeric",minute:"2-digit",timeZone:"Africa/Lagos"}))} <span class="small muted" style="font-family:inherit">Nigeria time</span></div>
+    <div class="clcount" id="clcount">${fmtLeft(i.startAt-now)}</div></div>
+   <h2 class="sec">This week's line-up <span class="small muted" style="font-family:inherit">(${i.registered.length}/${i.max})</span></h2>
+   <div class="card">${i.registered.length?`<div class="cgrid">${i.registered.map(r=>`<div style="position:relative">${tile({name:r.name,choirName:r.choirName})}${r.canRemove?`<button class="crm" onclick="clashUnreg('${esc(r.choir)}')" aria-label="Remove">×</button>`:""}</div>`).join("")}</div>`:`<p class="small muted" style="margin-top:0">No choirs yet.</p>`}
+    <div style="margin-top:12px">${reg}</div></div>
+   <details class="card more"><summary><b>How Choir Games works</b></summary><p class="small muted" style="margin-bottom:0">
+    • Registration opens every <b>Wednesday at 8pm</b>. The first ${i.max} choirs to send a representative play. Choirs that played last week sit out the next week.<br>
+    • The game starts automatically on <b>Thursday at 8pm</b>. Everyone can watch live.<br>
+    • Each round has 5 questions with a <b>10-second</b> timer. Faster correct answers score more.<br>
+    • The two lowest scores in each round get a <b>K.O.</b> and the rest climb the tower: 10 → 8 → 6 → 4 → final.<br>
+    • The champion's choir earns the <b>🎮 Games Champion</b> badge and Top Contributor points (${i.points.play} for playing, ${i.points.perRound} per round won, ${i.points.win} for the title).</p></details>
+   ${i.champions.length?`<h2 class="sec">🏆 Hall of Fame</h2><div class="card">${i.champions.map((c,k)=>`<div class="hist"><div><b>${k===0?"👑 ":""}${esc(c.choir_name)}</b><div class="small muted">${esc(c.name)}</div></div><div class="y">${esc(fmtDate(c.week))}</div></div>`).join("")}</div>`:""}
+   ${i.isSuper?`<h2 class="sec">Admin</h2><div class="card">
+     <div class="hist"><div><b>🔔 Automatic notifications</b><div class="small muted">Wednesday 8pm (registration), Thursday 7:50pm (starting soon) and the champion.${i.notifyStatus&&!i.notifyStatus.ok?" ⚠️ The last one failed. Turn it off and on again.":""}</div></div><button class="btn ${i.autoNotify?"ghost ":""}sm" onclick="clashAuto(${!i.autoNotify})">${i.autoNotify?"On ✓":"Turn on"}</button></div>
+     <div class="row" style="flex-wrap:wrap;margin-top:10px"><button class="btn ghost sm" onclick="clashSendNow(this)">📣 Send registration notice now</button><button class="btn ghost sm" onclick="clashPractice(this)">▶️ Practice game now</button><button class="btn ghost sm" onclick="clashQForm()">➕ Add a question (${i.questions||0})</button></div>
+     <p class="small muted" style="margin-bottom:0">A practice game uses this week's registered players, doesn't count for the Hall of Fame and starts 20 seconds after you tap. As app admin you can register yourself to test it.</p></div>`:""}`;
+}
+function clashTick(){
+  const c=document.getElementById("clcount"); if(c&&CL.info) c.textContent=fmtLeft(CL.info.startAt-clNow());
+  const g=CL.g; if(!g) return; const left=Math.max(0,(g.endsAt||0)-clNow());
+  const t=document.getElementById("cltime"); if(t){ const s=Math.ceil(left/1000); t.textContent=g.status==="question"?s:""; const r=document.getElementById("clring"); if(r&&g.status==="question"){ r.style.strokeDashoffset=String(163*(1-left/(g.secs*1000))); r.classList.toggle("hot",s<=3); } }
+  const lc=document.getElementById("cllobby"); if(lc) lc.textContent=fmtLeft((g.startAt||0)-clNow());
+}
+function clashRegister(){
+  const i=CL.info, list=i.isSuper?[...new Set([...(i.myChoirs||[]),...D.choirs.map(c=>c.id)])]:(i.myChoirs||[]);
+  const ok=list.filter(c=>!i.registered.some(r=>r.choir===c)&&!i.sittingOut.includes(c));
+  sheet("Which choir are you representing?",ok.map(c=>[(D.byId[c]||{}).name||c,async()=>{ try{ await rapi("/clash/register",{body:{choir:c}}); alertLite("🎮 You're in! See you Thursday at 8pm."); loadClash(); }catch(e){ alertLite(e.message); } }]));
+}
+function clashUnreg(c){ sheet("Remove this choir from this week's game?",[["Yes, remove",async()=>{ try{ await rapi("/clash/unregister",{body:{choir:c}}); loadClash(); }catch(e){ alertLite(e.message); } },"danger"]]); }
+async function clashAuto(on){ try{ await rapi("/clash/autonotify",{body:{on}}); alertLite(on?"🔔 Automatic notifications are on":"Automatic notifications are off"); loadClash(); }catch(e){ alertLite(e.message); } }
+async function clashSendNow(b){ b.disabled=true; try{ await rapi("/clash/notify",{body:{}}); alertLite("📣 Sent"); }catch(e){ alertLite(e.message); } b.disabled=false; }
+async function clashPractice(b){ b.disabled=true; try{ await rapi("/clash/practice",{body:{}}); alertLite("▶️ Practice game starts in 20 seconds"); setTimeout(loadClash,800); }catch(e){ alertLite(e.message); b.disabled=false; } }
+function clashQForm(){
+  const box=openPanel("Add a game question","‹ Back");
+  box.innerHTML=`<div class="card"><form onsubmit="event.preventDefault();clashQSave(this)">
+   <label class="fl">Category<input name="cat" list="clcats" maxlength="30" value="Bible"><datalist id="clcats"><option>Music</option><option>Sol-fa</option><option>Terms</option><option>Choir</option><option>Hymns</option><option>Bible</option><option>Church</option></datalist></label>
+   <label class="fl">Question<textarea name="q" rows="3" maxlength="200" required></textarea></label>
+   <label class="fl">✅ Right answer<input name="c" maxlength="80" required></label>
+   ${[1,2,3].map(n=>`<label class="fl">❌ Wrong answer ${n}<input name="w${n}" maxlength="80" required></label>`).join("")}
+   <p class="small ferr"></p><button class="btn full">Save question</button></form></div><p class="small muted" style="text-align:center">The answers are shuffled for each game.</p>`;
+}
+async function clashQSave(f){ const el=n=>f.elements.namedItem(n), er=f.querySelector(".ferr");
+  try{ const j=await rapi("/clash/q",{body:{cat:el("cat").value,q:el("q").value,correct:el("c").value,wrong:[el("w1").value,el("w2").value,el("w3").value]}});
+    alertLite(`✅ Saved · ${j.count} questions`); ["q","c","w1","w2","w3"].forEach(n=>el(n).value=""); el("q").focus(); }catch(e){ er.textContent=e.message; } }
+
+/* ---- live game ---- */
+function clashConnect(gid){
+  if(CL.ws&&CL.gid===gid) return;
+  if(CL.ws){ const o=CL.ws; CL.ws=null; try{o.close()}catch(e){} }
+  CL.gid=gid; const url=RBASE().replace(/^http/,"ws")+"/clash/ws?gid="+encodeURIComponent(gid)+(TOKEN?"&t="+encodeURIComponent(TOKEN):"");
+  let ws; try{ ws=new WebSocket(url); }catch(e){ return paintClashHome(); }
+  CL.ws=ws; const box=document.getElementById("clbody"); if(box&&!CL.g) box.innerHTML=`<div class="loading">Joining the arena…</div>`;
+  ws.onmessage=e=>{ let m; try{ m=JSON.parse(e.data); }catch(x){ return; }
+    if(m.type==="you"){ CL.me=m.i; paintLive(); }
+    else if(m.type==="state"){ CL.off=m.now-Date.now(); const prev=CL.g; CL.prev=prev; CL.g=m.g;
+      if(!prev||!m.g||prev.qi!==m.g.qi||prev.round!==m.g.round) CL.my=null; paintLive(); } };
+  ws.onclose=()=>{ if(CL.ws!==ws) return; CL.ws=null; if(curPage()==="games"&&CL.gid===gid) setTimeout(()=>{ if(curPage()==="games"&&CL.gid===gid&&!CL.ws) clashConnect(gid); },2000); };
+}
+function clashAnswer(o){ const g=CL.g; if(!g||g.status!=="question"||CL.my!=null||!CL.ws) return; CL.my=o; try{ CL.ws.send(JSON.stringify({type:"answer",opt:o})); }catch(e){} paintLive(); }
+function towerHTML(g){
+  const top=g.rounds, rows=[];
+  for(let L=top;L>=0;L--){ const ps=g.players.filter(p=>p.level===L); if(!ps.length&&L!==top) continue;
+    const lab=L===top?"👑 CHAMPION":L===0?"ROUND 1":L===top-1?"FINAL":L===top-2?"SEMI-FINAL":"ROUND "+(L+1);
+    rows.push(`<div class="trow${L===top?" ttop":""}"><div class="tlab">${lab}</div><div class="tps">${ps.map(p=>tile(p,(p.i===CL.me?"me ":"")+(CL.prev&&CL.prev.players[p.i]&&CL.prev.players[p.i].level<p.level?"up":""))).join("")||`<span class="small muted">Who will it be?</span>`}</div></div>`); }
+  return `<div class="tower">${rows.join("")}</div>`;
+}
+function paintLive(){
+  const box=document.getElementById("clbody"), g=CL.g; if(!box) return;
+  if(!g){ box.innerHTML=`<div class="card"><p class="muted" style="margin:0">Waiting for the game…</p></div>`; return; }
+  const me=g.players[CL.me], playing=me&&me.alive, tag=g.practice?`<span class="tag low">PRACTICE</span>`:`<span class="tag">● LIVE</span>`;
+  let h="";
+  if(g.status==="cancelled") h=`<div class="card"><b>This week's game didn't start</b><p class="small muted">At least 2 representatives are needed. See you next week!</p></div>`;
+  else if(g.status==="lobby") h=`<div class="arena"><div class="ahd">${tag}<span>The arena opens in</span></div><div class="clcount" id="cllobby">${fmtLeft(g.startAt-clNow())}</div>
+     ${playing?`<div class="notice" style="margin:10px 0 0">🎮 You're playing for <b>${esc(me.choirName)}</b>. Keep this screen open!</div>`:""}</div><div class="cgrid">${g.players.map(p=>tile(p)).join("")}</div>`;
+  else if(g.status==="intro") h=`<div class="arena big"><div class="ahd">${tag}<span>${g.alive} choirs left</span></div><div class="rname">${esc(g.roundName)}</div>${g.alive===2?`<div class="vs">${tile(g.players.filter(p=>p.alive)[0])}<b>VS</b>${tile(g.players.filter(p=>p.alive)[1])}</div>`:`<p class="small" style="opacity:.8">The 2 lowest scores get a K.O.</p>`}</div>${towerHTML(g)}`;
+  else if(g.status==="question"||g.status==="reveal"){
+    const rev=g.status==="reveal", q=g.q, mine=rev&&me?me.ans:CL.my;
+    h=`<div class="arena"><div class="ahd">${tag}<span>${esc(g.roundName)} · Q${g.qi+1}/${g.perRound}</span></div>
+      <div class="qwrap"><svg class="ring" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" class="rbg"/><circle id="clring" cx="30" cy="30" r="26" class="rfg" style="stroke-dasharray:163;stroke-dashoffset:${rev?163:0}"/></svg><div class="tnum" id="cltime">${rev?(me&&me.ans===g.correct?"✅":me&&playing?"❌":"⏱"):g.secs}</div></div>
+      <div class="qcat">${esc(q.cat)}</div><div class="qtxt">${esc(q.text)}</div></div>
+     <div class="opts">${q.opts.map((o,k)=>`<button class="copt${rev&&k===g.correct?" right":""}${rev&&k===mine&&k!==g.correct?" wrong":""}${!rev&&k===mine?" picked":""}" ${playing&&!rev&&CL.my==null?`onclick="clashAnswer(${k})"`:"disabled"}><span>${"ABCD"[k]}</span>${esc(o)}</button>`).join("")}</div>
+     ${!playing?`<p class="small muted" style="text-align:center;margin:4px 0 10px">👀 You're watching${me&&!me.alive?" · you were knocked out this time":""}</p>`:CL.my!=null&&!rev?`<p class="small muted" style="text-align:center;margin:4px 0 10px">🔒 Answer locked. Waiting for the others…</p>`:""}
+     <div class="plist">${g.players.filter(p=>p.alive).sort((a,b)=>b.score-a.score).map(p=>`<div class="prow${p.i===CL.me?" me":""}"><div class="cav sm">${esc(initials(p.name))}</div><div style="flex:1;min-width:0"><b>${esc(short(p.choirName))}</b><div class="small muted">${esc(p.name)}</div></div>
+        <div class="pst">${rev?(p.ans==null?"⌛ no answer":`<b>${"ABCD"[p.ans]}</b> ${p.ans===g.correct?`✅ +${p.gain}`:"❌"}`):p.answered?"🔒":"…"}</div><div class="psc">${p.score}</div></div>`).join("")}</div>`;
+  }
+  else if(g.status==="results"){
+    const ranked=g.players.filter(p=>p.alive||g.elim.includes(p.i)).sort((a,b)=>(b.alive-a.alive)||(b.score-a.score));
+    h=`<div class="arena"><div class="ahd">${tag}<span>${esc(g.roundName)} results</span></div>${g.champion!=null?`<div class="rname">🏆 ${esc(short(g.players[g.champion].choirName))}</div>`:`<div class="rname sm">K.O.!</div>`}
+      <p class="small" style="opacity:.85;margin:0">${g.elim.map(i=>esc(g.players[i].choirName)).join(" and ")} ${g.elim.length>1?"are":"is"} out${g.champion==null?". The rest climb up!":"."}</p></div>
+     <div class="plist">${ranked.map(p=>`<div class="prow${p.alive?"":" out"}${p.i===CL.me?" me":""}"><div class="cav sm">${esc(initials(p.name))}</div><div style="flex:1;min-width:0"><b>${esc(short(p.choirName))}</b><div class="small muted">${esc(p.name)}</div></div><div class="pst">${p.alive?"⬆️ through":"💥 K.O."}</div><div class="psc">${p.score}</div></div>`).join("")}</div>${towerHTML(g)}`;
+  }
+  else if(g.status==="done"){ const w=g.players[g.champion];
+    h=`<div class="arena big champ2"><div class="ahd">${tag}<span>${g.practice?"Practice over":"Game over"}</span></div><div style="font-size:46px">🏆</div><div class="rname">${esc(w.choirName)}</div><p style="margin:4px 0 0">Represented by <b>${esc(w.name)}</b> · ${w.total} points</p>${g.practice?"":`<p class="small" style="opacity:.8">Games Champion of the week! 🎉</p>`}</div>${towerHTML(g)}
+     <p style="text-align:center"><button class="btn ghost" onclick="CL.dismissed=CL.gid;clashStop();loadClash()">Back to Choir Games</button></p>`; }
+  box.innerHTML=h; clashTick();
 }
 
 /* ============ SEARCH ============ */
@@ -1517,7 +2480,7 @@ function viewSearch(raw){
     const list=D.execs.filter(e=>!e.current&&e.role.toLowerCase()===role.toLowerCase()).filter(e=>{const c=D.byId[e.id];if(!c)return false;
       const hay=norm([c.name,c.area,c.zone,c.state,c.keywords].join(" "));return rest.every(w=>hay.includes(w));})
       .sort((a,b)=>termYear(b.term)-termYear(a.term));
-    out+=`<div class="rhead">Past ${esc(plural(role))}${rest.length?" — "+esc(rest.join(" ")):""}</div>`+(list.length?`<div class="res">${list.slice(0,60).map(e=>{const c=D.byId[e.id];return `<a class="ritem" href="#choir/${slug(c.id)}">${avatar(e.name,"","av sm")}<div><div style="font-weight:600">${esc(e.name)}</div><div class="small muted">${esc(c.name)} · ${esc(e.term||NOT_RECORDED)}</div></div></a>`}).join("")}</div>`
+    out+=`<div class="rhead">Past ${esc(plural(role))}${rest.length?" — "+esc(rest.join(" ")):""}</div>`+(list.length?`<div class="res">${list.slice(0,60).map(e=>{const c=D.byId[e.id];return `<a class="ritem" href="#choir/${slug(c.id)}">${avatar(e.name,"","av sm")}<div><div style="font-weight:600">${esc(e.name)}</div><div class="small muted">${esc(c.name)} · ${esc(e.term||"")}</div></div></a>`}).join("")}</div>`
       :`<div class="card"><p class="small muted">No past ${esc(plural(role))} recorded yet${rest.length?" for that choir":""}.</p></div>`);
   }
   // People (fellowship + executives)
@@ -1549,11 +2512,13 @@ function render(){
   const q=qEl.value.trim();
   clr.style.display=q?"block":"none";
   const h=decodeURIComponent((location.hash||"#home").slice(1));
-  const [page,...rest]=h.split("/"); const arg=rest.join("/");
-  document.querySelectorAll("nav.tabs a").forEach(a=>a.classList.toggle("on",a.dataset.t===(page==="choir"?"choirs":page==="office"?"fellowship":page==="gist"?"gists":page==="room"?"chat":page)));
-  const isHome=!q&&(page==="home"||!["fellowship","choirs","events","choir","office","music","gists","gist","chat","room"].includes(page));
+  let [page,...rest]=h.split("/"); const arg=rest.join("/"); if(page==="clash") page="games";
+  document.querySelectorAll("nav.tabs a").forEach(a=>a.classList.toggle("on",a.dataset.t===(page==="choir"?"choirs":page==="office"?"fellowship":page==="clash"?"games":page==="gist"?"gists":page==="room"?"chat":page==="reel"?"reels":page)));
+  const isHome=!q&&(page==="home"||!["fellowship","choirs","events","choir","office","music","gists","gist","chat","room","reels","reel","attendance","games"].includes(page));
   document.body.classList.toggle("music",!q&&page==="music");
   document.body.classList.toggle("room",!q&&page==="room");
+  const isReels=!q&&(page==="reels"||page==="reel");
+  document.body.classList.toggle("reels",isReels); stopReels(); if(page!=="games"||q) clashStop();
   applyTheme(!q&&page==="room");
   if(page!=="room"||q){ stopPoll(); if(REC) stopRec(false); ROOM=null; }
   closeSheet(); closePanel();
@@ -1561,10 +2526,15 @@ function render(){
   document.body.classList.toggle("show-search",page==="choirs"||!!q);
   if(q){ V.innerHTML=viewSearch(q); return; }
   if(page==="music"){V.innerHTML=viewMusic();window.scrollTo(0,document.body.scrollHeight);return;}
-  V.innerHTML = page==="fellowship"?viewFellowship(): page==="choirs"?viewChoirs(): page==="events"?viewEvents(): page==="gists"?viewGists(): page==="gist"?viewGist(arg): page==="music"?viewMusic(): page==="chat"?viewChat(): page==="room"?viewRoom(arg):
+  V.innerHTML = isReels?viewReels(): page==="attendance"?viewAttendance(arg): page==="games"?viewClash(): page==="fellowship"?viewFellowship(): page==="choirs"?viewChoirs(): page==="events"?viewEvents(): page==="gists"?viewGists(): page==="gist"?viewGist(arg): page==="music"?viewMusic(): page==="chat"?viewChat(): page==="room"?viewRoom(arg):
     page==="choir"?viewChoir(arg): page==="office"?viewOffice(arg): viewHome();
   if((page==="gists"||page==="gist")&&chatOn()) loadEventMeta();
-  if(page==="chat") loadChatHome();
+  if(page==="gists"&&!q) loadHub();
+  if(isReels) loadReels(page==="reel"?arg:"");
+  else if(page==="attendance") loadAttendance();
+  else if(page==="games") loadClash();
+  else if(page==="choir"&&reelsOn()) loadAttChoir(arg);
+  else if(page==="chat") loadChatHome();
   else if(page==="room") openRoom(arg);
   else if((page==="gists"||page==="gist")&&chatOn()&&TOKEN&&!ME){ getMe().then(()=>{ if(isAdmin()&&["gists","gist"].includes(curPage())) render(); }).catch(()=>{}); }
   else if(page==="events"&&chatOn()){ loadEventMeta(); if(TOKEN&&!ME) getMe().then(()=>{ if(ME&&ME.user.isSuper&&curPage()==="events") render(); }).catch(()=>{}); }
@@ -1578,7 +2548,7 @@ window.addEventListener("hashchange",()=>{EDITING="";if(qEl.value){qEl.value="";
 document.addEventListener("click",e=>{const a=e.target.closest("a[href^='#']");if(a&&qEl.value&&a.getAttribute("href")===location.hash){qEl.value="";render();window.scrollTo(0,0)}});
 
 {const nv=document.querySelector('nav.tabs');const setH=()=>document.documentElement.style.setProperty('--navh',nv.offsetHeight+'px');setH();try{new ResizeObserver(setH).observe(nv)}catch(e){addEventListener('resize',setH)}}
-loadAll().then(()=>{ready=true;render();loadInvites();startLive();maybeWelcome();}).catch(err=>{V.innerHTML=`<div class="card">Could not load data. Check your connection and try again.</div>`;console.error(err)});
+loadAll().then(()=>{ready=true;render();checkin();loadInvites();startLive();maybeWelcome();}).catch(err=>{V.innerHTML=`<div class="card">Could not load data. Check your connection and try again.</div>`;console.error(err)});
 if("serviceWorker" in navigator && location.protocol==="https:" && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js").then(()=>pushSync()).catch(()=>{});
 </script>
 </body>
