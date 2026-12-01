@@ -588,6 +588,35 @@ html{--d:1}html[data-dir=back]{--d:-1}
 ::view-transition-group(choirname){animation-duration:.48s;animation-timing-function:cubic-bezier(.3,1.2,.5,1)}
 ::view-transition-old(choirname),::view-transition-new(choirname){height:100%;object-fit:none;object-position:left center}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none !important}}
+
+/* ---- Library ---- */
+.lseg{display:flex;background:#f1edf8;border-radius:12px;padding:4px;margin-bottom:12px}
+.lseg button{flex:1;border:0;background:none;padding:9px 6px;border-radius:9px;font-weight:700;font-size:14px;color:var(--muted);cursor:pointer}
+.lseg button.on{background:#fff;color:var(--crimson);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.ltools .pfilter{margin-bottom:8px}
+.lbtns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.lchips{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 10px;scrollbar-width:none}
+.lchips::-webkit-scrollbar{display:none}
+.lchips .chip{white-space:nowrap;cursor:pointer;flex:none}
+.lchips .chip.on{background:var(--crimson);color:#fff;border-color:var(--crimson)}
+.lcard{padding:4px 12px}
+.lrow{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.lrow:last-child{border-bottom:0}
+.lic{font-size:24px;width:40px;height:40px;flex:none;display:flex;align-items:center;justify-content:center;background:#f7f5fb;border-radius:11px}
+.lmid{flex:1;min-width:0}
+.lt{font-weight:700;font-size:15px;line-height:1.25}
+.lsz{flex:none;white-space:nowrap}
+.ltitle{font-family:var(--serif);font-size:21px;margin:8px 0 10px;color:var(--ink);line-height:1.25}
+.lkv{display:flex;gap:10px;font-size:14px;padding:3px 0}
+.lkv span{color:var(--muted);min-width:52px}
+.lkv b{font-weight:600}
+.lmedia{display:block;width:100%;max-height:440px;background:#000;border-radius:12px;margin:10px 0;object-fit:contain}
+img.lmedia{background:#f7f5fb}
+.lyt{position:relative;padding-top:56.25%;margin:10px 0;border-radius:12px;overflow:hidden;background:#000}
+.lyt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lact{margin-top:12px}
+.lact .btn{text-decoration:none;white-space:nowrap;padding:12px 10px}
+.lpick{display:flex;gap:16px;font-size:14px;font-weight:600;margin:2px 0 10px}
 </style>
 </head>
 <body>
@@ -640,6 +669,7 @@ html{--d:1}html[data-dir=back]{--d:-1}
   <a href="#gists" data-t="gists"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12z"/><circle cx="8.5" cy="12" r=".6" fill="currentColor"/><circle cx="12.5" cy="12" r=".6" fill="currentColor"/><circle cx="16.5" cy="12" r=".6" fill="currentColor"/></svg>Gists &amp; More</a>
   <a href="#games" data-t="games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4M8 9v4"/><circle cx="15.5" cy="12.5" r=".8" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".8" fill="currentColor"/><path d="M7 6h10a4 4 0 0 1 4 4l.6 5.5a2.7 2.7 0 0 1-4.8 2L15 15H9l-1.8 2.5a2.7 2.7 0 0 1-4.8-2L3 10a4 4 0 0 1 4-4z"/></svg>Games</a>
   <a href="#reels" data-t="reels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg>Reels</a>
+  <a href="#library" data-t="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 7h7M9 11h5"/></svg>Library</a>
   <a href="#music" data-t="music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V6l9-2v10"/><circle cx="6.5" cy="17" r="2.5"/><circle cx="15.5" cy="14" r="2.5"/><path d="M19.5 2.5v3M18 4h3"/></svg>Music AI</a>
  </div>
 </nav>
@@ -661,6 +691,10 @@ const CHAT_URL = "https://bcs-chat.iniobongobot961.workers.dev";
    Keep REEL_MAX_SEC / REEL_MAX_MB the same as MAX_SEC / MAX_MB in the worker. */
 const REELS_URL = "https://bcs-reels.iniobongobot961.workers.dev";
 const REEL_MAX_SEC = 90, REEL_MAX_MB = 30;   /* MB = size after the app shrinks the video */
+/* Library (seminar papers, videos, addresses, reports, results): address of the "bcs-library" Cloudflare Worker.
+   Leave it empty ("") and the Library will say "coming soon". Keep LIB_MAX_MB the same as MAX_MB in the worker. */
+const LIB_URL = "https://bcs-library.iniobongobot961.workers.dev";
+const LIB_MAX_MB = 95;
 const GIDS = { choirs: 8, execs: 9, achievements: 2, events: 3, fellowship: 6, lists: 4, settings: 7, gists: 10 };
 
 /* Built-in copy of the data, used until the Sheet is published (and if offline with nothing saved). */
@@ -1981,6 +2015,230 @@ async function reviewReel(id,action,btn){
   }catch(e){ alertLite(e.message); btn.disabled=false; }
 }
 
+
+/* ============ LIBRARY: seminar papers, videos, addresses, reports, results ============ */
+const libOn=()=>!!LIB_URL;
+const LBASE=()=>LIB_URL.replace(/\/+$/,"");
+const LIBCATS=["Seminar Papers","Seminar Videos","Addresses","Reports","Competition Results","Circulars","Other"];
+const LIBCI={"Seminar Papers":"📄","Seminar Videos":"🎬","Addresses":"🎙️","Reports":"📋","Competition Results":"🏆","Circulars":"📢","Other":"📁"};
+let LIB={side:"archive",cat:"All",q:"",list:[],more:false,busy:false,review:0,pending:0};
+const libFile=(id,o={})=>LBASE()+"/lib/get?id="+id+(o.dl?"&dl=1":"")+(o.auth&&TOKEN?"&t="+encodeURIComponent(TOKEN):"");
+async function lapi(path,o={}){
+  const h={...(o.headers||{})}; if(TOKEN) h.Authorization="Bearer "+TOKEN;
+  let body=o.body; if(body!=null&&!(body instanceof Blob)){h["Content-Type"]="application/json";body=JSON.stringify(body);}
+  let r; try{ r=await fetch(LBASE()+path,{method:body!=null?"POST":"GET",headers:h,body}); }
+  catch(e){ throw new Error("Couldn't connect. Check your internet and try again."); }
+  const j=await r.json().catch(()=>({error:"Something went wrong. Please try again."}));
+  if(!r.ok) throw new Error(j.error||"Something went wrong. Please try again.");
+  return j;
+}
+function libXhr(path,file,onProg){ return new Promise((ok,no)=>{ const x=new XMLHttpRequest(); x.open("POST",LBASE()+path);
+  if(TOKEN) x.setRequestHeader("Authorization","Bearer "+TOKEN); x.setRequestHeader("Content-Type",file.type||"application/octet-stream");
+  x.upload.onprogress=e=>{ if(e.lengthComputable) onProg(e.loaded/e.total); };
+  x.onload=()=>{ let j={}; try{j=JSON.parse(x.responseText)}catch(e){} x.status>=200&&x.status<300?ok(j):no(new Error(j.error||"Upload failed. Please try again.")); };
+  x.onerror=()=>no(new Error("Upload failed. Check your internet and try again.")); x.send(file); }); }
+const fmtMB=b=>b>=1048576?(b/1048576).toFixed(1)+" MB":Math.max(1,Math.round(b/1024))+" KB";
+const libKind=it=>{ const t=it.ftype||"", n=(it.fname||"").toLowerCase();
+  if(!it.file) return ytId(it.link)?"youtube":"link";
+  if(t.startsWith("video/")||/\.(mp4|webm|mov|3gp)$/.test(n)) return "video";
+  if(t.startsWith("audio/")||/\.(mp3|m4a|aac|wav|ogg)$/.test(n)) return "audio";
+  if(t.startsWith("image/")) return "image";
+  if(t==="application/pdf"||n.endsWith(".pdf")) return "pdf";
+  return "doc"; };
+const LIBKI={video:"🎬",audio:"🔊",image:"🖼️",pdf:"📄",doc:"📎",youtube:"▶️",link:"🔗"};
+function ytId(u){ const m=v(u).match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([\w-]{11})/); return m?m[1]:""; }
+function libDate(d){ const x=parseDate(d); return x?x.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):v(d); }
+
+function viewLibrary(){
+  const book='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 7h7M9 11h5"/></svg>';
+  const seg=`<div class="lseg"><button class="${LIB.side==="archive"?"on":""}" onclick="libSide('archive')">📚 Archive</button><button class="${LIB.side==="store"?"on":""}" onclick="libSide('store')">🎼 Music Store</button></div>`;
+  const head=`<div class="ghead">${book}<div class="n">LIBRARY</div><div class="s">Seminar papers &amp; videos, addresses, reports and competition results</div></div>${seg}`;
+  if(LIB.side==="store") return head+`<div class="card" style="text-align:center"><div style="font-size:40px">🎼</div><h3 style="margin:6px 0">Music Store — coming soon</h3>
+    <p class="muted small" style="margin:0">Choirmasters will be able to sell their scores and new releases here. Buyers see a free preview, pay, then download.</p></div>`;
+  if(!libOn()) return head+`<div class="card"><p class="muted" style="margin:0">The Library is coming soon.</p></div>`;
+  const chips=["All",...LIBCATS].map(c=>`<button class="chip${LIB.cat===c?" on":""}" onclick="libCat('${esc(c)}')">${c==="All"?"All":LIBCI[c]+" "+esc(c)}</button>`).join("");
+  return head+`<div class="ltools"><input class="pfilter" id="libq" type="search" placeholder="Search title, speaker, event, year…" value="${esc(LIB.q)}" oninput="libSearch(this.value)" enterkeyhint="search">
+    <div class="lbtns" id="lbtns">${libBtns()}</div></div>
+   <div class="lchips">${chips}</div>
+   <div id="libl"><div class="loading">Loading…</div></div>`;
+}
+function libBtns(){
+  return `<button class="btn sm" onclick="libUpload()">＋ Upload</button>${TOKEN?`<button class="btn ghost sm" onclick="libMine()">My uploads${LIB.pending?` <span class="nb">${LIB.pending}</span>`:""}</button>`:""}${LIB.review?`<button class="btn ghost sm" onclick="libReview()">📝 Review <span class="nb">${LIB.review}</span></button>`:""}`;
+}
+function libSide(s){ LIB.side=s; render(); }
+function libCat(c){ LIB.cat=c; document.querySelectorAll(".lchips .chip").forEach(b=>b.classList.toggle("on",b.textContent.endsWith(c)||(c==="All"&&b.textContent==="All"))); loadLib(); }
+let libT; function libSearch(q){ LIB.q=q; clearTimeout(libT); libT=setTimeout(loadLib,300); }
+function libRow(it){
+  const k=libKind(it), meta=[it.by,it.event,it.date?libDate(it.date):""].filter(Boolean).map(esc).join(" · ");
+  return `<a class="lrow" href="#doc/${it.id}"><span class="lic">${LIBKI[k]}</span><div class="lmid"><div class="lt">${esc(it.title)}</div>
+    <div class="small muted">${LIBCI[it.cat]||""} ${esc(it.cat)}${meta?" · "+meta:""}</div>
+    ${it.status&&it.status!=="live"?`<span class="invb" style="margin:4px 0 0">⏳ Waiting for approval</span>`:""}</div>
+    <span class="small muted lsz">${it.file?fmtMB(it.fsize):k==="youtube"?"YouTube":"Link"}</span></a>`;
+}
+async function loadLib(){
+  const box=document.getElementById("libl"); if(!box||!libOn()) return;
+  LIB.busy=true;
+  try{
+    if(TOKEN&&!ME) await getMe().catch(()=>{});
+    const j=await lapi("/lib?cat="+encodeURIComponent(LIB.cat==="All"?"":LIB.cat)+"&q="+encodeURIComponent(LIB.q.trim()));
+    if(!document.getElementById("libl")) return;
+    LIB.list=j.items||[]; LIB.more=!!j.more; LIB.review=j.review||0; LIB.pending=j.pending||0; LIB.busy=false;
+    const b=document.getElementById("lbtns"); if(b) b.innerHTML=libBtns();
+    box.innerHTML=LIB.list.length?`<div class="card lcard">${LIB.list.map(libRow).join("")}</div>${LIB.more?`<button class="btn ghost full" id="lmore" onclick="moreLib()">Show more</button>`:""}`
+      :`<div class="card" style="text-align:center"><div style="font-size:36px">📚</div><p class="muted">${LIB.q||LIB.cat!=="All"?"Nothing found. Try another word or category.":"Nothing in the Library yet."}</p>${LIB.q||LIB.cat!=="All"?"":`<button class="btn" onclick="libUpload()">＋ Upload the first one</button>`}</div>`;
+  }catch(e){ LIB.busy=false; box.innerHTML=errCard(e.message); }
+}
+async function moreLib(){
+  if(LIB.busy||!LIB.more||!LIB.list.length) return; LIB.busy=true; const btn=document.getElementById("lmore"); if(btn) btn.textContent="Loading…";
+  try{ const j=await lapi("/lib?cat="+encodeURIComponent(LIB.cat==="All"?"":LIB.cat)+"&q="+encodeURIComponent(LIB.q.trim())+"&before="+LIB.list[LIB.list.length-1].id);
+    LIB.list.push(...(j.items||[])); LIB.more=!!j.more; const c=document.querySelector("#libl .lcard"); if(c) c.insertAdjacentHTML("beforeend",(j.items||[]).map(libRow).join(""));
+    if(btn){ if(LIB.more) btn.textContent="Show more"; else btn.remove(); }
+  }catch(e){ alertLite(e.message); if(btn) btn.textContent="Show more"; }
+  LIB.busy=false;
+}
+
+/* ---------- one item ---------- */
+function viewDoc(id){ return `<a class="back" href="#library">‹ Library</a><div id="libd"><div class="loading">Loading…</div></div>`; }
+async function loadDoc(id){
+  const box=document.getElementById("libd"); if(!box) return;
+  try{
+    if(TOKEN&&!ME) await getMe().catch(()=>{});
+    const {item:it,admin}=await lapi("/lib/item?id="+encodeURIComponent(id));
+    if(!document.getElementById("libd")) return;
+    const k=libKind(it), auth=it.status!=="live", src=it.file?libFile(it.id,{auth}):"";
+    let media="";
+    if(k==="video") media=`<video class="lmedia" controls playsinline preload="metadata" src="${esc(src)}"></video>`;
+    else if(k==="audio") media=`<audio controls preload="metadata" src="${esc(src)}" style="width:100%;margin:6px 0"></audio>`;
+    else if(k==="image") media=`<img class="lmedia" src="${esc(src)}" alt="">`;
+    else if(k==="youtube") media=`<div class="lyt"><iframe src="https://www.youtube-nocookie.com/embed/${ytId(it.link)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>`;
+    const c=it.choir&&D.byId[it.choir];
+    const row=(l,x)=>x?`<div class="lkv"><span>${l}</span><b>${x}</b></div>`:"";
+    box.innerHTML=`<div class="card">
+      <span class="gcat">${LIBCI[it.cat]||""} ${esc(it.cat)}</span>${it.status!=="live"?` <span class="invb">⏳ Waiting for approval</span>`:""}
+      <h2 class="ltitle">${esc(it.title)}</h2>
+      ${row("By",esc(it.by))}${row("Event",esc(it.event))}${row("Date",esc(it.date?libDate(it.date):""))}
+      ${row("Choir",c?`<a href="#choir/${slug(c.id)}">${esc(c.name)}</a>`:esc(it.choirName))}
+      ${it.file?row("File",esc(it.fname)+" · "+fmtMB(it.fsize)):""}
+      ${it.descr?`<p class="pre" style="margin:10px 0 4px">${esc(it.descr)}</p>`:""}
+      ${media}
+      <div class="row lact">
+        ${it.file?`<a class="btn" style="flex:1" href="${esc(src)}" target="_blank" rel="noopener">${k==="pdf"||k==="doc"?"📖 Open":"↗️ Open"}</a><a class="btn ghost" style="flex:1" href="${esc(libFile(it.id,{dl:1,auth}))}" download>⬇️ Download</a>`
+          :`<a class="btn" style="flex:1" href="${esc(it.link)}" target="_blank" rel="noopener">${k==="youtube"?"▶️ Watch on YouTube":"🔗 Open link"}</a>`}
+        <button class="btn ghost" onclick="libShare(${it.id})" aria-label="Share">↗️</button></div>
+      ${admin?`<div class="row" style="margin-top:10px"><button class="btn ghost sm" style="flex:1" onclick="libEdit(${it.id})">✏️ Edit</button><button class="btn ghost sm" style="flex:1;color:#b00020;border-color:#b00020" onclick="libDel(${it.id})">🗑 Delete</button></div>`:""}
+      <p class="small muted" style="margin:10px 0 0">${it.file&&it.downloads?`Opened ${it.downloads.toLocaleString()} time${it.downloads===1?"":"s"}`:""}${admin&&it.upName?` · Uploaded by ${esc(it.upName)}`:""}</p></div>`;
+    LIB.cur=it;
+  }catch(e){ box.innerHTML=errCard(e.message); }
+}
+function libShare(id){
+  const it=LIB.cur||{}, url=location.href.split("#")[0]+"#doc/"+id, text="📚 "+(it.title||"Library")+(it.by?" — "+it.by:"");
+  if(navigator.share) navigator.share({title:it.title||"Library",text,url}).catch(()=>{});
+  else if(navigator.clipboard) navigator.clipboard.writeText(text+"\n"+url).then(()=>alertLite("Link copied"));
+}
+async function libDel(id){
+  sheet("Delete this from the Library? This can't be undone.",[["🗑 Delete",async()=>{ try{ await lapi("/lib/delete",{body:{id}}); alertLite("Deleted"); location.hash="#library"; }catch(e){ alertLite(e.message); } },"danger"]]);
+}
+
+/* ---------- upload / edit form ---------- */
+function libForm(it){
+  const val=k=>it?esc(it[k]||""):"";
+  const mine=ME?(ME.rooms||[]).filter(r=>inRoomS(r.status)).map(r=>r.choir_id):[];
+  const opt=c=>`<option value="${esc(c.id)}"${it&&it.choir===c.id?" selected":""}>${esc(c.name)}</option>`;
+  const others=D.choirs.filter(c=>!mine.includes(c.id));
+  return `<div class="card"><form class="lform" onsubmit="event.preventDefault();${it?`libSave(this,${it.id})`:"libSend(this)"}">
+   <label class="fl">Category<select name="cat" class="pfilter" required>${it?"":`<option value="">— Choose —</option>`}${LIBCATS.map(c=>`<option${it&&it.cat===c?" selected":""}>${esc(c)}</option>`).join("")}</select></label>
+   <label class="fl">Title<input class="pfilter" name="title" maxlength="150" required placeholder="e.g. The Role of the Chorister in Worship" value="${val("title")}"></label>
+   <label class="fl">Speaker / author / presented by (optional)<input class="pfilter" name="by" maxlength="100" placeholder="e.g. HG Isaac Loveday" value="${val("by")}"></label>
+   <label class="fl">Event (optional)<input class="pfilter" name="event" maxlength="120" placeholder="e.g. 2026 CNCF Annual Seminar" value="${val("event")}"></label>
+   <label class="fl">Date (optional)<input class="pfilter" name="date" type="date" value="${val("date")}"></label>
+   <label class="fl">Choir (optional)<select name="choir" class="pfilter"><option value="">— Not about one choir —</option>
+    ${mine.length?`<optgroup label="My choir">${mine.map(id=>D.byId[id]).filter(Boolean).map(opt).join("")}</optgroup>`:""}
+    ${others.length?`<optgroup label="All choirs">${others.map(opt).join("")}</optgroup>`:""}</select></label>
+   <label class="fl">Short note (optional)<textarea class="pfilter" name="descr" rows="3" maxlength="2000" placeholder="What is it about?">${val("descr")}</textarea></label>
+   ${it?(it.file?"":`<label class="fl">Link<input class="pfilter" name="link" maxlength="500" value="${val("link")}" required></label>`)
+   :`<div class="lpick"><label><input type="radio" name="how" value="file" checked onchange="libHow(this.form)"> 📎 Upload a file</label><label><input type="radio" name="how" value="link" onchange="libHow(this.form)"> 🔗 Paste a link</label></div>
+   <label class="fl lhf">File (PDF, Word, PowerPoint, pictures, audio or video · up to ${LIB_MAX_MB} MB)<input name="file" type="file" class="pfilter" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,image/*,audio/*,video/*"></label>
+   <label class="fl lhl" hidden>Link (YouTube, Google Drive, etc.)<input class="pfilter" name="link" maxlength="500" placeholder="https://youtu.be/…"></label>
+   <p class="small muted lhl" hidden style="margin-top:-4px">Long seminar videos: upload them to YouTube, then paste the link here.</p>`}
+   ${!it&&isAdmin()?`<label class="lpick" style="display:block"><input type="checkbox" name="notify" checked> 🔔 Notify everyone</label>`:""}
+   <div class="rprog" hidden><div></div></div><p class="small muted rpct" style="margin:0"></p>
+   <p class="small ferr"></p>
+   <button class="btn full">${it?"Save changes":"Upload"}</button></form></div>
+   ${it?"":`<p class="small muted" style="text-align:center">${isAdmin()?"Your uploads go live straight away.":"The app admin checks every upload before it shows for everyone."}</p>`}`;
+}
+function libHow(f){ const link=f.elements.namedItem("how").value==="link";
+  f.querySelectorAll(".lhf").forEach(e=>e.hidden=link); f.querySelectorAll(".lhl").forEach(e=>e.hidden=!link); }
+async function libUpload(){
+  if(!TOKEN) return sheet("Sign in to upload to the Library.",[["Sign in or register",goSignIn]]);
+  const box=openPanel("Upload to the Library","‹ Back to Library");
+  try{ await getMe(); }catch(e){}
+  if(!ME){ box.innerHTML=`<div class="card"><p>Please sign in again to upload.</p><button class="btn" onclick="closePanel();goSignIn()">Sign in</button></div>`; return; }
+  box.innerHTML=libForm(null);
+}
+function libFields(f){ const el=n=>f.elements.namedItem(n), ch=el("choir").value;
+  return {cat:el("cat").value,title:el("title").value.trim(),by:el("by").value.trim(),event:el("event").value.trim(),date:el("date").value,
+    choir:ch,choirName:ch&&D.byId[ch]?D.byId[ch].name:"",descr:el("descr").value.trim()}; }
+async function libSend(f){
+  const el=n=>f.elements.namedItem(n), b=f.querySelector("button.btn"), er=f.querySelector(".ferr"); er.textContent="";
+  const useLink=el("how").value==="link", file=!useLink&&el("file").files&&el("file").files[0], link=useLink?el("link").value.trim():"";
+  if(!useLink&&!file) return er.textContent="Please choose a file.";
+  if(useLink&&!link) return er.textContent="Please paste the link.";
+  if(file&&file.size>LIB_MAX_MB*1048576) return er.textContent=`That file is ${(file.size/1048576).toFixed(0)} MB. The limit is ${LIB_MAX_MB} MB. For long videos, upload to YouTube and paste the link instead.`;
+  const notify=!!(el("notify")&&el("notify").checked);
+  b.disabled=true; b.textContent="Saving…";
+  try{
+    const j=await lapi("/lib/new",{body:{...libFields(f),link,hasFile:!!file,notify}});
+    let st=j.status;
+    if(file){ const bar=f.querySelector(".rprog"), pct=f.querySelector(".rpct"); bar.hidden=false; b.textContent="Uploading…";
+      const r=await libXhr(`/lib/file?id=${j.id}&name=${encodeURIComponent(file.name)}${notify?"&notify=1":""}`,file,p=>{ bar.firstElementChild.style.width=Math.round(p*100)+"%";
+        pct.textContent=p<1?`Uploading ${fmtMB(file.size)}… ${Math.round(p*100)}%  (please keep the app open)`:"Finishing…"; });
+      st=r.status; }
+    closePanel(); alertLite(st==="live"?"✅ Added to the Library":"⏳ Sent! It will show once the app admin approves it.");
+    if(st==="live") location.hash="#doc/"+j.id; else loadLib();
+  }catch(e){ er.textContent=e.message; b.disabled=false; b.textContent="Upload"; }
+}
+async function libEdit(id){
+  const it=LIB.cur; if(!it||it.id!==id) return;
+  const box=openPanel("Edit details","‹ Back"); box.innerHTML=libForm(it);
+}
+async function libSave(f,id){
+  const b=f.querySelector("button.btn"), er=f.querySelector(".ferr"), lk=f.elements.namedItem("link"); b.disabled=true; er.textContent="";
+  try{ await lapi("/lib/edit",{body:{id,...libFields(f),...(lk?{link:lk.value.trim()}:{})}}); closePanel(); alertLite("Saved"); loadDoc(id); }
+  catch(e){ er.textContent=e.message; b.disabled=false; }
+}
+
+/* ---------- my uploads & app-admin review ---------- */
+async function libMine(){
+  const box=openPanel("My uploads","‹ Back to Library");
+  try{ const j=await lapi("/lib/mine"); const L=j.items||[];
+    box.innerHTML=L.length?`<div class="card lcard">${L.map(libRow).join("")}</div>`:`<div class="card"><p class="muted" style="margin:0">You haven't uploaded anything yet.</p></div>`;
+    box.querySelectorAll("a.lrow").forEach(a=>a.addEventListener("click",()=>closePanel()));
+  }catch(e){ box.innerHTML=errCard(e.message); }
+}
+async function libReview(){
+  const box=openPanel("Review uploads","‹ Back to Library");
+  try{ const j=await lapi("/lib/review"); const L=j.items||[];
+    box.innerHTML=L.length?L.map(it=>{ const k=libKind(it), src=it.file?libFile(it.id,{auth:1}):it.link;
+      return `<div class="card" id="lv${it.id}"><span class="gcat">${LIBCI[it.cat]||""} ${esc(it.cat)}</span>
+       <div style="font-weight:700;margin:6px 0 2px">${esc(it.title)}</div>
+       <div class="small muted">${[it.by,it.event,it.date?libDate(it.date):"",it.choirName].filter(Boolean).map(esc).join(" · ")}</div>
+       <div class="small muted">Sent by <b>${esc(it.upName||"")}</b> · ${esc(dayLabel(it.created))}${it.file?" · "+esc(it.fname)+" · "+fmtMB(it.fsize):""}</div>
+       ${it.descr?`<p class="small pre">${esc(it.descr)}</p>`:""}
+       ${k==="video"?`<video controls playsinline preload="metadata" src="${esc(src)}" class="lmedia"></video>`:k==="image"?`<img class="lmedia" src="${esc(src)}" alt="">`:k==="audio"?`<audio controls preload="metadata" src="${esc(src)}" style="width:100%"></audio>`:""}
+       <a class="link" href="${esc(src)}" target="_blank" rel="noopener">${it.file?"Open the file ›":"Open the link ›"}</a>
+       <label class="small" style="display:block;margin:8px 0"><input type="checkbox" id="ln${it.id}" checked> 🔔 Notify everyone when approved</label>
+       <div class="row"><button class="btn sm" onclick="libDecide(${it.id},'approve',this)">✅ Approve</button><button class="btn ghost sm" onclick="libDecide(${it.id},'decline',this)">Decline</button></div></div>`; }).join("")
+      :`<div class="card"><p class="muted" style="margin:0">Nothing to review. 🙏</p></div>`;
+  }catch(e){ box.innerHTML=errCard(e.message); }
+}
+async function libDecide(id,action,btn){
+  btn.disabled=true; const n=document.getElementById("ln"+id);
+  try{ await lapi("/lib/review",{body:{id,action,notify:!!(n&&n.checked)}}); const c=document.getElementById("lv"+id); if(c) c.remove();
+    LIB.review=Math.max(0,LIB.review-1); const b=document.getElementById("lbtns"); if(b) b.innerHTML=libBtns();
+    alertLite(action==="approve"?"✅ Approved. It's now in the Library.":"Declined"); if(action==="approve") loadLib();
+  }catch(e){ alertLite(e.message); btn.disabled=false; }
+}
+
 /* ============ CHOIR ATTENDANCE ============ */
 const ATTEV={md:["🌅","Morning Devotion"],wp:["🕯️","Watch & Pray"],ds:["⛪","Sunday Divine Service"],combined:["🤝","Combined activity"]};
 const PASS_PCT=70;
@@ -2656,8 +2914,8 @@ function renderCore(){
   clr.style.display=q?"block":"none";
   const h=decodeURIComponent((location.hash||"#home").slice(1));
   let [page,...rest]=h.split("/"); const arg=rest.join("/"); if(page==="clash") page="games";
-  document.querySelectorAll("nav.tabs a").forEach(a=>a.classList.toggle("on",a.dataset.t===(page==="choir"?"choirs":page==="office"?"fellowship":page==="clash"?"games":page==="gist"?"gists":page==="room"?"chat":page==="reel"?"reels":page)));
-  const isHome=!q&&(page==="home"||!["fellowship","choirs","events","choir","office","music","gists","gist","chat","room","reels","reel","attendance","games"].includes(page));
+  document.querySelectorAll("nav.tabs a").forEach(a=>a.classList.toggle("on",a.dataset.t===(page==="choir"?"choirs":page==="office"?"fellowship":page==="clash"?"games":page==="gist"?"gists":page==="room"?"chat":page==="reel"?"reels":page==="doc"?"library":page)));
+  const isHome=!q&&(page==="home"||!["fellowship","choirs","events","choir","office","music","gists","gist","chat","room","reels","reel","attendance","games","library","doc"].includes(page));
   document.body.classList.toggle("music",!q&&page==="music");
   document.body.classList.toggle("room",!q&&page==="room");
   const isReels=!q&&(page==="reels"||page==="reel");
@@ -2670,11 +2928,13 @@ function renderCore(){
   document.body.classList.toggle("show-search",page==="choirs"||!!q);
   if(q){ V.innerHTML=viewSearch(q); return; }
   if(page==="music"){V.innerHTML=viewMusic();window.scrollTo(0,document.body.scrollHeight);return;}
-  V.innerHTML = isReels?viewReels(): page==="attendance"?viewAttendance(arg): page==="games"?viewClash(): page==="fellowship"?viewFellowship(): page==="choirs"?viewChoirs(): page==="events"?viewEvents(): page==="gists"?viewGists(): page==="gist"?viewGist(arg): page==="music"?viewMusic(): page==="chat"?viewChat(): page==="room"?viewRoom(arg):
+  V.innerHTML = isReels?viewReels(): page==="attendance"?viewAttendance(arg): page==="games"?viewClash(): page==="fellowship"?viewFellowship(): page==="choirs"?viewChoirs(): page==="events"?viewEvents(): page==="gists"?viewGists(): page==="gist"?viewGist(arg): page==="library"?viewLibrary(): page==="doc"?viewDoc(arg): page==="music"?viewMusic(): page==="chat"?viewChat(): page==="room"?viewRoom(arg):
     page==="choir"?viewChoir(arg): page==="office"?viewOffice(arg): viewHome();
   if((page==="gists"||page==="gist")&&chatOn()) loadEventMeta();
   if(page==="gists"&&!q){ loadHub(); loadSubInfo(); }
   if(isReels) loadReels(page==="reel"?arg:"");
+  else if(page==="library"){ if(LIB.side==="archive") loadLib(); }
+  else if(page==="doc") loadDoc(arg);
   else if(page==="attendance") loadAttendance();
   else if(page==="games") loadClash();
   else if(page==="choir"&&reelsOn()) loadAttChoir(arg);
@@ -2703,7 +2963,7 @@ clr.addEventListener("click",()=>{qEl.value="";render();qEl.focus()});
 window.addEventListener("hashchange",()=>{EDITING="";if(qEl.value){qEl.value="";}glide(()=>{render();window.scrollTo(0,0)})});
 
 /* ---- native-feeling page glide: pages slide forward/back, the tab bubble travels, a choir's name flies into its page ---- */
-const PARENT={choir:"choirs",office:"fellowship",gist:"gists",room:"chat",reel:"reels"};
+const PARENT={choir:"choirs",office:"fellowship",gist:"gists",room:"chat",reel:"reels",doc:"library"};
 let VTPREV=curHash();
 function curHash(){ return decodeURIComponent((location.hash||"#home").slice(1)); }
 function glide(update){
