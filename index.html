@@ -565,6 +565,52 @@ body.enter #view>*:nth-child(5){animation-delay:.16s}body.enter #view>*:nth-chil
 @keyframes breathe{from{transform:scale(1)}to{transform:scale(1.04)}}
 .badge{animation:enter .4s var(--ease) both}
 header.top{transition:box-shadow .3s}
+/* ---- Home feed ---- */
+body.home header.top{display:none}
+body.home .splash{position:relative;inset:auto;min-height:74vh;min-height:74svh;padding:calc(env(safe-area-inset-top) + 28px) 0 64px}
+body.home .splash img{max-height:46vh}
+.scrollhint{position:absolute;z-index:3;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;font:500 13px var(--sans);padding:8px 14px;border-radius:999px;cursor:pointer;backdrop-filter:blur(6px);animation:hint 2.4s var(--ease) infinite}
+@keyframes hint{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-5px)}}
+.feedwrap{position:relative;z-index:2;max-width:620px;margin:-26px auto 0;padding:0 12px calc(var(--navh,120px) + 20px);background:var(--bg);border-radius:22px 22px 0 0}
+.feedwrap::before{content:"";display:block;width:40px;height:4px;border-radius:4px;background:#d6d0dc;margin:0 auto;position:relative;top:10px}
+.fcomp{display:flex;align-items:center;gap:10px;width:100%;margin:26px 0 12px;padding:10px 14px 10px 10px;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow);color:var(--muted);cursor:pointer;text-align:left;font:inherit}
+.fcomp .fph{flex:1;font-size:15px}.fcomp svg{color:var(--crimson)}
+.fav{width:36px;height:36px;border-radius:50%;background:var(--crimson);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.stories{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none;margin:0 -12px;padding-left:14px;padding-right:14px}.stories::-webkit-scrollbar{display:none}.stories:empty{display:none}
+.story{flex:none;width:70px;display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;font:inherit}
+.story small{font-size:11.5px;max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+.sring{width:64px;height:64px;border-radius:50%;padding:2.5px;background:conic-gradient(from 200deg,#c79a2f,#6d2438,#40296b,#c79a2f);display:block;transition:transform .25s var(--spring)}
+.story:active .sring{transform:scale(.93)}
+.sin{display:flex;width:100%;height:100%;border-radius:50%;border:2.5px solid var(--bg);background:#40296b center/cover;color:#fff;font-weight:700;align-items:center;justify-content:center;box-sizing:border-box}
+.story.add .sring{background:#d6d0dc}.story.add .sin{background:#fff;color:var(--crimson);font-size:26px;font-weight:400}
+.post{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);margin:0 0 14px;padding:14px 14px 12px;overflow:hidden}
+.fchunk .post{animation:enter .5s var(--ease) both}.fchunk .post:nth-child(2){animation-delay:.06s}.fchunk .post:nth-child(3){animation-delay:.12s}.fchunk .post:nth-child(n+4){animation-delay:.18s}
+.fhd{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.pav{width:40px;height:40px;border-radius:50%;background:var(--crimson);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none}
+.fwho{display:flex;flex-direction:column;min-width:0}.fwho a,.fwho b{font-weight:650;color:var(--ink);text-decoration:none;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fwho span{font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pbody{display:block;color:inherit;text-decoration:none}.ptext{margin:0 0 8px;font-size:15.5px;line-height:1.55;white-space:pre-line}.pmore{font-weight:600;color:var(--muted);font-size:14px}
+.pmedia{display:block;margin:10px -14px 0}.pmedia img{display:block;width:100%;max-height:520px;object-fit:cover}
+.preel{position:relative;display:block;margin:6px -14px 0;aspect-ratio:4/5;max-height:560px;background:#2a1a49 center/cover;color:#fff}
+.pplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.42);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;transition:transform .25s var(--spring)}
+.preel:active .pplay{transform:translate(-50%,-50%) scale(.9)}
+.pdur{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.55);font-size:12px;padding:2px 7px;border-radius:6px}
+.pfoot{display:flex;justify-content:space-between;align-items:center;padding-top:10px;font-size:14px;color:var(--muted)}.pfoot a{font-weight:600;color:var(--crimson);text-decoration:none}
+.post .pin{margin:0;padding:0;border:0;box-shadow:none;background:none}
+.post .att.pin .aname{display:none}
+.pslot:empty{display:none}.pslot>.card:first-child{margin-top:0}
+.post.pgame{background:linear-gradient(180deg,#fff,#fbf4f5)}
+.post.skel{pointer-events:none}
+.sk{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,#eee9f1 0%,#f7f4f9 50%,#eee9f1 100%);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+.pav.sk{height:40px}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+.feedend{padding:6px 0}
+.caught{text-align:center;padding:18px 0 8px;color:var(--muted)}.caught span{display:inline-flex;width:44px;height:44px;border-radius:50%;background:#e1efe9;color:#2d6a5a;align-items:center;justify-content:center;margin-bottom:8px}
+.caught b{display:block;color:var(--ink)}.caught small{font-size:13px}
+.ptr{height:0;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;background:#16040a;transition:height .25s var(--ease)}
+.ptr span{width:26px;height:26px;margin-bottom:14px;border-radius:50%;border:2.5px solid rgba(255,255,255,.25);border-top-color:#fff;opacity:.6;transform:rotate(0)}
+.ptr.ready span{opacity:1;border-top-color:#e8c463}.ptr.spin span{animation:spin .8s linear infinite;opacity:1}
+@keyframes spin{to{transform:rotate(360deg)}}
 /* page glide (View Transitions) */
 header.top{view-transition-name:topbar}
 /* purple bottom bar */
@@ -831,9 +877,89 @@ function subLines(t){
 }
 function viewHome(){
   const s=D.settings, u=esc(imgUrl(s.heroImg));
-  return `<div class="splash"><div class="bg" style="background-image:url('${u}')"></div>
-    <img src="${u}" alt="${esc(s.heroCap)}">${s.heroCap?`<div class="scap">${esc(s.heroCap)}</div>`:""}${s.heroSub?`<div class="ssub">${subLines(s.heroSub)}</div>`:""}${vpillHTML()}</div>`;
+  return `<div id="ptr" class="ptr"><span></span></div><div class="splash"><div class="bg" style="background-image:url('${u}')"></div>
+    <img src="${u}" alt="${esc(s.heroCap)}">${s.heroCap?`<div class="scap">${esc(s.heroCap)}</div>`:""}${s.heroSub?`<div class="ssub">${subLines(s.heroSub)}</div>`:""}${vpillHTML()}
+    <button class="scrollhint" onclick="document.getElementById('feedtop').scrollIntoView({behavior:'smooth'})"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>Scroll up for the latest</button></div>
+  <div class="feedwrap" id="feedtop">
+    ${reelsOn()?(TOKEN?`<button class="fcomp" onclick="location.hash='#gists';setTimeout(()=>{try{subForm()}catch(e){}},400)"><span class="fav">${esc(((ME&&ME.user&&ME.user.name)||"Me").trim()[0]||"M")}</span><span class="fph">Share something with the choirs…</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg></button>`
+      :`<button class="fcomp" onclick="goSignIn()"><span class="fav">+</span><span class="fph">Sign in to post, react and comment</span></button>`):""}
+    <div class="stories" id="stories"></div>
+    <div id="feed">${skelPost()}${skelPost()}${skelPost()}</div>
+    <div id="feedmore" class="feedend"></div>
+  </div>`;
 }
+/* ===================== HOME FEED (social-style, newest first) ===================== */
+const skelPost=()=>`<div class="post skel"><div class="fhd"><span class="pav sk"></span><span style="flex:1"><i class="sk" style="width:46%"></i><i class="sk" style="width:28%;margin-top:7px"></i></span></div><i class="sk" style="width:92%;margin:14px 0 8px"></i><i class="sk" style="width:74%"></i><div class="sk" style="height:180px;margin-top:14px;border-radius:12px"></div></div>`;
+let FEED={items:[],shown:0,io:null,busy:false,t:0};
+function fAgo(t){ if(!t) return ""; const s=(Date.now()-t)/1000; if(s<60) return "Just now"; if(s<3600) return Math.floor(s/60)+"m"; if(s<86400) return Math.floor(s/3600)+"h"; return dayLabel(t); }
+function fInit(n){ const w=String(n||"?").replace(/[^\p{L}\p{N} ]/gu,"").trim().split(/\s+/); return ((w[0]||"?")[0]+((w[1]||"")[0]||"")).toUpperCase(); }
+function fHead(av,title,sub,href){ return `<div class="fhd">${av}<div class="fwho">${href?`<a href="${href}">${title}</a>`:`<b>${title}</b>`}<span>${sub}</span></div></div>`; }
+const fAv=(txt,st)=>`<span class="pav" style="${st||""}">${txt}</span>`;
+const GCOL=["#40296b","#6d2438","#1f4f99","#256b4f","#94621c","#1d6f80"];
+const gCol=c=>{ let h=0; for(const ch of String(c)) h=(h*31+ch.charCodeAt(0))>>>0; return GCOL[h%GCOL.length]; };
+function fGist(g){
+  const ex=g.body.length>280?g.body.slice(0,280).replace(/\s+\S*$/,"")+"…":g.body;
+  return `<article class="post">${fHead(fAv(fInit(g.cat),`background:${gCol(g.cat)}`),"Gists &amp; More",`${esc(g.cat)} · ${esc(fAgo(g.t)||gDate(g))}${g.by?" · By "+esc(g.by):""}`,`#gist/${slug(g.id)}`)}
+   <a class="pbody" href="#gist/${slug(g.id)}"><p class="ptext">${esc(ex)}</p>${g.body.length>280?`<span class="pmore">See more</span>`:""}</a>
+   ${g.photo?`<a href="#gist/${slug(g.id)}" class="pmedia"><img src="${esc(imgUrl(g.photo))}" alt="" loading="lazy" onerror="this.parentNode.remove()"></a>`:""}${gistRx(g)}</article>`;
+}
+function fAtt(a){
+  const c=D.byId[a.choir], dv=c&&c.division?divCol(c.division):["#2d6a5a","#e1efe9"];
+  return `<article class="post">${fHead(fAv(fInit(a.choirName),`background:${dv[0]}`),esc(a.choirName),`Attendance · ${esc(evLabel(a))} · ${esc(fAgo(a.created)||fmtDate(a.day))}`,`#choir/${slug(a.choir)}`)}
+   ${attCard(a).replace('<div class="card att">','<div class="att pin">')}</article>`;
+}
+function fReel(r){
+  const th=r.thumb?reelThumb(r.id):"";
+  return `<article class="post">${fHead(fAv(fInit(r.name)),esc(r.name),`shared a reel${r.choirName?" · "+esc(r.choirName):""} · ${esc(fAgo(r.created))}`)}
+   ${r.caption?`<p class="ptext">${esc(r.caption)}</p>`:""}
+   <a class="preel" href="#reel/${r.id}"${th?` style="background-image:url('${esc(th)}')"`:""} aria-label="Watch reel"><span class="pplay"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>${r.dur?`<span class="pdur">${esc(fmtDur(r.dur))}</span>`:""}</a>
+   <div class="pfoot"><span>${r.liked?"❤️":"🤍"} ${r.likes||0}</span><a href="#reel/${r.id}">Watch</a></div></article>`;
+}
+function fEvent(e){
+  return `<article class="post">${fHead(fAv('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',"background:#94621c"),"Upcoming event","Don't miss it",`#events`)}
+   <div class="evw pin">${evHTML(e)}${socHTML(e)}</div></article>`;
+}
+function fGames(){
+  const d=new Date(), wd=d.getDay(); if(wd<1||wd>4) return "";
+  return `<article class="post pgame">${fHead(fAv('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><rect x="2" y="6" width="20" height="12" rx="6"/></svg>',"background:#6d2438"),"Choir Games",wd===4?"Tonight at 8pm (Nigeria time)":"This Thursday at 8pm (Nigeria time)")}
+   <p class="ptext">${wd===4?"The live game starts tonight. The first 10 choirs to register take part.":"Registration is open. The first 10 choirs to register take part, and every round earns Top Contributor points."}</p>
+   <a class="btn full" href="#games">${wd===4?"Join the game":"Register your choir"}</a></article>`;
+}
+async function loadFeed(refresh){
+  const feed=document.getElementById("feed"); if(!feed||FEED.busy) return; FEED.busy=true;
+  const safe=p=>p.then(x=>x,()=>null), on=reelsOn();
+  const [rl,at]=await Promise.all([on?safe(rapi("/reels")):null,on?safe(rapi("/att/feed")):null]);
+  FEED.busy=false; if(!document.getElementById("feed")) return;
+  const reels=(rl&&rl.reels)||[], att=(at&&at.reports)||[];
+  const items=[...D.gists.map(g=>({t:g.t||0,h:()=>fGist(g)})),...att.map(a=>({t:a.created||+(parseDate(a.day)||0),h:()=>fAtt(a)})),...reels.map(r=>({t:r.created||0,h:()=>fReel(r)}))].sort((a,b)=>b.t-a.t);
+  // pinned moments woven in: next event near the top, poll, games, top contributors
+  const ev=upcoming([...D.events,...INV.map(invEv)]).slice(0,2);
+  const pin=(i,h)=>{ if(h) items.splice(Math.min(i,items.length),0,{t:0,h:typeof h==="function"?h:()=>h}); };
+  if(ev[1]) pin(7,()=>fEvent(ev[1])); if(on) pin(6,`<div id="htop" class="pslot"></div>`); pin(3,fGames()); if(on) pin(2,`<div id="hpolls" class="pslot"></div>`); if(ev[0]) pin(1,()=>fEvent(ev[0]));
+  FEED.items=items; FEED.shown=0; feed.innerHTML="";
+  const st=document.getElementById("stories");
+  if(st) st.innerHTML=reels.length||on?`${TOKEN&&on?`<button class="story add" onclick="location.hash='#reels';setTimeout(()=>{try{reelUpload()}catch(e){}},400)"><span class="sring"><span class="sin">+</span></span><small>Add reel</small></button>`:""}${reels.slice(0,12).map(r=>`<a class="story" href="#reel/${r.id}"><span class="sring"><span class="sin"${r.thumb?` style="background-image:url('${esc(reelThumb(r.id))}')"`:""}>${r.thumb?"":esc(fInit(r.name))}</span></span><small>${esc(String(r.name||"").split(" ")[0])}</small></a>`).join("")}`:"";
+  feedMore(); if(on){ try{ loadPolls(); loadTop(); }catch(e){} }
+  if(chatOn()) loadEventMeta();
+  if(refresh) alertLite("Up to date ✓");
+}
+function feedMore(){
+  const feed=document.getElementById("feed"), end=document.getElementById("feedmore"); if(!feed) return;
+  const next=FEED.items.slice(FEED.shown,FEED.shown+(FEED.shown?6:8)); FEED.shown+=next.length;
+  const html=next.map(x=>x.h()).filter(Boolean).join(""); const box=document.createElement("div"); box.className="fchunk"; box.innerHTML=html; feed.appendChild(box);
+  if(chatOn()&&FEED.shown>8) loadEventMeta();
+  if(FEED.shown>=FEED.items.length){ end.innerHTML=FEED.items.length?`<div class="caught"><span>${'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'}</span><b>You're all caught up</b><small>Pull down at the top to refresh.</small></div>`:`<div class="card"><p class="muted" style="margin:0">Nothing here yet. Posts, reels and attendance reports will appear here.</p></div>`; if(FEED.io) FEED.io.disconnect(); return; }
+  end.innerHTML=`<div class="post skel">${skelPost().replace(/^<div class="post skel">|<\/div>$/g,"")}</div>`;
+  if(!FEED.io&&"IntersectionObserver" in window) FEED.io=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)) feedMore(); },{rootMargin:"600px 0px"});
+  if(FEED.io){ FEED.io.disconnect(); FEED.io.observe(end); } else end.innerHTML=`<p style="text-align:center"><button class="lbtn" onclick="feedMore()">Show more</button></p>`;
+}
+/* pull down at the top of Home to refresh */
+(()=>{ let y0=null,pull=0; const T=()=>document.getElementById("ptr");
+  addEventListener("touchstart",e=>{ y0=document.body.classList.contains("home")&&scrollY<=0?e.touches[0].clientY:null; pull=0; },{passive:true});
+  addEventListener("touchmove",e=>{ if(y0==null) return; pull=Math.max(0,Math.min(110,(e.touches[0].clientY-y0)*.5)); const t=T(); if(t){ t.style.height=pull+"px"; t.classList.toggle("ready",pull>70); } },{passive:true});
+  addEventListener("touchend",()=>{ const t=T(); if(y0==null||!t) return; y0=null;
+    if(pull>70){ t.classList.add("spin"); t.style.height="56px"; Promise.resolve(loadAll&&typeof loadAll==="function"?loadAll().catch(()=>{}):0).then(()=>{ render(); }).finally(()=>{ const t2=T(); if(t2){ t2.classList.remove("spin","ready"); t2.style.height="0"; } }); }
+    else { t.style.height="0"; t.classList.remove("ready"); } },{passive:true}); })();
 
 function viewFellowship(){
   const s=D.settings;
@@ -2674,6 +2800,7 @@ function renderCore(){
     page==="choir"?viewChoir(arg): page==="office"?viewOffice(arg): viewHome();
   if((page==="gists"||page==="gist")&&chatOn()) loadEventMeta();
   if(page==="gists"&&!q){ loadHub(); loadSubInfo(); }
+  if(isHome&&!q) loadFeed();
   if(isReels) loadReels(page==="reel"?arg:"");
   else if(page==="attendance") loadAttendance();
   else if(page==="games") loadClash();
