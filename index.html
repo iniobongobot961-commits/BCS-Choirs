@@ -667,6 +667,78 @@ img.lmedia{background:#fbf5f6}
 .msig{display:flex;gap:6px}
 .msig button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 0;font-weight:700;color:var(--ink);cursor:pointer}
 .msig button.on{background:var(--crimson);color:#fff;border-color:var(--crimson)}
+
+/* ---- Music Store ---- */
+.sprice{flex:none;font-weight:800;font-size:14px;color:var(--crimson);background:#f4eaec;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.sprice.free{color:#1f7a45;background:#e2f4e8}
+.sbig{font-family:var(--serif);font-size:28px;font-weight:700;color:var(--crimson);margin:-4px 0 8px}
+.sbuy{font-size:17px;padding:14px}
+.owned{background:#e2f4e8;color:#1f6e40;border-radius:10px;padding:9px 12px;font-weight:700;font-size:14px;text-align:center;margin-bottom:8px}
+
+/* ---- Sponsors ---- */
+.spcard{background:linear-gradient(135deg,#fff,#fbf3f5);border:1px solid #ecd9de;border-radius:14px;padding:9px 12px 11px;margin:0 0 12px}
+.splabel{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.sprow{display:flex;align-items:center;gap:10px}
+.sprow img{width:44px;height:44px;object-fit:contain;border-radius:10px;background:#fff;border:1px solid var(--line);flex:none}
+.spmid{flex:1;min-width:0}.spmid b{display:block;font-size:15px}.spmid span{display:block;font-size:12.5px;color:var(--muted);line-height:1.3}
+.sprow .btn{flex:none;white-space:nowrap}
+.fl input[type=date]{min-width:0;width:100%;box-sizing:border-box}
+.spst{flex:none;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:#eee;color:#666}.spst.on{background:#e2f4e8;color:#1f6e40}
+
+/* ---- Listen & music player ---- */
+.lseg button{font-size:13px;padding:9px 2px}
+.sgtop{gap:8px;align-items:center;margin:0 0 10px}
+.sgsort{display:flex;flex:1;background:#f1edf8;border-radius:10px;padding:3px}
+.sgsort button{flex:1;border:0;background:none;border-radius:8px;padding:7px 4px;font-weight:700;font-size:13px;color:var(--muted);cursor:pointer}
+.sgsort button.on{background:#fff;color:var(--crimson);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.sgrow{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.sgrow:last-child{border-bottom:0}
+.sgrow.on .lt{color:var(--crimson)}
+.sgcov{width:46px;height:46px;border-radius:10px;object-fit:cover;flex:none}
+.nocov{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--crimson),#4a1b25);color:#fff}
+.nocov svg{width:46%;height:46%}
+.sgplay{flex:none;width:34px;height:34px;border-radius:50%;background:#f4eaec;color:var(--crimson);display:flex;align-items:center;justify-content:center}
+.sgplay svg{width:16px;height:16px}
+.eq{display:flex;gap:2px;align-items:flex-end;height:14px}.eq b{width:3px;background:var(--crimson);animation:eq .9s infinite ease-in-out}
+.eq b:nth-child(2){animation-delay:.25s}.eq b:nth-child(3){animation-delay:.5s}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+#mini{position:fixed;left:8px;right:8px;z-index:19;background:#3d1620;color:#fff;border-radius:14px 14px 0 0;box-shadow:0 -4px 18px rgba(0,0,0,.25);overflow:hidden}
+#mini .mprog{height:3px;background:#ffffff26}#mini .mprog i{display:block;height:100%;width:0;background:#f3c3cf}
+#mini .mrow{display:flex;align-items:center;gap:8px;padding:7px 8px 7px 9px;cursor:pointer}
+#mini .lt{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+#mini .small{color:#ffffffb0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mcov{width:40px;height:40px;border-radius:8px;object-fit:cover;flex:none}
+.mbtn{flex:none;width:38px;height:38px;border:0;background:none;color:inherit;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer}
+.mbtn svg{width:20px;height:20px}.mbtn.big svg{width:26px;height:26px}.mbtn.act{background:#ffffff26}
+body.hasmini main{padding-bottom:calc(var(--navh,110px) + 24px + var(--minih,64px))}
+#fullpl{position:fixed;inset:0;z-index:60;background:linear-gradient(180deg,#5a2030,#24090f);color:#fff;padding:12px 20px calc(20px + env(safe-area-inset-bottom));overflow-y:auto;transform:translateY(100%);transition:transform .25s ease}
+#fullpl.open{transform:none}
+.fphead{display:flex;align-items:center;justify-content:space-between;color:#ffffffc0}.fphead .mbtn{font-size:26px}
+.fpcov{display:flex;justify-content:center;margin:14px 0 18px}
+.fpimg{width:min(78vw,320px);height:min(78vw,320px);border-radius:18px;object-fit:cover;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.fptitle{font-family:var(--serif);font-size:23px;font-weight:700;text-align:center}
+.fpart{text-align:center;color:#ffffffb0;margin:4px 0 14px}
+.fpseek{width:100%;accent-color:#f3c3cf}
+.fptimes{display:flex;justify-content:space-between;font-size:12px;color:#ffffffa0}
+.fpctl{display:flex;align-items:center;justify-content:space-between;margin:12px 0 16px}
+.fpplay{width:70px;height:70px;border-radius:50%;border:0;background:#fff;color:#4a1b25;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.fpplay svg{width:32px;height:32px}
+.fpmore{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.fpmore .btn{background:#ffffff1a;color:#fff;border-color:#ffffff40}
+.fpq{border-radius:12px;background:#ffffff12;padding:4px 10px}
+.fpqi{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #ffffff14;cursor:pointer;font-size:14px}
+.fpqi:last-child{border-bottom:0}.fpqi span{width:20px;color:#ffffff80;font-size:12px}.fpqi b{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fpqi small{color:#ffffff80}.fpqi.on b{color:#f3c3cf}
+
+/* ---- Protected purchase viewer ---- */
+#viewer{position:fixed;inset:0;z-index:70;background:#1b0a0f;color:#fff;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.vhead{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#2a0f16}
+.vhead b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vhead .small{color:#ffffffa0}
+.vbody{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.vbody canvas{background:#fff;border-radius:4px;max-width:100%;pointer-events:none}
+.vpg{font-size:12px;color:#ffffff90;margin-bottom:10px}
+.vvid{position:relative;width:100%}.vvid video{width:100%;max-height:80vh;background:#000;border-radius:8px}
+.vwm{position:absolute;left:0;right:0;top:12px;text-align:center;font-size:12px;color:#ffffff70;pointer-events:none}
+body.noscroll{overflow:hidden}
 </style>
 </head>
 <body>
@@ -1438,7 +1510,7 @@ async function loadChatHome(){
    <p class="small muted" style="margin-bottom:0">Requests are subject to the room admins' approval. Your name and phone number will be shown to the room admins so they can confirm you're in their choir.</p></div>
   ${ME.user.isSuper?superHTML():""}`;
   joinFilter("");
-  if(ME.user.isSuper){ loadReview(); loadStats(); }
+  if(ME.user.isSuper){ loadReview(); loadStats(); loadSponsors(); }
 }
 function joinFilter(q){
   const box=document.getElementById("jlist"); if(!box) return; const w=norm(q).split(" ").filter(Boolean);
@@ -1447,7 +1519,7 @@ function joinFilter(q){
   box.innerHTML=(!w.length&&all.length>8)?"":list.length?`<div class="clist jl">${list.map(c=>`<a href="#room/${slug(c.id)}"><div style="min-width:0"><div class="nm">${esc(c.name)}</div><div class="sub">${esc([c.area,c.division].filter(Boolean).join(" · "))}</div></div><span class="go">›</span></a>`).join("")}</div>`:`<p class="small muted">No choir matches that.</p>`;
 }
 function superHTML(){
-  return `${statsHTML()}<h2 class="sec" id="revh">📣 Invitations to review</h2><div id="revbox"><div class="loading">Loading…</div></div>
+  return `${statsHTML()}${sponsorsHTML()}<h2 class="sec" id="revh">📣 Invitations to review</h2><div id="revbox"><div class="loading">Loading…</div></div>
   <h2 class="sec">📣 Send an Announcement</h2><div class="card">
   <form onsubmit="event.preventDefault();sendAnnounce(this)">
    <p class="small muted" style="margin-top:0">Goes as a notification to every phone that turned notifications on.</p>
@@ -2071,7 +2143,7 @@ const libOn=()=>!!LIB_URL;
 const LBASE=()=>LIB_URL.replace(/\/+$/,"");
 const LIBCATS=["Seminar Papers","Seminar Videos","Addresses","Reports","Competition Results","Circulars","Other"];
 const LIBCI={"Seminar Papers":"📄","Seminar Videos":"🎬","Addresses":"🎙️","Reports":"📋","Competition Results":"🏆","Circulars":"📢","Other":"📁"};
-let LIB={side:"archive",cat:"All",q:"",list:[],more:false,busy:false,review:0,pending:0};
+let LIB={side:["store","listen"].includes(load("bcs_libside"))?load("bcs_libside"):"archive",cat:"All",q:"",list:[],more:false,busy:false,review:0,pending:0};
 const libFile=(id,o={})=>LBASE()+"/lib/get?id="+id+(o.dl?"&dl=1":"")+(o.auth&&TOKEN?"&t="+encodeURIComponent(TOKEN):"");
 async function lapi(path,o={}){
   const h={...(o.headers||{})}; if(TOKEN) h.Authorization="Bearer "+TOKEN;
@@ -2101,10 +2173,10 @@ function libDate(d){ const x=parseDate(d); return x?x.toLocaleDateString(undefin
 
 function viewLibrary(){
   const book='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 7h7M9 11h5"/></svg>';
-  const seg=`<div class="lseg"><button class="${LIB.side==="archive"?"on":""}" onclick="libSide('archive')">📚 Archive</button><button class="${LIB.side==="store"?"on":""}" onclick="libSide('store')">🎼 Music Store</button></div>`;
-  const head=`<div class="ghead">${book}<div class="n">LIBRARY</div><div class="s">Seminar papers &amp; videos, addresses, reports and competition results</div></div>${seg}`;
-  if(LIB.side==="store") return head+`<div class="card" style="text-align:center"><div style="font-size:40px">🎼</div><h3 style="margin:6px 0">Music Store — coming soon</h3>
-    <p class="muted small" style="margin:0">Choirmasters will be able to sell their scores and new releases here. Buyers see a free preview, pay, then download.</p></div>`;
+  const seg=`<div class="lseg"><button class="${LIB.side==="archive"?"on":""}" onclick="libSide('archive')">📚 Archive</button><button class="${LIB.side==="listen"?"on":""}" onclick="libSide('listen')">🎧 Listen</button><button class="${LIB.side==="store"?"on":""}" onclick="libSide('store')">🎼 Music Store</button></div>`;
+  const head=`<div class="ghead">${book}<div class="n">LIBRARY</div><div class="s">Seminar papers, songs, scores, reports and competition results</div></div>${seg}`;
+  if(LIB.side==="listen") return head+(libOn()?listenHTML():`<div class="card"><p class="muted" style="margin:0">Songs are coming soon.</p></div>`);
+  if(LIB.side==="store") return head+(libOn()?storeHTML():`<div class="card"><p class="muted" style="margin:0">The Music Store is coming soon.</p></div>`);
   if(!libOn()) return head+`<div class="card"><p class="muted" style="margin:0">The Library is coming soon.</p></div>`;
   const chips=["All",...LIBCATS].map(c=>`<button class="chip${LIB.cat===c?" on":""}" onclick="libCat('${esc(c)}')">${c==="All"?"All":LIBCI[c]+" "+esc(c)}</button>`).join("");
   return head+`<div class="ltools"><input class="pfilter" id="libq" type="search" placeholder="Search title, speaker, event, year…" value="${esc(LIB.q)}" oninput="libSearch(this.value)" enterkeyhint="search">
@@ -2115,7 +2187,7 @@ function viewLibrary(){
 function libBtns(){
   return `<button class="btn sm" onclick="libUpload()">＋ Upload</button>${TOKEN?`<button class="btn ghost sm" onclick="libMine()">My uploads${LIB.pending?` <span class="nb">${LIB.pending}</span>`:""}</button>`:""}${LIB.review?`<button class="btn ghost sm" onclick="libReview()">📝 Review <span class="nb">${LIB.review}</span></button>`:""}`;
 }
-function libSide(s){ LIB.side=s; render(); }
+function libSide(s){ LIB.side=s; store("bcs_libside",s); render(); }
 function libCat(c){ LIB.cat=c; document.querySelectorAll(".lchips .chip").forEach(b=>b.classList.toggle("on",b.textContent.endsWith(c)||(c==="All"&&b.textContent==="All"))); loadLib(); }
 let libT; function libSearch(q){ LIB.q=q; clearTimeout(libT); libT=setTimeout(loadLib,300); }
 function libRow(it){
@@ -2294,7 +2366,7 @@ async function libDecide(id,action,btn){
 function statsPing(){
   if(!libOn()) return;
   try{
-    let id=load("bcs_dev"); if(!id||!/^[a-z0-9]{12,40}$/.test(id)){ id=(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36)).replace(/[^a-z0-9]/g,"").slice(0,32); store("bcs_dev",id); }
+    const id=devId();
     const inst=standalone(), sig=!!TOKEN, key=localDay()+(inst?"i":"")+(sig?"s":"");
     if(load("bcs_ping")===key) return;
     const ua=navigator.userAgent, os=/android/i.test(ua)?"android":/iphone|ipad|ipod/i.test(ua)||(/mac/i.test(ua)&&navigator.maxTouchPoints>1)?"iphone":"other";
@@ -2486,6 +2558,643 @@ function metroStop(){ MET.on=false; clearTimeout(MET.timer); MET.ui.forEach(clea
   document.querySelectorAll("#mdots i").forEach(x=>x.classList.remove("on"));
   const b=document.getElementById("mbtn"); if(b) b.textContent="▶ Start";
   try{ MET.lock&&MET.lock.release(); }catch(e){} MET.lock=null; }
+
+
+/* ============ MUSIC STORE: choirmasters sell scores & releases (payments by Paystack) ============ */
+let STORE={list:[],more:false,q:"",busy:false,payments:false,seller:"",review:0,cur:null};
+const naira=n=>n?"₦"+(+n).toLocaleString():"Free";
+const SKI={"Score":"🎼","Audio":"🎧","Score + Audio":"🎶","Album / Release":"💿","Other":"📁"};
+const STORE_KINDS=["Score","Audio","Score + Audio","Album / Release","Other"];
+const storeFile=(id,part,o={})=>LBASE()+"/store/get?id="+id+"&part="+part+(o.dl?"&dl=1":"")+(o.auth&&TOKEN?"&t="+encodeURIComponent(TOKEN):"");
+const fileKind=(t,n)=>{ t=t||""; n=(n||"").toLowerCase(); return t.startsWith("audio/")||/\.(mp3|m4a|aac|wav|ogg)$/.test(n)?"audio":t.startsWith("image/")?"image":t.startsWith("video/")||/\.mp4$/.test(n)?"video":t==="application/pdf"||n.endsWith(".pdf")?"pdf":"file"; };
+
+function storeHTML(){
+  return `<div class="ltools"><input class="pfilter" id="stq" type="search" placeholder="Search songs, composers, choirs, SATB…" value="${esc(STORE.q)}" oninput="storeSearch(this.value)" enterkeyhint="search">
+   <div class="lbtns" id="stbtns">${storeBtns()}</div></div>
+   <div id="stl"><div class="loading">Loading…</div></div>`;
+}
+function storeBtns(){
+  return `<button class="btn sm" onclick="myShop()">🎼 ${STORE.seller==="approved"?"My shop":"Sell your music"}</button>${TOKEN?`<button class="btn ghost sm" onclick="myPurchases()">🛍 My purchases</button>`:""}${STORE.review?`<button class="btn ghost sm" onclick="storeReview()">📝 Review <span class="nb">${STORE.review}</span></button>`:""}`;
+}
+let stT; function storeSearch(q){ STORE.q=q; clearTimeout(stT); stT=setTimeout(loadStore,300); }
+function storeRow(it){
+  const meta=[it.composer,it.voicing,it.key?"Key "+it.key:""].filter(Boolean).map(esc).join(" · ");
+  return `<a class="lrow" href="#song/${it.id}"><span class="lic">${SKI[it.kind]||"🎼"}</span><div class="lmid"><div class="lt">${esc(it.title)}</div>
+    ${meta?`<div class="small muted">${meta}</div>`:""}<div class="small muted">by ${esc(it.seller)}${it.choirName?" · "+esc(it.choirName):""}</div>
+    ${it.status&&it.status!=="live"?`<span class="invb" style="margin:4px 0 0">${it.status==="pending"?"⏳ Waiting for approval":it.status==="hidden"?"🙈 Hidden":"Draft"}</span>`:""}</div>
+    <span class="sprice${it.price?"":" free"}">${naira(it.price)}</span></a>`;
+}
+async function loadStore(){
+  const box=document.getElementById("stl"); if(!box) return;
+  STORE.busy=true;
+  try{
+    if(TOKEN&&!ME) await getMe().catch(()=>{});
+    const j=await lapi("/store?q="+encodeURIComponent(STORE.q.trim()));
+    if(!document.getElementById("stl")) return;
+    Object.assign(STORE,{list:j.items||[],more:!!j.more,payments:!!j.payments,seller:j.seller||"",review:j.review||0,busy:false});
+    const b=document.getElementById("stbtns"); if(b) b.innerHTML=storeBtns();
+    box.innerHTML=(STORE.payments?"":`<div class="lock">🔧 Payments are being set up. Free items can be downloaded now; paid items can be bought soon.</div>`)+
+      (STORE.list.length?`<div class="card lcard">${STORE.list.map(storeRow).join("")}</div>${STORE.more?`<button class="btn ghost full" id="stmore" onclick="moreStore()">Show more</button>`:""}`
+      :`<div class="card" style="text-align:center"><div style="font-size:40px">🎼</div><p class="muted">${STORE.q?"Nothing found. Try another word.":"No music in the store yet."}</p>${STORE.q?"":`<button class="btn" onclick="myShop()">🎼 Sell your music</button>`}</div>`);
+  }catch(e){ STORE.busy=false; box.innerHTML=errCard(e.message); }
+}
+async function moreStore(){
+  if(STORE.busy||!STORE.more) return; STORE.busy=true; const btn=document.getElementById("stmore");
+  try{ const j=await lapi("/store?q="+encodeURIComponent(STORE.q.trim())+"&before="+STORE.list[STORE.list.length-1].id);
+    STORE.list.push(...(j.items||[])); STORE.more=!!j.more; const c=document.querySelector("#stl .lcard"); if(c) c.insertAdjacentHTML("beforeend",(j.items||[]).map(storeRow).join(""));
+    if(btn&&!STORE.more) btn.remove(); }catch(e){ alertLite(e.message); }
+  STORE.busy=false;
+}
+
+/* ---------- one song / item ---------- */
+function viewSong(){ return `<a class="back" href="#library" onclick="LIB.side='store'">‹ Music Store</a><div id="songd"><div class="loading">Loading…</div></div>`; }
+async function loadSong(id){
+  const box=document.getElementById("songd"); if(!box) return;
+  try{
+    if(TOKEN&&!ME) await getMe().catch(()=>{});
+    const {item:it}=await lapi("/store/item?id="+encodeURIComponent(id)); if(!document.getElementById("songd")) return;
+    STORE.cur=it;
+    const pk=fileKind(it.ptype,""), pv=it.preview?storeFile(it.id,"preview",{auth:it.status!=="live"}):"";
+    const preview=!it.preview?"":pk==="audio"?`<audio controls preload="metadata" src="${esc(pv)}" style="width:100%"></audio>`:pk==="image"?`<img class="lmedia" src="${esc(pv)}" alt="Preview">`
+      :pk==="video"?`<video class="lmedia" controls playsinline preload="metadata" src="${esc(pv)}"></video>`:`<a class="btn ghost full" href="${esc(pv)}" target="_blank" rel="noopener">👀 View the preview</a>`;
+    const fk=fileKind(it.ftype,it.fname), full=storeFile(it.id,"full",{auth:it.mine});
+    const row=(l,x)=>x?`<div class="lkv"><span>${l}</span><b>${x}</b></div>`:"";
+    let action;
+    const prot=it.owned&&it.price&&!it.mine, saved=prot&&await isSaved(it.id);
+    if(prot) action=`<div class="owned">✅ You own this</div>
+      <div class="row lact"><button class="btn" style="flex:1" onclick="openPurchase(${it.id})">${fk==="audio"?"▶ Play":fk==="video"?"▶ Watch":"📖 Open"}</button><button class="btn ghost" style="flex:1" onclick="toggleSaved(${it.id},this)">${saved?"✓ Saved offline · remove":"💾 Save for offline"}</button></div>
+      <p class="small muted" style="text-align:center;margin:8px 0 0">🔒 Opens only in this app, so the seller is paid fairly. Save it to use without internet.</p>`;
+    else if(it.owned) action=`${fk==="audio"?`<audio controls preload="metadata" src="${esc(full)}" style="width:100%;margin:6px 0"></audio>`:""}
+      <div class="row lact"><a class="btn" style="flex:1" href="${esc(full)}" target="_blank" rel="noopener">📖 Open</a><a class="btn ghost" style="flex:1" href="${esc(storeFile(it.id,"full",{dl:1,auth:it.mine}))}" download>⬇️ Download</a></div>
+      ${it.mine&&it.price?`<p class="small muted" style="margin:8px 0 0">🔒 Buyers can only open this inside the app; they can't download or forward the file.</p>`:""}`;
+    else action=`<button class="btn full sbuy" onclick="buySong(${it.id})">Buy for ${naira(it.price)}</button>
+      ${it.canPay?`<p class="small muted" style="text-align:center;margin:6px 0 0">Secure payment by Paystack: card, bank transfer or USSD.</p>`:`<p class="small muted" style="text-align:center;margin:6px 0 0">Payments for this item are not switched on yet.</p>`}`;
+    box.innerHTML=`<div class="card">
+      <span class="gcat">${SKI[it.kind]||"🎼"} ${esc(it.kind)}</span>${it.status!=="live"?` <span class="invb">${it.status==="pending"?"⏳ Waiting for approval":it.status==="hidden"?"🙈 Hidden":"Draft"}</span>`:""}
+      <h2 class="ltitle">${esc(it.title)}</h2>
+      <div class="sbig">${naira(it.price)}</div>
+      ${row("Composer",esc(it.composer))}${row("Voicing",esc(it.voicing))}${row("Key",esc(it.key))}
+      ${row("Seller",esc(it.seller)+(it.choirName?` · ${esc(it.choirName)}`:""))}${row("File",(it.price&&!it.mine?({pdf:"PDF score",image:"Picture",audio:"Audio",video:"Video"}[fk]||"File"):esc(it.fname))+" · "+fmtMB(it.fsize)+(it.price?" · 🔒 in-app only":""))}
+      ${it.descr?`<p class="pre" style="margin:10px 0">${esc(it.descr)}</p>`:""}
+      ${it.preview&&!it.owned?`<div class="sth">Free preview</div>${preview}`:""}
+      <div style="margin-top:14px">${action}</div>
+      <div class="row" style="margin-top:10px"><button class="btn ghost sm" style="flex:1" onclick="shareSong(${it.id})">↗️ Share</button>
+       ${it.mine?`<button class="btn ghost sm" style="flex:1" onclick="editSong()">✏️ Edit</button><button class="btn ghost sm" style="flex:1" onclick="hideSong(${it.id},${it.status!=="hidden"})">${it.status==="hidden"?"👁 Show":"🙈 Hide"}</button>`:""}</div>
+      ${it.mine?`<p class="small muted" style="margin:10px 0 0">Sold ${it.sales} time${it.sales===1?"":"s"}${it.admin?"":" · Only you can see these buttons"}</p>`:""}</div>`;
+  }catch(e){
+    const m=savedMeta()[id];
+    if(m&&await isSaved(id)){ STORE.cur=m; const fk=pkind(m);
+      box.innerHTML=`<div class="card"><span class="gcat">${SKI[m.kind]||"🎼"} ${esc(m.kind||"")}</span><h2 class="ltitle">${esc(m.title)}</h2><div class="lkv"><span>Seller</span><b>${esc(m.seller||"")}</b></div>
+        <div class="owned" style="margin-top:12px">✅ You own this · 💾 saved on this phone</div>
+        <div class="row lact"><button class="btn" style="flex:1" onclick="openPurchase(${m.id})">${fk==="audio"?"▶ Play":fk==="video"?"▶ Watch":"📖 Open"}</button></div></div>`;
+    } else box.innerHTML=errCard(e.message);
+  }
+}
+function shareSong(id){ const it=STORE.cur||{}, url=location.href.split("#")[0].split("?")[0]+"#song/"+id, text="🎼 "+(it.title||"Music Store")+(it.seller?" by "+it.seller:"")+" — "+naira(it.price);
+  if(navigator.share) navigator.share({title:it.title||"Music Store",text,url}).catch(()=>{}); else if(navigator.clipboard) navigator.clipboard.writeText(text+"\n"+url).then(()=>alertLite("Link copied")); }
+function buySong(id){
+  const it=STORE.cur; if(!it) return;
+  if(!TOKEN) return sheet("Sign in to buy. Your purchases are kept with your name and phone number, so you can download them again any time.",[["Sign in or register",goSignIn]]);
+  if(!it.canPay) return alertLite("Payments for this item are not switched on yet.");
+  const box=openPanel("Buy "+it.title,"‹ Back");
+  box.innerHTML=`<div class="card"><div class="lkv"><span>Item</span><b>${esc(it.title)}</b></div><div class="lkv"><span>Seller</span><b>${esc(it.seller)}</b></div><div class="lkv"><span>Price</span><b>${naira(it.price)}</b></div>
+   <form onsubmit="event.preventDefault();payNow(this,${it.id})" style="margin-top:12px">
+    <label class="fl">Email for your receipt (optional)<input class="pfilter" name="email" type="email" placeholder="you@example.com" autocomplete="email"></label>
+    <p class="small ferr"></p><button class="btn full">Pay ${naira(it.price)} with Paystack</button></form>
+   <p class="small muted" style="margin-bottom:0">You'll go to Paystack's secure page to pay, then come back here to download. The money goes straight to the seller.</p></div>`;
+}
+async function payNow(f,id){
+  const b=f.querySelector("button"), er=f.querySelector(".ferr"); b.disabled=true; b.textContent="Opening Paystack…"; er.textContent="";
+  try{ const j=await lapi("/store/buy",{body:{id,email:f.elements.namedItem("email").value.trim(),back:location.href}});
+    if(j.owned){ closePanel(); alertLite("You already own this"); loadSong(id); return; }
+    try{ sessionStorage.setItem("bcs_paying",String(id)); }catch(e){} location.href=j.url;
+  }catch(e){ er.textContent=e.message; b.disabled=false; b.textContent="Try again"; }
+}
+/* back from Paystack: …/?paid=REF → #paid/REF */
+(function(){ try{ const u=new URL(location.href), ref=u.searchParams.get("paid"); if(ref){ history.replaceState(null,"",u.pathname+"#paid/"+encodeURIComponent(ref)); } }catch(e){} })();
+function viewPaid(){ return `<div class="card" id="paidb" style="text-align:center"><div class="loading">Confirming your payment…</div></div>`; }
+async function loadPaid(ref){
+  const box=document.getElementById("paidb"); if(!box) return;
+  if(!TOKEN){ box.innerHTML=`<p>Please sign in to see your purchase.</p><button class="btn" onclick="goSignIn()">Sign in</button>`; return; }
+  try{ const j=await lapi("/store/verify?ref="+encodeURIComponent(ref)); if(!document.getElementById("paidb")) return;
+    box.innerHTML=j.status==="paid"?`<div style="font-size:46px">✅</div><h3 style="margin:6px 0">Payment confirmed</h3><p class="muted">Thank you! You can now download it any time from 🛍 My purchases.</p><a class="btn full" href="#song/${j.item}">Open &amp; download</a>`
+      :j.status==="pending"?`<div style="font-size:40px">⏳</div><h3 style="margin:6px 0">Still confirming…</h3><p class="muted">This can take a minute. If you paid, it will appear in 🛍 My purchases.</p><button class="btn full" onclick="loadPaid('${esc(ref)}')">Check again</button>`
+      :`<div style="font-size:40px">❌</div><h3 style="margin:6px 0">Payment not completed</h3><p class="muted">No money was taken for this order.</p><a class="btn full" href="#song/${j.item}">Back to the item</a>`;
+  }catch(e){ box.innerHTML=errCard(e.message); }
+}
+async function myPurchases(){
+  const box=openPanel("My purchases","‹ Back");
+  try{ const j=await lapi("/store/purchases"); const L=j.items||[];
+    box.innerHTML=L.length?`<div class="card lcard">${L.map(storeRow).join("")}</div><p class="small muted" style="text-align:center">🔒 Purchases open only inside this app. Tap one, then “Save for offline” to use it without internet.</p>`:`<div class="card"><p class="muted" style="margin:0">You haven't bought anything yet.</p></div>`;
+  }catch(e){ const S=Object.values(savedMeta());
+    box.innerHTML=S.length?`<p class="small muted">You're offline. These are saved on this phone:</p><div class="card lcard">${S.map(savedRow).join("")}</div>`:errCard(e.message); }
+  box.querySelectorAll("a.lrow").forEach(a=>a.addEventListener("click",()=>closePanel()));
+}
+
+/* ---------- seller: my shop ---------- */
+async function myShop(){
+  if(!TOKEN) return sheet("Sign in to sell your music.",[["Sign in or register",goSignIn]]);
+  const box=openPanel("My shop","‹ Back");
+  try{ await getMe(); }catch(e){}
+  try{
+    const j=await lapi("/store/seller"); const s=j.seller;
+    if(!s){
+      const mine=ME?(ME.rooms||[]).filter(r=>inRoomS(r.status)).map(r=>r.choir_id):[];
+      const opt=c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`;
+      box.innerHTML=`<div class="card"><h3 style="margin-top:0">🎼 Sell your music</h3>
+       <p class="small muted">Choirmasters and composers can sell scores, recordings and new releases here. ${j.cut?`The app keeps ${j.cut}% of each sale.`:"You keep everything from each sale"} (Paystack's small fee is taken from each payment). The app admin approves new sellers.</p>
+       <form onsubmit="event.preventDefault();applySeller(this)">
+        <label class="fl">Your choir<select name="choir" class="pfilter"><option value="">— Choose —</option>${mine.length?`<optgroup label="My choir">${mine.map(id=>D.byId[id]).filter(Boolean).map(opt).join("")}</optgroup>`:""}<optgroup label="All choirs">${D.choirs.filter(c=>!mine.includes(c.id)).map(opt).join("")}</optgroup></select></label>
+        <label class="fl">About you (optional)<textarea class="pfilter" name="bio" rows="3" maxlength="600" placeholder="e.g. Choirmaster, composer and arranger of …"></textarea></label>
+        <label class="small" style="display:flex;gap:8px;margin:6px 0 10px"><input type="checkbox" required> I confirm the music I sell is mine, or I have the right to sell it.</label>
+        <p class="small ferr"></p><button class="btn full">Ask to become a seller</button></form></div>`;
+      return;
+    }
+    if(s.status==="pending"){ box.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:40px">⏳</div><h3 style="margin:6px 0">Waiting for approval</h3><p class="muted" style="margin:0">The app admin will approve your seller account soon.</p></div>`; return; }
+    if(s.status==="blocked"){ box.innerHTML=`<div class="card"><p class="muted" style="margin:0">Your seller account isn't active. Please contact the app admin.</p></div>`; return; }
+    const items=j.items||[];
+    box.innerHTML=`<div class="stg" style="margin-bottom:12px"><div class="stt"><b>${items.filter(i=>i.status==="live").length}</b><span>On sale</span></div><div class="stt"><b>${(j.sales||0).toLocaleString()}</b><span>Sales</span></div><div class="stt"><b style="font-size:18px">${naira(j.earned)||"₦0"}</b><span>Earned</span></div></div>
+     <div class="card"><div class="sth" style="margin-top:0">💳 Where you get paid</div>
+      ${s.bank?`<p style="margin:0"><b>${esc(s.bank.acct||"")}</b><br><span class="small muted">${esc(s.bank.name)} · ****${esc(s.bank.last4)}</span></p><p class="small muted">Paystack pays your money into this account automatically (usually the next working day).</p><button class="btn ghost sm" onclick="bankForm()">Change account</button>`
+        :j.payments?`<p class="small muted" style="margin-top:0">Add your bank account so buyers can pay for your music. Paystack pays you automatically.</p><button class="btn sm" onclick="bankForm()">Add bank account</button>`
+        :`<p class="small muted" style="margin:0">Payments are being set up. You can already list free music, and paid music can be bought once payments are on and your bank account is added.</p>`}
+     </div>
+     <button class="btn full" onclick="songForm()">＋ Add music</button>
+     <div class="sth">My music</div>
+     ${items.length?`<div class="card lcard">${items.map(storeRow).join("")}</div>`:`<div class="card"><p class="muted" style="margin:0">Nothing yet. Tap “Add music”.</p></div>`}`;
+    box.querySelectorAll("a.lrow").forEach(a=>a.addEventListener("click",()=>closePanel()));
+  }catch(e){ box.innerHTML=errCard(e.message); }
+}
+async function applySeller(f){
+  const b=f.querySelector("button.btn"), er=f.querySelector(".ferr"), ch=f.elements.namedItem("choir").value; b.disabled=true;
+  try{ const j=await lapi("/store/seller/apply",{body:{choir:ch,choirName:ch&&D.byId[ch]?D.byId[ch].name:"",bio:f.elements.namedItem("bio").value.trim()}});
+    alertLite(j.status==="approved"?"✅ You can start selling":"⏳ Sent! The app admin will approve you soon."); myShop(); loadStore();
+  }catch(e){ er.textContent=e.message; b.disabled=false; }
+}
+async function bankForm(){
+  const box=openPanel("Bank account","‹ Back to my shop"); box.parentNode.querySelector(".back").onclick=()=>myShop();
+  try{ const j=await lapi("/store/banks");
+    box.innerHTML=`<div class="card"><form onsubmit="event.preventDefault();saveBank(this)">
+     <label class="fl">Bank<select class="pfilter" name="bank" required><option value="">— Choose your bank —</option>${(j.banks||[]).map(x=>`<option value="${esc(x.code)}">${esc(x.name)}</option>`).join("")}</select></label>
+     <label class="fl">Account number<input class="pfilter" name="acct" inputmode="numeric" maxlength="10" pattern="\\d{10}" placeholder="10 digits" required></label>
+     <div class="bconf"></div><p class="small ferr"></p><button class="btn full">Check account</button></form>
+     <p class="small muted" style="margin-bottom:0">🔒 Your account details go to Paystack. The app only keeps your bank's name, the account name and the last 4 digits.</p></div>`;
+  }catch(e){ box.innerHTML=errCard(e.message); }
+}
+async function saveBank(f){
+  const b=f.querySelector("button.btn"), er=f.querySelector(".ferr"), cf=f.querySelector(".bconf"), sel=f.elements.namedItem("bank");
+  const body={bank:sel.value,bankName:sel.options[sel.selectedIndex].text,account:f.elements.namedItem("acct").value.trim(),confirm:!!f._ok};
+  b.disabled=true; er.textContent="";
+  try{ const j=await lapi("/store/seller/bank",{body});
+    if(j.confirm){ f._ok=true; cf.innerHTML=`<div class="owned" style="text-align:left">Account name: <b>${esc(j.accountName)}</b></div>`; b.textContent="✅ Yes, this is my account — save"; b.disabled=false;
+      f.querySelectorAll("select,input").forEach(x=>x.onchange=x.oninput=()=>{f._ok=false;cf.innerHTML="";b.textContent="Check account";}); return; }
+    alertLite("✅ Bank account saved"); myShop();
+  }catch(e){ er.textContent=e.message; b.disabled=false; }
+}
+function songForm(it){
+  const box=openPanel(it?"Edit":"Add music","‹ Back"); if(!it) box.parentNode.querySelector(".back").onclick=()=>myShop();
+  const val=k=>it?esc(it[k]??""):"";
+  box.innerHTML=`<div class="card"><form onsubmit="event.preventDefault();${it?`saveSong(this,${it.id})`:"sendSong(this)"}">
+   <label class="fl">Title<input class="pfilter" name="title" maxlength="120" required placeholder="e.g. Hosanna in the Highest" value="${val("title")}"></label>
+   <label class="fl">Type<select class="pfilter" name="kind">${STORE_KINDS.map(k=>`<option${it&&it.kind===k?" selected":""}>${k}</option>`).join("")}</select></label>
+   <label class="fl">Composer / arranger (optional)<input class="pfilter" name="composer" maxlength="120" value="${val("composer")}"></label>
+   <div class="row" style="gap:8px"><label class="fl" style="flex:1">Voicing (optional)<input class="pfilter" name="voicing" list="voicings" maxlength="40" placeholder="SATB" value="${val("voicing")}"></label>
+    <label class="fl" style="flex:1">Key (optional)<input class="pfilter" name="key" maxlength="20" placeholder="G major" value="${val("key")}"></label></div>
+   <datalist id="voicings">${["SATB","SSA","SSAA","TTBB","SAB","SA","Unison","Solo + Choir"].map(x=>`<option value="${x}">`).join("")}</datalist>
+   <label class="fl">Description (optional)<textarea class="pfilter" name="descr" rows="3" maxlength="1500" placeholder="Occasion, difficulty, number of pages, what's included…">${val("descr")}</textarea></label>
+   <label class="fl">Price in naira (₦) — put 0 for free<input class="pfilter" name="price" type="number" min="0" max="1000000" step="50" required value="${it?it.price:""}" placeholder="e.g. 2000"></label>
+   ${it?"":`<label class="fl">The full music file (buyers get this)<input class="pfilter" name="full" type="file" required accept=".pdf,.mscz,.mxl,.musicxml,.sib,.zip,.doc,.docx,audio/*,image/*,video/mp4"></label>
+   <p class="small muted" style="margin-top:-4px">🔒 Paid music opens only inside the app (buyers can't download or forward it), so use a PDF, picture, audio or video file. MuseScore, ZIP or Word files can only be listed free.</p>
+   <label class="fl">Free preview (recommended for paid music)<input class="pfilter" name="prev" type="file" accept=".pdf,audio/*,image/*,video/mp4"></label>
+   <p class="small muted" style="margin-top:-4px">For a score, use a picture or PDF of page 1 only. For a song, use a 30-second clip. Everyone can see the preview.</p>`}
+   <div class="rprog" hidden><div></div></div><p class="small muted rpct" style="margin:0"></p><p class="small ferr"></p>
+   <button class="btn full">${it?"Save changes":"Upload"}</button></form></div>
+   ${it?"":`<p class="small muted" style="text-align:center">${isAdmin()?"Your music goes on sale straight away.":"The app admin checks new music before it goes on sale."}</p>`}`;
+}
+function songFields(f){ const g=n=>f.elements.namedItem(n).value.trim();
+  return {title:g("title"),kind:g("kind"),composer:g("composer"),voicing:g("voicing"),key:g("key"),descr:g("descr"),price:+g("price")||0}; }
+async function sendSong(f){
+  const b=f.querySelector("button.btn"), er=f.querySelector(".ferr"), bar=f.querySelector(".rprog"), pct=f.querySelector(".rpct");
+  const full=f.elements.namedItem("full").files[0], prev=f.elements.namedItem("prev").files[0], d=songFields(f);
+  if(!full) return er.textContent="Please choose the music file.";
+  for(const x of [full,prev]) if(x&&x.size>LIB_MAX_MB*1048576) return er.textContent=`“${x.name}” is too big. The limit is ${LIB_MAX_MB} MB.`;
+  if(d.price&&!/^(application\/pdf|image\/|audio\/|video\/)/.test(full.type||"")&&!/\.(pdf|mp3|m4a|wav|ogg|aac|mp4|jpe?g|png|webp)$/i.test(full.name)) return er.textContent="Paid music must be a PDF, picture, audio or video file, so buyers can open it safely inside the app. MuseScore, ZIP or Word files can only be listed free.";
+  if(d.price&&!prev&&!confirm("No preview added. Buyers like to see or hear a little first. Continue without a preview?")) return;
+  b.disabled=true; er.textContent="";
+  try{
+    const {id}=await lapi("/store/new",{body:d}); bar.hidden=false;
+    const up=async(file,part,label)=>libXhr(`/store/file?id=${id}&part=${part}&name=${encodeURIComponent(file.name)}`,file,p=>{ bar.firstElementChild.style.width=Math.round(p*100)+"%"; pct.textContent=`${label} ${fmtMB(file.size)}… ${Math.round(p*100)}%`; });
+    if(prev) await up(prev,"preview","Uploading preview");
+    const j=await up(full,"full","Uploading music");
+    closePanel(); alertLite(j.status==="live"?"✅ It's on sale!":"⏳ Sent! It goes on sale once the app admin approves it."); location.hash="#song/"+id;
+  }catch(e){ er.textContent=e.message; b.disabled=false; b.textContent="Try again"; }
+}
+function editSong(){ if(STORE.cur) songForm(STORE.cur); }
+async function saveSong(f,id){ const b=f.querySelector("button.btn"), er=f.querySelector(".ferr"); b.disabled=true;
+  try{ await lapi("/store/edit",{body:{id,...songFields(f)}}); closePanel(); alertLite("Saved"); loadSong(id); }catch(e){ er.textContent=e.message; b.disabled=false; } }
+async function hideSong(id,hide){ try{ await lapi("/store/edit",{body:{id,hidden:hide}}); alertLite(hide?"Hidden from the store":"Back on sale"); loadSong(id); }catch(e){ alertLite(e.message); } }
+
+/* ---------- app admin: approve sellers & music ---------- */
+async function storeReview(){
+  const box=openPanel("Review the store","‹ Back");
+  try{ const j=await lapi("/store/review"); const S=j.sellers||[], I=j.items||[];
+    box.innerHTML=(S.length?`<div class="sth" style="margin-top:0">New sellers</div>`+S.map(s=>`<div class="card" id="rs${esc(s.phone).replace(/\W/g,"")}"><b>${esc(s.name)}</b> <span class="small muted">${esc(s.phone)}</span>
+       <div class="small muted">${esc(s.choirName||"No choir given")}</div>${s.bio?`<p class="small pre">${esc(s.bio)}</p>`:""}
+       <div class="row" style="margin-top:8px"><button class="btn sm" onclick="storeDecide('seller','${esc(s.phone)}','approve',this)">✅ Approve</button><button class="btn ghost sm" onclick="storeDecide('seller','${esc(s.phone)}','decline',this)">Decline</button></div></div>`).join(""):"")
+     +(I.length?`<div class="sth">New music</div>`+I.map(it=>`<div class="card" id="ri${it.id}"><span class="gcat">${SKI[it.kind]||"🎼"} ${esc(it.kind)}</span>
+       <div style="font-weight:700;margin:6px 0 2px">${esc(it.title)} · ${naira(it.price)}</div>
+       <div class="small muted">by ${esc(it.seller)}${it.choirName?" · "+esc(it.choirName):""}${it.composer?" · "+esc(it.composer):""}${it.voicing?" · "+esc(it.voicing):""}</div>
+       ${it.descr?`<p class="small pre">${esc(it.descr)}</p>`:""}
+       <div class="row" style="gap:12px;margin:6px 0">${it.preview?`<a class="link" href="${esc(storeFile(it.id,"preview",{auth:1}))}" target="_blank" rel="noopener">Preview ›</a>`:`<span class="small muted">No preview</span>`}<a class="link" href="${esc(storeFile(it.id,"full",{auth:1}))}" target="_blank" rel="noopener">Full file ›</a></div>
+       <label class="small" style="display:block;margin:6px 0"><input type="checkbox" id="sn${it.id}" checked> 🔔 Notify everyone</label>
+       <div class="row"><button class="btn sm" onclick="storeDecide('item',${it.id},'approve',this)">✅ Approve</button><button class="btn ghost sm" onclick="storeDecide('item',${it.id},'decline',this)">Decline</button></div></div>`).join(""):"")
+     ||`<div class="card"><p class="muted" style="margin:0">Nothing to review. 🙏</p></div>`;
+  }catch(e){ box.innerHTML=errCard(e.message); }
+}
+async function storeDecide(kind,id,action,btn){
+  btn.disabled=true; const n=document.getElementById("sn"+id);
+  try{ await lapi("/store/review",{body:{kind,id,action,notify:!!(n&&n.checked)}}); btn.closest(".card").remove();
+    STORE.review=Math.max(0,STORE.review-1); const b=document.getElementById("stbtns"); if(b) b.innerHTML=storeBtns();
+    alertLite(action==="approve"?"✅ Approved":"Declined"); loadStore();
+  }catch(e){ alertLite(e.message); btn.disabled=false; }
+}
+
+
+/* ============ SPONSORS ============ */
+const SPPLACE={games:"🎮 Choir Games",banner:"📰 Events, Gists & Library",store:"🎼 Music Store",all:"📍 Everywhere"};
+function devId(){ let id=load("bcs_dev"); if(!id||!/^[a-z0-9]{12,40}$/.test(id)){ id=(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36)).replace(/[^a-z0-9]/g,"").slice(0,32); store("bcs_dev",id); } return id; }
+const spLogo=it=>LBASE()+"/spon/logo?id="+it.id+"&v="+(it.logoV||0);
+const spBtn=t=>t==="whatsapp"?"💬 Chat on WhatsApp":t==="call"?"📞 Call now":"🔗 Visit";
+function sponPlace(page){ return page==="games"?"games":page==="events"||page==="gists"?"banner":page==="library"?(LIB.side==="store"?"store":"banner"):""; }
+let SPCACHE={};
+async function loadSponsor(place){
+  if(!libOn()||!place) return;
+  try{
+    let L=SPCACHE[place]; if(!L||Date.now()-L.t>300000){ const j=await lapi("/spon?place="+place); L=SPCACHE[place]={t:Date.now(),items:j.items||[]}; }
+    if(!L.items.length) return;
+    const it=L.items[Math.floor(Math.random()*L.items.length)];
+    const V=document.getElementById("view"); if(!V||V.querySelector(".spcard")||sponPlace(curPage())!==place) return;
+    const el=document.createElement("div"); el.className="spcard";
+    el.innerHTML=`<div class="splabel">Sponsored by</div><div class="sprow">${it.logo?`<img src="${esc(spLogo(it))}" alt="">`:""}<div class="spmid"><b>${esc(it.name)}</b>${it.tagline?`<span>${esc(it.tagline)}</span>`:""}</div>
+      ${it.link?`<button class="btn sm" onclick="sponTap(${it.id},'${esc(it.ltype)}','${esc(it.link)}')">${spBtn(it.ltype)}</button>`:""}</div>`;
+    const h=V.querySelector(".ghead,.ahead,.tbar"); if(h&&h.parentNode===V) h.after(el); else V.prepend(el);
+    fetch(LBASE()+"/spon/view",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ids:[it.id],dev:devId()}),keepalive:true}).catch(()=>{});
+  }catch(e){}
+}
+function sponTap(id,type,link){
+  fetch(LBASE()+"/spon/tap",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,dev:devId()}),keepalive:true}).catch(()=>{});
+  const url=type==="whatsapp"?"https://wa.me/"+link.replace(/\D/g,""):type==="call"?"tel:"+link:link;
+  if(type==="call") location.href=url; else window.open(url,"_blank","noopener");
+}
+
+/* ---------- admin: manage sponsors (in Chat › admin, under App Stats) ---------- */
+function sponsorsHTML(){ return `<h2 class="sec">🤝 Sponsors</h2><div id="spbox"><div class="loading">Loading…</div></div>`; }
+let SPADM=[];
+async function loadSponsors(){
+  const box=document.getElementById("spbox"); if(!box||!libOn()) return;
+  try{ const j=await lapi("/spon/admin"); SPADM=j.items||[]; if(!document.getElementById("spbox")) return;
+    const n=x=>(+x||0).toLocaleString(), today=j.today;
+    box.innerHTML=`<button class="btn full" onclick="spForm()">＋ Add a sponsor</button>`+(SPADM.length?SPADM.map(it=>{
+      const live=it.active&&(!it.start||it.start<=today)&&(!it.end||it.end>=today), ended=it.end&&it.end<today;
+      return `<div class="card spadm"><div class="sprow">${it.logo?`<img src="${esc(spLogo(it))}" alt="">`:""}<div class="spmid"><b>${esc(it.name)}</b><span>${SPPLACE[it.place]||""} · ${it.start||"now"} → ${it.end||"no end"}</span></div>
+        <span class="spst ${live?"on":""}">${live?"Showing":ended?"Ended":!it.active?"Paused":"Scheduled"}</span></div>
+        <div class="stg" style="margin-top:10px">${[[it.people,"People reached"],[it.views,"Times seen"],[it.taps,"Button taps"]].map(([v,l])=>`<div class="stt"><b>${n(v)}</b><span>${l}</span></div>`).join("")}</div>
+        <p class="small muted" style="margin:8px 0">Last 7 days: ${n(it.week.people)} people · ${n(it.week.views)} views · ${n(it.week.taps)} taps</p>
+        <div class="row" style="gap:6px"><button class="btn sm" style="flex:1" onclick="spReport(${it.id})">📋 Copy report</button><button class="btn ghost sm" style="flex:1" onclick="spForm(${it.id})">✏️ Edit</button><button class="btn ghost sm" onclick="spDel(${it.id})" aria-label="Delete">🗑</button></div></div>`; }).join("")
+      :`<div class="card"><p class="small muted" style="margin:0">No sponsors yet. When a business agrees to sponsor, add them here. Their card shows in the app, and you can send them a report of how many people saw it and tapped it.</p></div>`);
+  }catch(e){ box.innerHTML=`<p class="small muted">${esc(e.message)}</p>`; }
+}
+function spForm(id){
+  const it=SPADM.find(x=>x.id===id)||{}, v=k=>esc(it[k]||""), box=openPanel(id?"Edit sponsor":"Add a sponsor","‹ Back");
+  box.innerHTML=`<div class="card"><form onsubmit="event.preventDefault();spSave(this,${id||0})">
+   <label class="fl">Business name<input class="pfilter" name="name" maxlength="80" required placeholder="e.g. Uyo Music World" value="${v("name")}"></label>
+   <label class="fl">Short message (optional)<input class="pfilter" name="tagline" maxlength="140" placeholder="e.g. Keyboards & guitars · 10% off for choristers" value="${v("tagline")}"></label>
+   <label class="fl">Logo (optional)<input class="pfilter" name="logo" type="file" accept="image/*"></label>
+   ${it.logo?`<img src="${esc(spLogo(it))}" alt="" style="height:48px;border-radius:8px;margin:-4px 0 10px">`:""}
+   <div class="row" style="gap:8px"><label class="fl" style="flex:1">Button<select class="pfilter" name="ltype">${[["web","🔗 Website"],["whatsapp","💬 WhatsApp"],["call","📞 Phone call"]].map(([k,l])=>`<option value="${k}"${it.ltype===k?" selected":""}>${l}</option>`).join("")}</select></label>
+    <label class="fl" style="flex:1.4">Link or number<input class="pfilter" name="link" maxlength="300" placeholder="website or +234…" value="${v("link")}"></label></div>
+   <label class="fl">Where it shows<select class="pfilter" name="place">${Object.entries(SPPLACE).map(([k,l])=>`<option value="${k}"${(it.place||"games")===k?" selected":""}>${l}</option>`).join("")}</select></label>
+   <div class="row" style="gap:8px"><label class="fl" style="flex:1">Start (optional)<input class="pfilter" type="date" name="start" value="${v("start")}"></label><label class="fl" style="flex:1">End (optional)<input class="pfilter" type="date" name="end" value="${v("end")}"></label></div>
+   <label class="small" style="display:block;margin:2px 0 10px"><input type="checkbox" name="active"${it.id&&!it.active?"":" checked"}> Show this sponsor</label>
+   <p class="small ferr"></p><button class="btn full">${id?"Save":"Add sponsor"}</button></form></div>`;
+}
+async function spSave(f,id){
+  const g=n=>f.elements.namedItem(n), b=f.querySelector("button.btn"), er=f.querySelector(".ferr"), logo=g("logo").files[0];
+  if(logo&&logo.size>3*1048576) return er.textContent="The logo is too big (3 MB max).";
+  b.disabled=true; er.textContent="";
+  try{ const j=await lapi("/spon/save",{body:{id:id||undefined,name:g("name").value.trim(),tagline:g("tagline").value.trim(),ltype:g("ltype").value,link:g("link").value.trim(),place:g("place").value,start:g("start").value,end:g("end").value,active:g("active").checked}});
+    if(logo) await libXhr("/spon/logo?id="+j.id,logo,()=>{});
+    SPCACHE={}; closePanel(); alertLite("✅ Sponsor saved"); loadSponsors();
+  }catch(e){ er.textContent=e.message; b.disabled=false; }
+}
+function spDel(id){ sheet("Delete this sponsor and its numbers? This can't be undone.",[["🗑 Delete",async()=>{ try{ await lapi("/spon/delete",{body:{id}}); SPCACHE={}; loadSponsors(); }catch(e){ alertLite(e.message); } },"danger"]]); }
+function spReport(id){
+  const it=SPADM.find(x=>x.id===id); if(!it) return; const n=x=>(+x||0).toLocaleString();
+  const t=`📊 Sponsorship report: ${it.name}\nBrotherhood of the Cross and Star Choirs app\nShown in: ${(SPPLACE[it.place]||"").replace(/^\S+\s/,"")}\nPeriod: ${it.start||"start"} to ${it.end||"today"}\n\n👥 People reached: ${n(it.people)}\n👀 Times seen: ${n(it.views)}\n👆 Taps on your button: ${n(it.taps)}\n\nLast 7 days: ${n(it.week.people)} people, ${n(it.week.views)} views, ${n(it.week.taps)} taps.\n\nThank you for supporting the choirs! 🙏🎶`;
+  if(navigator.share) navigator.share({text:t}).catch(()=>{}); else if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=>alertLite("📋 Report copied. Paste it to the sponsor on WhatsApp."));
+}
+
+
+/* ============ LISTEN: songs + music player (keeps playing with the screen off) ============ */
+const SONGCATS=["Hymns","Choruses","Anthems","Short Pieces","Instrumentals","Other"];
+let SONGS={list:[],more:false,q:"",cat:"All",sort:"new",busy:false,review:0};
+let PL={queue:[],i:-1,shuffle:load("bcs_shuf")==="1",repeat:load("bcs_rep")||"off",counted:{},el:null};
+const songUrl=(s,auth)=>LBASE()+"/songs/get?id="+s.id+(auth&&TOKEN?"&t="+encodeURIComponent(TOKEN):"");
+const coverUrl=s=>s.cover?LBASE()+"/songs/cover?id="+s.id+"&v="+s.cover:"";
+const mmss=t=>{ t=Math.max(0,Math.floor(t||0)); return Math.floor(t/60)+":"+String(t%60).padStart(2,"0"); };
+const NOTE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
+const IC={play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',pause:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>',
+  next:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6l8.5 6L6 18zM16 6h2v12h-2z"/></svg>',prev:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 6l-8.5 6 8.5 6zM6 6h2v12H6z"/></svg>'};
+const coverHTML=(s,cls)=>s&&s.cover?`<img class="${cls}" src="${esc(coverUrl(s))}" alt="">`:`<span class="${cls} nocov">${NOTE}</span>`;
+
+function listenHTML(){
+  const chips=["All",...SONGCATS].map(c=>`<button class="chip${SONGS.cat===c?" on":""}" onclick="songCat('${esc(c)}')">${esc(c)}</button>`).join("");
+  return `<div class="ltools"><input class="pfilter" id="sgq" type="search" placeholder="Search songs, singers, choirs…" value="${esc(SONGS.q)}" oninput="songSearch(this.value)" enterkeyhint="search">
+    <div class="lbtns" id="sgbtns">${songBtns()}</div></div>
+   <div class="lchips">${chips}</div>
+   <div class="row sgtop"><div class="sgsort"><button class="${SONGS.sort==="new"?"on":""}" onclick="songSort('new')">New</button><button class="${SONGS.sort==="top"?"on":""}" onclick="songSort('top')">Most played</button></div>
+    <button class="btn sm" onclick="playList(0,false)">▶ Play all</button><button class="btn ghost sm" onclick="playList(0,true)">🔀</button></div>
+   <div id="sgl"><div class="loading">Loading…</div></div>`;
+}
+function songBtns(){ return `<button class="btn sm" onclick="songUpload()">＋ Upload song</button>${TOKEN?`<button class="btn ghost sm" onclick="songMine()">My uploads</button>`:""}${SONGS.review?`<button class="btn ghost sm" onclick="songReview()">📝 Review <span class="nb">${SONGS.review}</span></button>`:""}`; }
+let sgT; function songSearch(q){ SONGS.q=q; clearTimeout(sgT); sgT=setTimeout(loadSongs,300); }
+function songCat(c){ SONGS.cat=c; document.querySelectorAll(".lchips .chip").forEach(b=>b.classList.toggle("on",b.textContent===c)); loadSongs(); }
+function songSort(s){ SONGS.sort=s; document.querySelectorAll(".sgsort button").forEach(b=>b.classList.toggle("on",(b.textContent==="New")===(s==="new"))); loadSongs(); }
+function songRow(s,i){
+  const cur=PL.queue[PL.i], on=cur&&cur.id===s.id;
+  return `<div class="sgrow${on?" on":""}" data-id="${s.id}" onclick="playList(${i},false)">${coverHTML(s,"sgcov")}
+    <div class="lmid"><div class="lt">${esc(s.title)}</div><div class="small muted">${esc([s.artist,s.choirName].filter(Boolean).join(" · ")||s.cat)}</div>
+    ${s.status&&s.status!=="live"?`<span class="invb" style="margin:3px 0 0">⏳ Waiting for approval</span>`:""}</div>
+    <span class="small muted">${s.dur?mmss(s.dur):""}</span><span class="sgplay">${on&&PL.el&&!PL.el.paused?'<i class="eq"><b></b><b></b><b></b></i>':IC.play}</span></div>`;
+}
+async function loadSongs(){
+  const box=document.getElementById("sgl"); if(!box||!libOn()) return;
+  try{
+    if(TOKEN&&!ME) await getMe().catch(()=>{});
+    const j=await lapi("/songs?cat="+encodeURIComponent(SONGS.cat==="All"?"":SONGS.cat)+"&q="+encodeURIComponent(SONGS.q.trim())+"&sort="+SONGS.sort);
+    if(!document.getElementById("sgl")) return;
+    SONGS.list=j.items||[]; SONGS.more=!!j.more; SONGS.review=j.review||0;
+    const b=document.getElementById("sgbtns"); if(b) b.innerHTML=songBtns();
+    box.innerHTML=SONGS.list.length?`<div class="card lcard">${SONGS.list.map(songRow).join("")}</div>${SONGS.more?`<button class="btn ghost full" id="sgmore" onclick="moreSongs()">Show more</button>`:""}`
+      :`<div class="card" style="text-align:center"><div style="font-size:40px">🎧</div><p class="muted">${SONGS.q||SONGS.cat!=="All"?"No songs found. Try another word or category.":"No songs yet."}</p>${SONGS.q||SONGS.cat!=="All"?"":`<button class="btn" onclick="songUpload()">＋ Upload the first song</button>`}</div>`;
+  }catch(e){ box.innerHTML=errCard(e.message); }
+}
+async function moreSongs(){
+  if(SONGS.busy||!SONGS.more) return; SONGS.busy=true; const btn=document.getElementById("sgmore");
+  try{ const j=await lapi("/songs?cat="+encodeURIComponent(SONGS.cat==="All"?"":SONGS.cat)+"&q="+encodeURIComponent(SONGS.q.trim())+"&before="+SONGS.list[SONGS.list.length-1].id);
+    const start=SONGS.list.length; SONGS.list.push(...(j.items||[])); SONGS.more=!!j.more;
+    const c=document.querySelector("#sgl .lcard"); if(c) c.insertAdjacentHTML("beforeend",(j.items||[]).map((s,k)=>songRow(s,start+k)).join(""));
+    if(btn&&!SONGS.more) btn.remove(); }catch(e){ alertLite(e.message); }
+  SONGS.busy=false;
+}
+
+/* ---------- the player ---------- */
+function plEl(){
+  if(PL.el) return PL.el;
+  const a=PL.el=document.createElement("audio"); a.preload="auto"; a.id="bcsaudio"; document.body.appendChild(a);
+  a.addEventListener("ended",()=>{ if(PL.repeat==="one"){ a.currentTime=0; a.play(); } else plNext(true); });
+  a.addEventListener("play",plUI); a.addEventListener("pause",plUI);
+  a.addEventListener("timeupdate",plTime); a.addEventListener("loadedmetadata",plTime);
+  a.addEventListener("error",()=>{ if(PL.queue.length>1){ alertLite("Couldn't play this song. Skipping…"); setTimeout(()=>plNext(true),800); } else alertLite("Couldn't play this song. Check your internet."); });
+  if("mediaSession" in navigator){ const ms=navigator.mediaSession, h=(k,f)=>{ try{ ms.setActionHandler(k,f); }catch(e){} };
+    h("play",()=>a.play()); h("pause",()=>a.pause()); h("previoustrack",plPrev); h("nexttrack",()=>plNext(false));
+    h("seekto",d=>{ a.currentTime=d.seekTime; plTime(); }); h("seekbackward",d=>{ a.currentTime=Math.max(0,a.currentTime-(d.seekOffset||10)); }); h("seekforward",d=>{ a.currentTime=Math.min(a.duration||0,a.currentTime+(d.seekOffset||10)); }); }
+  return a;
+}
+function playList(i,shuffle){
+  if(!SONGS.list.length) return;
+  let q=SONGS.list.slice(); if(shuffle){ PL.shuffle=true; store("bcs_shuf","1"); }
+  if(shuffle){ for(let k=q.length-1;k>0;k--){ const r=Math.floor(Math.random()*(k+1)); [q[k],q[r]]=[q[r],q[k]]; } i=0; }
+  const cur=PL.queue[PL.i]; if(!shuffle&&cur&&cur.id===SONGS.list[i].id&&PL.el){ PL.el.paused?PL.el.play():PL.el.pause(); return; }
+  PL.queue=q; plStart(i);
+}
+function plStart(i){
+  const a=plEl(), s=PL.queue[i]; if(!s) return; PL.i=i;
+  a.src=s.src||songUrl(s,s.status!=="live"); a.play().catch(()=>{});
+  if(!s.src&&!PL.counted[s.id]&&s.status==="live"){ PL.counted[s.id]=1; fetch(LBASE()+"/songs/play",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:s.id})}).catch(()=>{}); }
+  if("mediaSession" in navigator){ const art=s.cover?[{src:coverUrl(s),sizes:"512x512"}]:[{src:"icon-512.png",sizes:"512x512",type:"image/png"}];
+    try{ navigator.mediaSession.metadata=new MediaMetadata({title:s.title,artist:[s.artist,s.choirName].filter(Boolean).join(" · ")||"BCS Choirs",album:s.cat||"BCS Choirs",artwork:art}); }catch(e){} }
+  plUI();
+}
+function plNext(auto){
+  if(!PL.queue.length) return; let n=PL.i+1;
+  if(PL.shuffle&&!auto) n=PL.i+1;
+  if(n>=PL.queue.length){ if(PL.repeat==="all"||!auto) n=0; else { PL.el.pause(); PL.el.currentTime=0; plUI(); return; } }
+  plStart(n);
+}
+function plPrev(){ const a=plEl(); if(a.currentTime>4){ a.currentTime=0; return; } plStart(PL.i>0?PL.i-1:PL.queue.length-1); }
+function plToggle(){ const a=plEl(); if(!a.src) return; a.paused?a.play():a.pause(); }
+function plRepeat(){ PL.repeat=PL.repeat==="off"?"all":PL.repeat==="all"?"one":"off"; store("bcs_rep",PL.repeat); plUI(); alertLite(PL.repeat==="off"?"Repeat off":PL.repeat==="all"?"🔁 Repeat all":"🔂 Repeat this song"); }
+function plShuffle(){ PL.shuffle=!PL.shuffle; store("bcs_shuf",PL.shuffle?"1":"0");
+  if(PL.shuffle&&PL.queue.length>1){ const cur=PL.queue[PL.i], rest=PL.queue.filter((_,k)=>k!==PL.i); for(let k=rest.length-1;k>0;k--){ const r=Math.floor(Math.random()*(k+1)); [rest[k],rest[r]]=[rest[r],rest[k]]; } PL.queue=[cur,...rest]; PL.i=0; }
+  plUI(); alertLite(PL.shuffle?"🔀 Shuffle on":"Shuffle off"); }
+function plBarPos(){
+  const bar=document.getElementById("mini"); if(!bar) return; const nav=document.querySelector("nav.tabs");
+  const hide=!PL.queue.length||["music","room","reels","reel"].includes(curPage());
+  bar.hidden=hide; bar.style.bottom=(nav?nav.offsetHeight:0)+"px"; document.body.classList.toggle("hasmini",!hide);
+  document.body.style.setProperty("--minih",hide?"0px":bar.offsetHeight+"px");
+}
+function plUI(){
+  const a=PL.el, s=PL.queue[PL.i]; if(!s) return;
+  let bar=document.getElementById("mini");
+  if(!bar){ bar=document.createElement("div"); bar.id="mini"; document.body.appendChild(bar); window.addEventListener("resize",plBarPos); window.addEventListener("hashchange",()=>setTimeout(plBarPos,50)); }
+  const playing=a&&!a.paused;
+  bar.innerHTML=`<div class="mprog"><i id="mprog"></i></div><div class="mrow" onclick="plFull()">${coverHTML(s,"mcov")}<div class="lmid"><div class="lt">${esc(s.title)}</div><div class="small">${esc([s.artist,s.choirName].filter(Boolean).join(" · ")||s.cat)}</div></div>
+    <button class="mbtn" onclick="event.stopPropagation();plPrev()" aria-label="Previous">${IC.prev}</button><button class="mbtn big" onclick="event.stopPropagation();plToggle()" aria-label="${playing?"Pause":"Play"}">${playing?IC.pause:IC.play}</button><button class="mbtn" onclick="event.stopPropagation();plNext(false)" aria-label="Next">${IC.next}</button></div>`;
+  plBarPos(); plTime();
+  document.querySelectorAll(".sgrow").forEach(r=>{ const on=+r.dataset.id===s.id; r.classList.toggle("on",on); const p=r.querySelector(".sgplay"); if(p) p.innerHTML=on&&playing?'<i class="eq"><b></b><b></b><b></b></i>':IC.play; });
+  if(document.getElementById("fullpl")) plFullFill();
+  if("mediaSession" in navigator) try{ navigator.mediaSession.playbackState=playing?"playing":"paused"; }catch(e){}
+}
+function plTime(){
+  const a=PL.el; if(!a) return; const d=a.duration||((PL.queue[PL.i]||{}).dur)||0, t=a.currentTime||0;
+  const m=document.getElementById("mprog"); if(m) m.style.width=(d?t/d*100:0)+"%";
+  const sk=document.getElementById("fpseek"); if(sk&&!sk._drag){ sk.max=Math.max(1,Math.floor(d)); sk.value=Math.floor(t); }
+  const c=document.getElementById("fpcur"), e=document.getElementById("fpdur"); if(c) c.textContent=mmss(t); if(e) e.textContent=mmss(d);
+  if("mediaSession" in navigator&&d&&isFinite(d)) try{ navigator.mediaSession.setPositionState({duration:d,playbackRate:a.playbackRate||1,position:Math.min(t,d)}); }catch(e){}
+}
+function plFull(){
+  let ov=document.getElementById("fullpl"); if(!ov){ ov=document.createElement("div"); ov.id="fullpl"; document.body.appendChild(ov); }
+  plFullFill(); requestAnimationFrame(()=>ov.classList.add("open"));
+  history.pushState({fullpl:1},""); window.addEventListener("popstate",plFullClose,{once:true});
+}
+function plFullClose(){ const ov=document.getElementById("fullpl"); if(ov){ ov.classList.remove("open"); setTimeout(()=>ov.remove(),250); } }
+function plFullFill(){
+  const ov=document.getElementById("fullpl"), s=PL.queue[PL.i], a=PL.el; if(!ov||!s) return; const playing=a&&!a.paused;
+  const adm=isAdmin();
+  ov.innerHTML=`<div class="fphead"><button class="mbtn" onclick="history.back()" aria-label="Close">⌄</button><span class="small">Now playing · ${PL.i+1} of ${PL.queue.length}</span>${s.protected?"<span></span>":`<button class="mbtn" onclick="songShare(${s.id})" aria-label="Share">↗︎</button>`}</div>
+   <div class="fpcov">${coverHTML(s,"fpimg")}</div>
+   <div class="fptitle">${esc(s.title)}</div><div class="fpart">${esc([s.artist,s.choirName].filter(Boolean).join(" · ")||s.cat)}</div>
+   <input type="range" id="fpseek" class="fpseek" min="0" max="${Math.max(1,Math.floor(a&&a.duration||s.dur||1))}" value="${Math.floor(a?a.currentTime:0)}"
+     oninput="this._drag=1;document.getElementById('fpcur').textContent=mmss(this.value)" onchange="PL.el.currentTime=+this.value;this._drag=0">
+   <div class="fptimes"><span id="fpcur">0:00</span><span id="fpdur">${mmss(s.dur)}</span></div>
+   <div class="fpctl"><button class="mbtn${PL.shuffle?" act":""}" onclick="plShuffle()" aria-label="Shuffle">🔀</button><button class="mbtn" onclick="plPrev()">${IC.prev}</button>
+    <button class="fpplay" onclick="plToggle()">${playing?IC.pause:IC.play}</button><button class="mbtn" onclick="plNext(false)">${IC.next}</button>
+    <button class="mbtn${PL.repeat!=="off"?" act":""}" onclick="plRepeat()" aria-label="Repeat">${PL.repeat==="one"?"🔂":"🔁"}</button></div>
+   <div class="fpmore">${s.protected?`<span class="small" style="color:#ffffffb0">🔒 Your purchase · plays only in this app</span>`:`<a class="btn ghost sm" href="${esc(songUrl(s,s.status!=="live"))}&dl=1" download>⬇️ Download</a>`}${adm&&!s.protected?`<button class="btn ghost sm" onclick="songEdit(${s.id})">✏️ Edit</button><button class="btn ghost sm" onclick="songDel(${s.id})">🗑 Delete</button>`:""}</div>
+   <div class="sth" style="color:#fff9">Up next</div>
+   <div class="fpq">${PL.queue.map((q,k)=>`<div class="fpqi${k===PL.i?" on":""}" onclick="plStart(${k})"><span>${k+1}</span><b>${esc(q.title)}</b><small>${q.dur?mmss(q.dur):""}</small></div>`).join("")}</div>`;
+  plTime();
+}
+function songShare(id){ const s=PL.queue.find(x=>x.id===id)||{}, url=location.href.split("#")[0].split("?")[0]+"#listen", t="🎧 Listen to “"+s.title+"”"+(s.artist?" by "+s.artist:"")+" on the BCS Choirs app";
+  if(navigator.share) navigator.share({title:s.title,text:t,url}).catch(()=>{}); else if(navigator.clipboard) navigator.clipboard.writeText(t+"\n"+url).then(()=>alertLite("Link copied")); }
+
+/* ---------- upload / review / manage ---------- */
+async function songUpload(){
+  if(!TOKEN) return sheet("Sign in to upload songs.",[["Sign in or register",goSignIn]]);
+  const box=openPanel("Upload a song","‹ Back"); try{ await getMe(); }catch(e){}
+  if(!ME){ box.innerHTML=`<div class="card"><p>Please sign in again to upload.</p><button class="btn" onclick="closePanel();goSignIn()">Sign in</button></div>`; return; }
+  const mine=(ME.rooms||[]).filter(r=>inRoomS(r.status)).map(r=>r.choir_id), opt=c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`;
+  box.innerHTML=`<div class="card"><form onsubmit="event.preventDefault();songSend(this)">
+   <label class="fl">Song file (MP3, M4A, WAV · up to 40 MB)<input class="pfilter" name="file" type="file" accept="audio/*,.mp3,.m4a,.wav,.aac,.ogg" required onchange="songPicked(this)"></label>
+   <label class="fl">Title<input class="pfilter" name="title" maxlength="120" required placeholder="e.g. Abasi Ọbọñ Kpukpru Ọbọñ"></label>
+   <label class="fl">Singer / composer (optional)<input class="pfilter" name="artist" maxlength="120" placeholder="e.g. 21 Mbak Road Bethel Choir"></label>
+   <label class="fl">Choir (optional)<select name="choir" class="pfilter"><option value="">— Not one choir —</option>${mine.length?`<optgroup label="My choir">${mine.map(id=>D.byId[id]).filter(Boolean).map(opt).join("")}</optgroup>`:""}<optgroup label="All choirs">${D.choirs.filter(c=>!mine.includes(c.id)).map(opt).join("")}</optgroup></select></label>
+   <label class="fl">Category<select name="cat" class="pfilter">${SONGCATS.map(c=>`<option>${c}</option>`).join("")}</select></label>
+   <label class="fl">Cover picture (optional)<input class="pfilter" name="cover" type="file" accept="image/*"></label>
+   ${isAdmin()?`<label class="small" style="display:block;margin:2px 0 8px"><input type="checkbox" name="notify" checked> 🔔 Notify everyone</label>`:""}
+   <label class="small" style="display:flex;gap:8px;margin:4px 0 10px"><input type="checkbox" required> This is our own recording, or we have the right to share it.</label>
+   <div class="rprog" hidden><div></div></div><p class="small muted rpct" style="margin:0"></p><p class="small ferr"></p>
+   <button class="btn full">Upload</button></form></div>
+   <p class="small muted" style="text-align:center">${isAdmin()?"Your songs go live straight away.":"The app admin checks every song before it shows for everyone. You can send up to 5 a day."}</p>`;
+}
+function songPicked(inp){ const f=inp.files[0], form=inp.form; if(!f) return; const t=form.elements.namedItem("title");
+  if(!t.value) t.value=f.name.replace(/\.[^.]+$/,"").replace(/[_-]+/g," ").trim();
+  form._dur=0; const u=URL.createObjectURL(f), a=new Audio(); a.preload="metadata"; a.onloadedmetadata=()=>{ form._dur=isFinite(a.duration)?Math.round(a.duration):0; URL.revokeObjectURL(u); }; a.src=u; }
+async function songSend(f){
+  const g=n=>f.elements.namedItem(n), file=g("file").files[0], cover=g("cover").files[0], b=f.querySelector("button.btn"), er=f.querySelector(".ferr"), bar=f.querySelector(".rprog"), pct=f.querySelector(".rpct");
+  if(!file) return er.textContent="Please choose the song file.";
+  if(file.size>40*1048576) return er.textContent=`That file is ${(file.size/1048576).toFixed(0)} MB. The limit is 40 MB.`;
+  if(cover&&cover.size>3*1048576) return er.textContent="The cover picture is too big (3 MB max).";
+  const ch=g("choir").value, notify=!!(g("notify")&&g("notify").checked); b.disabled=true; er.textContent="";
+  try{
+    const {id}=await lapi("/songs/new",{body:{title:g("title").value.trim(),artist:g("artist").value.trim(),choir:ch,choirName:ch&&D.byId[ch]?D.byId[ch].name:"",cat:g("cat").value,dur:f._dur||0}});
+    if(cover) await libXhr(`/songs/file?id=${id}&part=cover`,cover,()=>{});
+    bar.hidden=false;
+    const j=await libXhr(`/songs/file?id=${id}&part=audio&name=${encodeURIComponent(file.name)}${notify?"&notify=1":""}`,file,p=>{ bar.firstElementChild.style.width=Math.round(p*100)+"%"; pct.textContent=p<1?`Uploading ${fmtMB(file.size)}… ${Math.round(p*100)}% (keep the app open)`:"Finishing…"; });
+    closePanel(); alertLite(j.status==="live"?"✅ Song added":"⏳ Sent! It will show once the app admin approves it."); loadSongs();
+  }catch(e){ er.textContent=e.message; b.disabled=false; b.textContent="Try again"; }
+}
+async function songMine(){
+  const box=openPanel("My uploads","‹ Back");
+  try{ const j=await lapi("/songs/mine"); const L=j.items||[];
+    box.innerHTML=L.length?`<div class="card lcard">${L.map(s=>`<div class="sgrow" style="cursor:default">${coverHTML(s,"sgcov")}<div class="lmid"><div class="lt">${esc(s.title)}</div><div class="small muted">${s.status==="live"?`✅ Live · played ${s.plays} time${s.plays===1?"":"s"}`:"⏳ Waiting for approval"}</div></div>${s.status!=="live"?`<button class="btn ghost sm" onclick="songDel(${s.id},1)">Delete</button>`:""}</div>`).join("")}</div>`
+      :`<div class="card"><p class="muted" style="margin:0">You haven't uploaded any songs yet.</p></div>`;
+  }catch(e){ box.innerHTML=errCard(e.message); }
+}
+async function songReview(){
+  const box=openPanel("Review songs","‹ Back");
+  try{ const j=await lapi("/songs/review"); const L=j.items||[];
+    box.innerHTML=L.length?L.map(s=>`<div class="card"><span class="gcat">${esc(s.cat)}</span><div style="font-weight:700;margin:6px 0 2px">${esc(s.title)}</div>
+      <div class="small muted">${esc([s.artist,s.choirName].filter(Boolean).join(" · "))}${s.dur?" · "+mmss(s.dur):""} · ${fmtMB(s.fsize)}</div><div class="small muted">Sent by <b>${esc(s.upName||"")}</b></div>
+      <audio controls preload="none" src="${esc(songUrl(s,true))}" style="width:100%;margin:8px 0"></audio>
+      <label class="small" style="display:block;margin:4px 0 8px"><input type="checkbox" id="sgn${s.id}" checked> 🔔 Notify everyone</label>
+      <div class="row"><button class="btn sm" onclick="songDecide(${s.id},'approve',this)">✅ Approve</button><button class="btn ghost sm" onclick="songDecide(${s.id},'decline',this)">Decline</button></div></div>`).join("")
+      :`<div class="card"><p class="muted" style="margin:0">Nothing to review. 🙏</p></div>`;
+  }catch(e){ box.innerHTML=errCard(e.message); }
+}
+async function songDecide(id,action,btn){ btn.disabled=true; const n=document.getElementById("sgn"+id);
+  try{ await lapi("/songs/review",{body:{id,action,notify:!!(n&&n.checked)}}); btn.closest(".card").remove(); SONGS.review=Math.max(0,SONGS.review-1);
+    const b=document.getElementById("sgbtns"); if(b) b.innerHTML=songBtns(); alertLite(action==="approve"?"✅ Approved":"Declined"); loadSongs(); }catch(e){ alertLite(e.message); btn.disabled=false; } }
+function songDel(id,mine){ sheet("Delete this song? This can't be undone.",[["🗑 Delete",async()=>{ try{ await lapi("/songs/delete",{body:{id}});
+  if(PL.queue[PL.i]&&PL.queue[PL.i].id===id){ PL.el.pause(); PL.queue.splice(PL.i,1); PL.i=Math.min(PL.i,PL.queue.length-1); if(PL.queue.length) plStart(Math.max(0,PL.i)); else { history.back(); const m=document.getElementById("mini"); if(m) m.remove(); document.body.classList.remove("hasmini"); } }
+  alertLite("Deleted"); if(mine) songMine(); loadSongs(); }catch(e){ alertLite(e.message); } },"danger"]]); }
+function songEdit(id){
+  const s=PL.queue.find(x=>x.id===id); if(!s) return; history.back();
+  setTimeout(()=>{ const box=openPanel("Edit song","‹ Back");
+    box.innerHTML=`<div class="card"><form onsubmit="event.preventDefault();songSave(this,${id})">
+     <label class="fl">Title<input class="pfilter" name="title" maxlength="120" required value="${esc(s.title)}"></label>
+     <label class="fl">Singer / composer<input class="pfilter" name="artist" maxlength="120" value="${esc(s.artist)}"></label>
+     <label class="fl">Category<select name="cat" class="pfilter">${SONGCATS.map(c=>`<option${s.cat===c?" selected":""}>${c}</option>`).join("")}</select></label>
+     <p class="small ferr"></p><button class="btn full">Save</button></form></div>`; },300);
+}
+async function songSave(f,id){ const g=n=>f.elements.namedItem(n).value.trim(), s=PL.queue.find(x=>x.id===id)||{};
+  try{ await lapi("/songs/edit",{body:{id,title:g("title"),artist:g("artist"),cat:g("cat"),choir:s.choir||"",choirName:s.choirName||""}});
+    Object.assign(s,{title:g("title"),artist:g("artist"),cat:g("cat")}); closePanel(); alertLite("Saved"); plUI(); loadSongs(); }catch(e){ f.querySelector(".ferr").textContent=e.message; } }
+
+
+/* ============ PROTECTED PURCHASES: paid music opens only inside the app ============ */
+const PCACHE="bcs-purchases";
+const savedMeta=()=>{ try{ return JSON.parse(load("bcs_saved")||"{}"); }catch(e){ return {}; } };
+const setSaved=m=>store("bcs_saved",JSON.stringify(m));
+const pkey=id=>new URL("purchase/"+id,location.href).href;
+const pkind=it=>fileKind(it.ftype,it.fname);
+async function isSaved(id){ try{ const c=await caches.open(PCACHE); return !!(await c.match(pkey(id))); }catch(e){ return false; } }
+async function getPurchase(it,save){
+  try{ const c=await caches.open(PCACHE), hit=await c.match(pkey(it.id)); if(hit) return await hit.blob(); }catch(e){}
+  if(!TOKEN) throw new Error("Please sign in to open your purchase.");
+  let r; try{ r=await fetch(LBASE()+"/store/get?id="+it.id+"&part=full",{headers:{Authorization:"Bearer "+TOKEN}}); }catch(e){ throw new Error("Couldn't connect. Check your internet, or save it for offline next time."); }
+  if(!r.ok) throw new Error((await r.text().catch(()=>""))||"Couldn't open this purchase.");
+  const blob=await r.blob();
+  if(save) await savePurchase(it,blob);
+  return blob;
+}
+async function savePurchase(it,blob){
+  const c=await caches.open(PCACHE); await c.put(pkey(it.id),new Response(blob,{headers:{"Content-Type":it.ftype||blob.type||"application/octet-stream"}}));
+  const m=savedMeta(); m[it.id]={id:it.id,title:it.title,seller:it.seller,choirName:it.choirName,kind:it.kind,ftype:it.ftype,fname:it.fname,fsize:it.fsize,price:it.price,composer:it.composer,voicing:it.voicing,key:it.key}; setSaved(m);
+}
+async function toggleSaved(id,btn){
+  const it=STORE.cur&&STORE.cur.id===id?STORE.cur:savedMeta()[id]; if(!it) return;
+  btn.disabled=true;
+  try{
+    if(await isSaved(id)){ const c=await caches.open(PCACHE); await c.delete(pkey(id)); const m=savedMeta(); delete m[id]; setSaved(m); alertLite("Removed from this phone"); }
+    else{ btn.textContent="Saving…"; await getPurchase(it,true); alertLite("💾 Saved. It now opens even without internet."); }
+  }catch(e){ alertLite(e.message); }
+  btn.disabled=false; btn.innerHTML=(await isSaved(id))?"✓ Saved offline · remove":"💾 Save for offline";
+}
+const wmText=()=>ME&&ME.user?`Bought by ${ME.user.name} · ${ME.user.phone||""}`:"BCS Choirs · Music Store";
+function watermark(ctx,w,h){
+  const t=wmText(), fs=Math.max(14,Math.round(w/32));
+  ctx.save(); ctx.font=`600 ${fs}px sans-serif`; ctx.fillStyle="rgba(122,46,61,.13)"; ctx.translate(w/2,h/2); ctx.rotate(-Math.PI/6);
+  const tw=ctx.measureText(t).width+fs*4;
+  for(let y=-h;y<h;y+=fs*7) for(let x=-w-((y/(fs*7))%2?tw/2:0);x<w;x+=tw) ctx.fillText(t,x,y);
+  ctx.restore();
+  ctx.save(); ctx.font=`600 ${Math.round(fs*.8)}px sans-serif`; ctx.fillStyle="rgba(122,46,61,.55)"; ctx.textAlign="center"; ctx.fillText(t+" · BCS Choirs app",w/2,h-fs*.7); ctx.restore();
+}
+function viewerOpen(title){
+  let ov=document.getElementById("viewer"); if(ov) ov.remove();
+  ov=document.createElement("div"); ov.id="viewer"; ov.oncontextmenu=e=>e.preventDefault();
+  ov.innerHTML=`<div class="vhead"><button class="mbtn" onclick="history.back()" aria-label="Close">✕</button><b>${esc(title)}</b><span class="small">🔒 In-app only</span></div><div class="vbody" id="vbody"><div class="loading" style="color:#fff">Opening…</div></div>`;
+  document.body.appendChild(ov); document.body.classList.add("noscroll");
+  history.pushState({viewer:1},""); window.addEventListener("popstate",viewerClose,{once:true});
+  return document.getElementById("vbody");
+}
+function viewerClose(){ const ov=document.getElementById("viewer"); if(ov){ ov.querySelectorAll("video").forEach(v=>{ v.pause(); URL.revokeObjectURL(v.src); }); ov.remove(); } document.body.classList.remove("noscroll"); }
+let PDFJS=null;
+async function pdfLib(){ if(PDFJS) return PDFJS; const lib=await import(new URL("pdf.min.js",location.href).href); lib.GlobalWorkerOptions.workerSrc=new URL("pdf.worker.min.js",location.href).href; return PDFJS=lib; }
+async function openPurchase(id){
+  const it=STORE.cur&&STORE.cur.id===id?STORE.cur:savedMeta()[id]; if(!it) return;
+  if(TOKEN&&!ME) await getMe().catch(()=>{});
+  const k=pkind(it);
+  if(k==="audio"){
+    try{ alertLite("Loading…"); const blob=await getPurchase(it,false);
+      PL.queue=[{id:"p"+it.id,title:it.title,artist:it.seller,choirName:it.choirName,cat:it.kind,cover:0,status:"store",src:URL.createObjectURL(blob),protected:true}]; plStart(0); plFull();
+    }catch(e){ alertLite(e.message); } return;
+  }
+  const box=viewerOpen(it.title);
+  try{
+    const blob=await getPurchase(it,false); if(!document.getElementById("vbody")) return;
+    const W=Math.min(box.clientWidth||window.innerWidth,900), dpr=Math.min(2,window.devicePixelRatio||1);
+    if(k==="pdf"){
+      const lib=await pdfLib(), doc=await lib.getDocument({data:new Uint8Array(await blob.arrayBuffer())}).promise; box.innerHTML="";
+      for(let n=1;n<=doc.numPages;n++){
+        if(!document.getElementById("vbody")) return;
+        const pg=await doc.getPage(n), v1=pg.getViewport({scale:1}), vp=pg.getViewport({scale:W*dpr/v1.width});
+        const cv=document.createElement("canvas"); cv.width=vp.width; cv.height=vp.height; cv.style.width=W+"px"; box.appendChild(cv);
+        const ctx=cv.getContext("2d"); await pg.render({canvasContext:ctx,viewport:vp}).promise; watermark(ctx,cv.width,cv.height);
+        const lab=document.createElement("div"); lab.className="vpg"; lab.textContent=`Page ${n} of ${doc.numPages}`; box.appendChild(lab);
+      }
+    }else if(k==="image"){
+      const img=new Image(), u=URL.createObjectURL(blob); await new Promise((ok,no)=>{ img.onload=ok; img.onerror=no; img.src=u; });
+      const sc=Math.min(1,W*dpr/img.width)||1, cv=document.createElement("canvas"); cv.width=img.width*sc; cv.height=img.height*sc; cv.style.width=Math.min(W,cv.width/dpr)+"px";
+      const ctx=cv.getContext("2d"); ctx.drawImage(img,0,0,cv.width,cv.height); URL.revokeObjectURL(u); watermark(ctx,cv.width,cv.height); box.innerHTML=""; box.appendChild(cv);
+    }else if(k==="video"){
+      box.innerHTML=`<div class="vvid"><video controls playsinline controlsList="nodownload noremoteplayback" disablePictureInPicture src="${URL.createObjectURL(blob)}"></video><div class="vwm">${esc(wmText())}</div></div>`;
+    }else box.innerHTML=`<p style="color:#fff">This file can't be shown here.</p>`;
+  }catch(e){ if(document.getElementById("vbody")) box.innerHTML=`<div class="card"><p style="margin:0">${esc(e.message||"Couldn't open this file.")}</p></div>`; }
+}
+/* offline: show saved purchases even without internet */
+function savedRow(m){ return `<a class="lrow" href="#song/${m.id}"><span class="lic">${SKI[m.kind]||"🎼"}</span><div class="lmid"><div class="lt">${esc(m.title)}</div><div class="small muted">by ${esc(m.seller||"")} · 💾 saved on this phone</div></div></a>`; }
 
 /* ============ CHOIR ATTENDANCE ============ */
 const ATTEV={md:["🌅","Morning Devotion"],wp:["🕯️","Watch & Pray"],ds:["⛪","Sunday Divine Service"],combined:["🤝","Combined activity"]};
@@ -3157,13 +3866,15 @@ let ready=false;
 function render(){ renderCore(); try{ afterRender(); }catch(e){} }
 function renderCore(){
   if(!ready) return;
+  if(location.hash==="#listen"){ LIB.side="listen"; store("bcs_libside","listen"); history.replaceState(null,"","#library"); }
+  if(["reels","reel"].includes(curPage())&&PL.el&&!PL.el.paused) PL.el.pause();
   updateBell();
   const q=qEl.value.trim();
   clr.style.display=q?"block":"none";
   const h=decodeURIComponent((location.hash||"#home").slice(1));
   let [page,...rest]=h.split("/"); const arg=rest.join("/"); if(page==="clash") page="games";
-  document.querySelectorAll("nav.tabs a").forEach(a=>a.classList.toggle("on",a.dataset.t===(page==="choir"?"choirs":page==="office"?"fellowship":page==="clash"?"games":page==="gist"?"gists":page==="room"?"chat":page==="reel"?"reels":page==="doc"?"library":page==="tuner"||page==="metronome"?"music":page)));
-  const isHome=!q&&(page==="home"||!["fellowship","choirs","events","choir","office","music","gists","gist","chat","room","reels","reel","attendance","games","library","doc","tuner","metronome"].includes(page));
+  document.querySelectorAll("nav.tabs a").forEach(a=>a.classList.toggle("on",a.dataset.t===(page==="choir"?"choirs":page==="office"?"fellowship":page==="clash"?"games":page==="gist"?"gists":page==="room"?"chat":page==="reel"?"reels":page==="doc"||page==="song"||page==="paid"?"library":page==="tuner"||page==="metronome"?"music":page)));
+  const isHome=!q&&(page==="home"||!["fellowship","choirs","events","choir","office","music","gists","gist","chat","room","reels","reel","attendance","games","library","doc","tuner","metronome","song","paid"].includes(page));
   document.body.classList.toggle("music",!q&&page==="music");
   document.body.classList.toggle("room",!q&&page==="room");
   const isReels=!q&&(page==="reels"||page==="reel");
@@ -3178,13 +3889,16 @@ function renderCore(){
   document.body.classList.toggle("show-search",page==="choirs"||!!q);
   if(q){ V.innerHTML=viewSearch(q); return; }
   if(page==="music"){V.innerHTML=viewMusic();window.scrollTo(0,document.body.scrollHeight);return;}
-  V.innerHTML = isReels?viewReels(): page==="attendance"?viewAttendance(arg): page==="games"?viewClash(): page==="fellowship"?viewFellowship(): page==="choirs"?viewChoirs(): page==="events"?viewEvents(): page==="gists"?viewGists(): page==="gist"?viewGist(arg): page==="library"?viewLibrary(): page==="tuner"?viewTuner(): page==="metronome"?viewMetronome(): page==="doc"?viewDoc(arg): page==="music"?viewMusic(): page==="chat"?viewChat(): page==="room"?viewRoom(arg):
+  V.innerHTML = isReels?viewReels(): page==="attendance"?viewAttendance(arg): page==="games"?viewClash(): page==="fellowship"?viewFellowship(): page==="choirs"?viewChoirs(): page==="events"?viewEvents(): page==="gists"?viewGists(): page==="gist"?viewGist(arg): page==="library"?viewLibrary(): page==="tuner"?viewTuner(): page==="metronome"?viewMetronome(): page==="doc"?viewDoc(arg): page==="song"?viewSong(arg): page==="paid"?viewPaid(arg): page==="music"?viewMusic(): page==="chat"?viewChat(): page==="room"?viewRoom(arg):
     page==="choir"?viewChoir(arg): page==="office"?viewOffice(arg): viewHome();
   if(page==="tuner"&&!q) pipeRow();
+  if(!q) loadSponsor(sponPlace(page));
   if((page==="gists"||page==="gist")&&chatOn()) loadEventMeta();
   if(page==="gists"&&!q){ loadHub(); loadSubInfo(); }
   if(isReels) loadReels(page==="reel"?arg:"");
-  else if(page==="library"){ if(LIB.side==="archive") loadLib(); }
+  else if(page==="library"){ if(LIB.side==="archive") loadLib(); else if(LIB.side==="listen") loadSongs(); else loadStore(); }
+  else if(page==="song") loadSong(arg);
+  else if(page==="paid") loadPaid(arg);
   else if(page==="doc") loadDoc(arg);
   else if(page==="attendance") loadAttendance();
   else if(page==="games") loadClash();
@@ -3214,7 +3928,7 @@ clr.addEventListener("click",()=>{qEl.value="";render();qEl.focus()});
 window.addEventListener("hashchange",()=>{EDITING="";if(qEl.value){qEl.value="";}glide(()=>{render();window.scrollTo(0,0)})});
 
 /* ---- native-feeling page glide: pages slide forward/back, the tab bubble travels, a choir's name flies into its page ---- */
-const PARENT={choir:"choirs",office:"fellowship",gist:"gists",room:"chat",reel:"reels",doc:"library",tuner:"music",metronome:"music"};
+const PARENT={choir:"choirs",office:"fellowship",gist:"gists",room:"chat",reel:"reels",doc:"library",song:"library",paid:"library",tuner:"music",metronome:"music"};
 let VTPREV=curHash();
 function curHash(){ return decodeURIComponent((location.hash||"#home").slice(1)); }
 function glide(update){
