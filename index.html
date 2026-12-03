@@ -94,6 +94,7 @@ h2.sec:first-child{margin-top:4px}
 .chead .badge{display:inline-block;background:#fff;color:var(--accent);font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 11px;margin-bottom:10px}
 .chead h1{font-family:var(--serif);font-size:24px;margin:0 0 6px;line-height:1.2}
 .chead .loc{opacity:.85;font-size:14px}
+.hphoto{display:block;margin:4px 0 12px}.hphoto img{width:100%;display:block;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.18);background:#eee}
 .chead .cphoto{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #fff;margin-bottom:10px}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .fact{background:#fbf5f6;border-radius:12px;padding:10px 12px}
@@ -1067,7 +1068,7 @@ function viewChoir(id){
   const facts=[["Division",c.division],["Approx. strength",c.strength],["Founded",c.founded],["Rehearsal venue",c.venue],["Rehearsals",c.rehearsal]].filter(f=>f[1]);
   const execRow=(e,isPast)=>`<div class="exec">${avatar(e.name,"","av sm")}<div style="min-width:0;flex:1"><div class="r">${esc(e.role)}</div><div class="n">${esc(e.name)}</div>${e.term?`<div class="small muted">${esc(e.term)}</div>`:""}${isPast&&e.bio?`<div class="pbio"><b>About:</b> ${esc(e.bio)}</div>`:""}</div>${e.phone?`<a class="tel" href="tel:${esc(e.phone.replace(/[^\d+]/g,""))}">📞 Call</a>`:""}${!isPast&&e.bio?`<button type="button" class="abt" onclick="askAbout(${JSON.stringify(e.role+" "+e.name+" of "+c.name).replace(/"/g,"&quot;")})">ℹ️ About</button>`:""}</div>`;
   return `<button class="back" onclick="history.length>1?history.back():location.hash='#choirs'">‹ Back</button>
-  <div class="chead">${c.photo?`<img class="cphoto" src="${esc(imgUrl(c.photo))}" alt="">`:""}
+  <div class="chead">
     ${c.division?`<div class="badge" style="${divStyle(c.division)};background:var(--dcs);color:var(--dc)">${esc(c.division)}</div>`:""}<h1 style="view-transition-name:choirname">${esc(c.name)}</h1><div class="loc">${esc(loc)}</div></div>
   ${chatOn()&&!isSabbath(c)?`<a class="btn full" style="margin-bottom:14px" href="#room/${slug(c.id)}">💬 Open the choir's chat room</a>`:""}
   <div id="attc"></div>
@@ -1087,6 +1088,7 @@ function viewChoir(id){
       <p class="small muted pnone" style="display:none">No past executive matches that.</p>`
     :`<p class="small muted">Past executives will be added soon.</p>`}</div>
   <div class="card"><h2 class="sec" style="margin-top:0">A Brief History of the Choir</h2>
+    ${c.photo?`<a href="${esc(imgUrl(c.photo))}" target="_blank" rel="noopener" class="hphoto"><img src="${esc(imgUrl(c.photo))}" alt="${esc(c.name)}" loading="lazy" onerror="this.closest('.hphoto').remove()"></a>`:""}
     ${c.history?`<p class="pre">${esc(c.history)}</p>`:""}
     ${ach.length?ach.map(a=>`<div class="ach"><div class="yr">${esc(a.year||"—")}</div><div><div style="font-weight:700">${esc(a.pos)}${a.pos&&a.comp?" — ":""}${esc(a.comp)}</div>
       <div class="small muted">${[a.level,a.division].filter(Boolean).map(esc).join(" · ")}</div>${a.details?`<p class="small pre">${esc(a.details)}</p>`:""}</div></div>`).join(""):c.history?"":`<p class="small muted">The choir's history will be added soon.</p>`}</div>
