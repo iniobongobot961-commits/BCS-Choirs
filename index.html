@@ -740,6 +740,51 @@ body.hasmini main{padding-bottom:calc(var(--navh,110px) + 24px + var(--minih,64p
 .vvid{position:relative;width:100%}.vvid video{width:100%;max-height:80vh;background:#000;border-radius:8px}
 .vwm{position:absolute;left:0;right:0;top:12px;text-align:center;font-size:12px;color:#ffffff70;pointer-events:none}
 body.noscroll{overflow:hidden}
+
+/* ===== side panel: the page buttons stand down the left, scroll up and down ===== */
+:root{--navw:calc(74px + env(safe-area-inset-left));--navh:0px}
+body{padding-left:var(--navw)}
+nav.tabs{top:0;bottom:0;left:0;right:auto;width:var(--navw);z-index:21;display:block;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;border:0;box-shadow:4px 0 18px rgba(52,24,30,.18);padding:calc(8px + env(safe-area-inset-top)) 0 calc(20px + env(safe-area-inset-bottom)) env(safe-area-inset-left)}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs .nrow{display:block}
+nav.tabs .nrow + .nrow{border-top:0;padding-top:0}
+nav.tabs a{flex:none;min-height:68px;padding:8px 3px;font-size:11px;line-height:1.15;white-space:normal;letter-spacing:-.01em}
+nav.tabs a svg{width:24px;height:24px;margin-bottom:3px}
+nav.tabs a.on svg{transform:scale(1.1)}
+nav.tabs a.on::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:#fff}
+.navmore{position:fixed;left:0;bottom:0;width:var(--navw);height:44px;z-index:22;pointer-events:none;display:flex;align-items:flex-end;justify-content:center;padding-bottom:calc(5px + env(safe-area-inset-bottom));color:#fff;background:linear-gradient(transparent,var(--crimson) 75%);transition:opacity .2s}
+.navmore svg{width:18px;height:18px}
+.navmore.off{opacity:0}
+main{padding-left:12px;padding-right:12px}
+.aibar,.cbar,.rfeed,.rtop,.splash{left:var(--navw)}
+.aibar{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+.cbar{padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+#mini{left:calc(var(--navw) + 6px);right:6px;padding-bottom:env(safe-area-inset-bottom)}
+/* pages glide up and down to match the panel */
+@keyframes vtOut{to{opacity:0;transform:translateY(calc(var(--d) * -28px))}}
+@keyframes vtIn{from{opacity:0;transform:translateY(calc(var(--d) * 40px))}}
+.croom .row{margin-bottom:10px}.croom .rav{flex:none}
+.cpv{background:#fbf5f6;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px;display:grid;gap:5px}.cpv div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cjoin{text-align:center;margin:2px 0 14px}
+.egj{display:flex;gap:6px;margin-bottom:12px}.egj button{flex:1 1 auto;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 6px;font:700 12.5px/1.1 inherit;font-family:inherit;color:var(--crimson);cursor:pointer;white-space:nowrap}
+.evnew{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1.5px solid var(--crimson);background:#fff;border-radius:14px;padding:10px 12px;margin-bottom:8px;font:inherit;font-size:14.5px;line-height:1.35;color:var(--ink);cursor:pointer;box-shadow:var(--shadow)}
+.evnew .b{font-size:20px}.evnew .tx{flex:1;min-width:0}.evnew .small{color:var(--muted)}.evnew .go{color:var(--crimson);font-size:22px;font-weight:700}
+.evmore{display:block;margin:0 auto 10px}
+.evseg{margin-top:12px}.evseg button{flex:1;font-size:13.5px}
+.nextb{display:inline-block;background:var(--crimson);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:4px 11px;margin:2px 0 8px}
+nav.tabs a.fresh::after{content:"";position:absolute;top:9px;right:19px;width:10px;height:10px;border-radius:50%;background:#ffd166;border:2px solid var(--crimson)}
+/* Gists & More: its own section, in its own colour (change these six colours to repaint it) */
+.gsec{--g1:#1f6349;--g2:#123d2d;--gbg:#dcebe2;--gsoft:#e3f1ea;--gline:#c4ddd0;--gme:#c9e6d8;
+ --crimson:var(--g1);--crimson-2:var(--g2);--accent:var(--g1);--gold:var(--g1);--gold-soft:var(--gsoft);--line:var(--gline);--sec1:var(--g1);--sec2:var(--g2);--secink:var(--g1);--secsoft:var(--gsoft);
+ display:block;margin:26px -12px 0;padding:16px 12px 22px;background:var(--gbg);border-radius:26px 26px 0 0;min-height:60vh}
+body[data-sec=gists] main{padding-bottom:0}body.hasmini[data-sec=gists] main{padding-bottom:var(--minih,64px)}
+.gsec.solo{margin-top:-14px;border-radius:0;min-height:calc(100vh - 70px)}
+.gsec .btn:not(.ghost){background:var(--g1);border-color:var(--g1)}
+.gsec .btn.ghost{background:#fff}
+.gsec .cats button{background:#fff;border-color:var(--gline)}.gsec .cats button.on{background:var(--g1);border-color:var(--g1)}
+.gsec .gcat{background:var(--gsoft)}.gsec .popt{border-color:var(--gline)}.gsec .popt.me{border-color:var(--g1)}.gsec .popt.me .pf{background:var(--gme)}
+.gsec .rx.on{background:var(--gsoft);border-color:var(--g1)}
+.egj button:nth-child(n+2){color:#1f6349;border-color:#c4ddd0}
 </style>
 </head>
 <body>
@@ -759,7 +804,6 @@ body.noscroll{overflow:hidden}
     <path class="ul" pathLength="1" d="M98,111 H186" stroke="#7f2a3b" stroke-width="3"/>
   </svg>
   <div class="iname">BROTHERHOOD OF THE CROSS AND STAR CHOIRS</div>
-  <div class="credit">App built by <b>Iniobong Obot</b></div>
 </div>
 <button class="bell" id="bell" hidden aria-label="Notifications" onclick="bellTap()">🔔</button>
 <header class="top">
@@ -785,17 +829,15 @@ body.noscroll{overflow:hidden}
   <a href="#fellowship" data-t="fellowship"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.9 0 5 2 5 5"/></svg>Intl Execs</a>
   <a href="#choirs" data-t="choirs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Choirs</a>
   <a href="#attendance" data-t="attendance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/></svg>Attendance</a>
-  <a href="#chat" data-t="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10a6 6 0 0 1-8.6 5.4L3 16.5l1.1-3.3A6 6 0 1 1 15 10z"/><path d="M17.5 7.6A6 6 0 0 1 19.9 17l1.1 3.3-3.4-1.1A6 6 0 0 1 10 18.4"/></svg>Chat</a>
-  <a href="#events" data-t="events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Events</a>
- </div>
- <div class="nrow">
-  <a href="#gists" data-t="gists"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12z"/><circle cx="8.5" cy="12" r=".6" fill="currentColor"/><circle cx="12.5" cy="12" r=".6" fill="currentColor"/><circle cx="16.5" cy="12" r=".6" fill="currentColor"/></svg>Gists &amp; More</a>
+  <a href="#library" data-t="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 7h7M9 11h5"/></svg>Library</a>
+  <a href="#gists" data-t="gists"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12z"/><circle cx="8.5" cy="12" r=".6" fill="currentColor"/><circle cx="12.5" cy="12" r=".6" fill="currentColor"/><circle cx="16.5" cy="12" r=".6" fill="currentColor"/></svg>Events &amp; Gists</a>
   <a href="#games" data-t="games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4M8 9v4"/><circle cx="15.5" cy="12.5" r=".8" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".8" fill="currentColor"/><path d="M7 6h10a4 4 0 0 1 4 4l.6 5.5a2.7 2.7 0 0 1-4.8 2L15 15H9l-1.8 2.5a2.7 2.7 0 0 1-4.8-2L3 10a4 4 0 0 1 4-4z"/></svg>Games</a>
   <a href="#reels" data-t="reels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg>Reels</a>
-  <a href="#library" data-t="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 7h7M9 11h5"/></svg>Library</a>
   <a href="#music" data-t="music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V6l9-2v10"/><circle cx="6.5" cy="17" r="2.5"/><circle cx="15.5" cy="14" r="2.5"/><path d="M19.5 2.5v3M18 4h3"/></svg>Music AI</a>
+  <a href="#chat" data-t="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.2 3.4-7 8-7s8 2.8 8 7"/></svg>My Account</a>
  </div>
 </nav>
+<div class="navmore off" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div>
 
 <script>
 function hideIntro(){const el=document.getElementById("intro");if(!el||el.classList.contains("out"))return;el.classList.add("out");setTimeout(()=>el.remove(),650);}
@@ -807,8 +849,8 @@ const PUB_ID = "2PACX-1vTDhSSxqfueQPIT9Ntc-lktCrd4UhwAiBhyhgU4AZRQYpSIX3peUZlM4A
 /* Music AI: address of the Cloudflare Worker, and questions allowed per phone per day */
 const AI_URL = "https://bcs-music-ai.iniobongobot961.workers.dev";
 const AI_DAILY_LIMIT = 10;
-/* Choir chat rooms & event comments: address of the "bcs-chat" Cloudflare Worker.
-   Leave it empty ("") and the Chat tab will just say "coming soon". */
+/* Sign-in, choir membership & event comments: address of the "bcs-chat" Cloudflare Worker.
+   Leave it empty ("") and My Account will just say "coming soon". */
 const CHAT_URL = "https://bcs-chat.iniobongobot961.workers.dev";
 /* Reels: address of the "bcs-reels" Cloudflare Worker. Leave it empty ("") and the Reels tab will say "coming soon".
    Keep REEL_MAX_SEC / REEL_MAX_MB the same as MAX_SEC / MAX_MB in the worker. */
@@ -826,11 +868,29 @@ const FALLBACK = {
   lists: [["Divisions"],["The Prestigious King's Division"],["Diamond Division"],["Super Premier Division"],["Premier Division"],["Basic Division"],["Senior Sabbath Division"],["Junior Sabbath Division"]],
   fellowship: [["Section","Order","Office","Name","Photo","From","To","Current"],
     ["Leadership","1","International Coordinator","PCS Chinendu Osondu","","","","Yes"],
-    ["Leadership","2","Choirmaster General","HG Isaac Loveday","","","","Yes"],
-    ["Leadership","3","International Chairman","HG Maduekwe","","","","Yes"],
-    ["Leadership","4","International Secretary","To be added","","","","Yes"]],
+    ["Leadership","2","International Chairman","HG Chukwudi Maduekwe","","","","Yes"],
+    ["Leadership","3","Choirmaster General","HG Isaac Loveday","","","","Yes"],
+    ["Leadership","4","Assistant Choirmaster General","Bro Ememobong Udoh","","","","Yes"],
+    ["Leadership","5","International Secretary","To be added","","","","Yes"],
+    ["Panel of Judges","1","Chairman","Bro Ememobong Udoh","","","","Yes"]],
   choirs: [["id","name","area","zone","state","country","division","strength","about","history","founded","venue","rehearsal","location","maps","photo","contact","updated","keywords"],
-    ["CH0001","21 Mbak Road Bethel Choir","Uyo","Zone 1","Akwa Ibom State","Nigeria","Super Premier Division","","","","","","","","","","","2026-11-28","21 Mbak Road, Mbak Road Bethel"]],
+    ["CH0001","21 Mbak Road Bethel Choir","Uyo","Zone 1","Akwa Ibom State","Nigeria","Super Premier Division","","","","","","","","","","","2026-11-28","21 Mbak Road, Mbak Road Bethel"],
+    ["CH0002","Labour Fellowship Bethel Choir","Uyo","Zone 1","Akwa Ibom State","Nigeria","Super Premier Division","","","","","","","","","","","","Labour Fellowship, Labour Bethel"],
+    ["CH0003","International Crusaders Fellowship Choir","Uyo","Zone 1","Akwa Ibom State","Nigeria","Diamond Division","","","","","","","","","","","","ICF, Crusaders, International Crusaders"],
+    ["CH0004","Presidential Bethel Choir","Port Harcourt","","Rivers State","Nigeria","Diamond Division","","","","","","","","","","","","PH, Presidential, Rivers"],
+    ["CH0005","Use Offot Bethel Choir","Uyo","Zone 5","Akwa Ibom State","Nigeria","Super Premier Division","","","","","","","","","","","","Use Offot, Offot Bethel"],
+    ["CH0006","Youth Fellowship Choir","Uyo","Zone 1","Akwa Ibom State","Nigeria","Diamond Division","","","","","","","","","","","","Youth Fellowship"],
+    ["CH0007","Mercy Fellowship Choir","Uyo","Zone 1","Akwa Ibom State","Nigeria","Diamond Division","","","","","","","","","","","","Mercy Fellowship"],
+    ["CH0008","Uyai Abasi Bethel Choir","Uyo","Zone 1","Akwa Ibom State","Nigeria","Diamond Division","","","","","","","","","","","","Uyai Abasi"],
+    ["CH0009","Mother Bethel Choir","Port Harcourt","","Rivers State","Nigeria","Diamond Division","","","","","","","","","","","","PH, Mother Bethel, Rivers"],
+    ["CH0010","8 Eton Natural Choir","Calabar","Zone 1","Cross River State","Nigeria","The Prestigious King's Division","","","","","","","","","","","","8 Eton, Eton Natural"],
+    ["CH0011","26 Mbukpa Chapel Choir","Calabar","Zone 1","Cross River State","Nigeria","The Prestigious King's Division","","","","","","","","","","","","26 Mbukpa, Mbukpa Chapel"],
+    ["CH0012","51 Ngo Bethel Choir","Port Harcourt","","Rivers State","Nigeria","The Prestigious King's Division","","","","","","","","","","","","PH, 51 Ngo, Ngo Bethel, Rivers"],
+    ["CH0013","Kubwa Bethel Choir","Abuja","","FCT Abuja","Nigeria","Diamond Division","","","","","","","","","","","","Kubwa, Abuja, FCT"],
+    ["CH0014","No. 7 Government School Road Bethel Choir","Eket","Zone 1","Akwa Ibom State","Nigeria","Diamond Division","","","","","","","","","","","","Eket Cathedral Choir, Eket Cathedral, Government School Road, Eket"],
+    ["CH0015","Ikot Oku Oku Bethel Choir","Uyo","","Akwa Ibom State","Nigeria","Diamond Division","","","","","","","","","","","","Ikot Oku Oku, Ikot Okuoku"],
+    ["CH0016","Abasi Obori Bethel Choir","Calabar","","Cross River State","Nigeria","Diamond Division","","","","","","","","","","","","Abasi Obori, Mayne Avenue, Calabar"],
+    ["CH0017","Asaba Bethel Choir","Asaba","","Delta State","Nigeria","Super Premier Division","","","","","","","","","","","","Asaba, Asaba Bethel, Asaba CNCF, Cable Point, Okpanam Road, Delta"]],
   execs: [["id","choir","group","role","name","term","current","phone","order"],
     ["CH0001","","Choir Executive","Choirmaster","Bro Iniobong Obot","","Yes","","1"],
     ["CH0001","","Choir Executive","Assistant Choirmaster","Bro John Ekott","","Yes","","2"],
@@ -968,10 +1028,10 @@ function upcoming(list){const t=new Date();t.setHours(0,0,0,0);
 function evHTML(e,showChoir=true){
   const d=parseDate(e.date), c=D.byId[e.id];
   const ml=mapsLink(e.maps,e.venue);
-  return `<div class="ev"><div class="date">${d?`<b>${d.getDate()}</b><span>${d.toLocaleDateString(undefined,{month:"short"})}</span>`:"<b>?</b><span>TBA</span>"}</div>
+  return `<div class="ev"><div class="date">${d?`<b>${d.getDate()}</b><span>${d.toLocaleDateString(undefined,{month:"short"})}</span>`:"<b>📅</b><span>Soon</span>"}</div>
    <div style="flex:1;min-width:0">${e.invite?`<div class="invb">📣 You are invited by ${c?`<a href="#choir/${slug(c.id)}">${esc(c.name)}</a>`:esc(e.invite)}</div>`:""}<div style="font-weight:700">${esc(e.title)}</div>
    ${showChoir&&c&&!e.invite?`<a class="small" href="#choir/${slug(c.id)}">${esc(c.name)}</a>`:""}
-   <div class="small muted">${d?fmtDate(e.date):""}${e.time?" · "+esc(e.time):""}${e.venue?"<br>"+esc(e.venue):""}</div>
+   <div class="small muted">${d?fmtDate(e.date):""}${e.time?" · "+esc(e.time):""}${e.venue?(d||e.time?"<br>":"")+esc(e.venue):""}</div>
    ${e.details?`<p class="small pre">${esc(e.details)}</p>`:""}
    ${e.flyerImg?`<a href="${esc(e.flyerImg)}" target="_blank" rel="noopener"><img class="evfly" src="${esc(e.flyerImg)}" alt="Flyer for ${esc(e.title)}" loading="lazy" onerror="this.remove()"></a>`:""}
    <div class="row" style="margin-top:6px">${ml?`<a class="link" href="${esc(ml)}" target="_blank" rel="noopener">📍 Directions</a>`:""}${e.poster&&!e.flyerImg?`<a class="link" href="${esc(imgUrl(e.poster))}" target="_blank" rel="noopener">🖼 Flyer</a>`:""}${e.invId&&ME&&ME.user&&ME.user.isSuper?`<button class="lbtn rmv" onclick="removeInvite(${e.invId})">🗑 Remove</button>`:""}</div></div></div>`;
@@ -1070,8 +1130,8 @@ function viewChoir(id){
   return `<button class="back" onclick="history.length>1?history.back():location.hash='#choirs'">‹ Back</button>
   <div class="chead">
     ${c.division?`<div class="badge" style="${divStyle(c.division)};background:var(--dcs);color:var(--dc)">${esc(c.division)}</div>`:""}<h1 style="view-transition-name:choirname">${esc(c.name)}</h1><div class="loc">${esc(loc)}</div></div>
-  ${chatOn()&&!isSabbath(c)?`<a class="btn full" style="margin-bottom:14px" href="#room/${slug(c.id)}">💬 Open the choir's chat room</a>`:""}
-  <div id="attc"></div>
+  
+  <div id="cadm"></div><div id="attc"></div>
   ${c.about?`<div class="card"><h2 class="sec" style="margin-top:0">About the Choir</h2><p class="pre">${esc(c.about)}</p></div>`:""}
   ${facts.length?`<div class="card"><div class="facts">${facts.map(f=>`<div class="fact"><div class="k">${esc(f[0])}</div><div class="v">${esc(f[1])}</div></div>`).join("")}</div></div>`:""}
   <div class="card"><h2 class="sec" style="margin-top:0">Location</h2>
@@ -1092,8 +1152,9 @@ function viewChoir(id){
     ${c.history?`<p class="pre">${esc(c.history)}</p>`:""}
     ${ach.length?ach.map(a=>`<div class="ach"><div class="yr">${esc(a.year||"—")}</div><div><div style="font-weight:700">${esc(a.pos)}${a.pos&&a.comp?" — ":""}${esc(a.comp)}</div>
       <div class="small muted">${[a.level,a.division].filter(Boolean).map(esc).join(" · ")}</div>${a.details?`<p class="small pre">${esc(a.details)}</p>`:""}</div></div>`).join(""):c.history?"":`<p class="small muted">The choir's history will be added soon.</p>`}</div>
-  <div class="card"><h2 class="sec" style="margin-top:0">Upcoming Choir Events</h2>${evs.length?evs.map(e=>evHTML(e,false)).join(""):`<p class="small muted">No upcoming choir events.</p>`}</div>
+  <div class="card"><h2 class="sec" style="margin-top:0" id="cevs">Upcoming Choir Events</h2>${evs.length?evs.map(e=>evHTML(e,false)).join(""):`<p class="small muted">No upcoming choir events.</p>`}</div>
   ${c.contact?`<div class="card"><h2 class="sec" style="margin-top:0">Contact</h2><p>${esc(c.contact)}</p></div>`:""}
+  <div id="cjoin"></div>
   <button class="btn ghost full" onclick="shareChoir('${esc(c.id)}')">Share this choir</button>
   ${c.updated?`<p class="foot">Last updated ${esc(c.updated)}</p>`:""}`;
 }
@@ -1115,20 +1176,43 @@ function shareChoir(id){
 }
 function alertLite(t){const d=document.createElement("div");d.textContent=t;d.style.cssText="position:fixed;left:50%;bottom:170px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:10px;z-index:99;font-size:14px;max-width:86%;text-align:center";document.body.appendChild(d);setTimeout(()=>d.remove(),t.length>40?3500:1800);}
 
-function viewEvents(){
-  const up=upcoming([...D.events.filter(e=>!e.id||!D.byId[e.id]),...INV.map(invEv)]);
-  return `${pushBar()}<h2 class="sec">Upcoming Events</h2>${up.length?`<div class="card">${up.map(e=>`<div class="evw">${evHTML(e)}${socHTML(e)}</div>`).join("")}</div>`:`<div class="card"><p class="muted">No upcoming events yet. Check back soon.</p></div>`}`;
+/* General events (Sheet rows with no choir ID) lead this page. Choirs' own events have their own tab, and every choir event this phone hasn't opened yet shows as a notice. */
+let evAll=false, evTab="general";
+const genEvents=()=>upcoming(D.events.filter(e=>!e.id||!D.byId[e.id]));
+const choirEvents=()=>upcoming([...D.events.filter(e=>e.id&&D.byId[e.id]),...INV.map(invEv)]);
+const evSeen=()=>{ try{ return JSON.parse(load("bcs_evseen")||"[]"); }catch(e){ return []; } };
+const newChoirEvents=()=>{ const s=evSeen(); return choirEvents().filter(e=>!s.includes(evKey(e))); };
+function markEvSeen(list){ if(!list.length) return; store("bcs_evseen",JSON.stringify([...new Set([...evSeen(),...list.map(evKey)])].slice(-300))); evDot(); }
+function evDot(){ const a=document.querySelector('nav.tabs a[data-t="gists"]'); if(a&&ready) a.classList.toggle("fresh",newChoirEvents().length>0); }
+function setEvTab(t){ evTab=t; evAll=false; const y=scrollY; if(t==="choirs") markEvSeen(choirEvents()); const b=document.getElementById("evbox"); if(b){ b.outerHTML=eventsHTML(); if(chatOn()) loadEventMeta(); } window.scrollTo(0,y); }
+function openChoirEvents(id){ try{ sessionStorage.setItem("bcs_toev",id); }catch(e){} location.hash="#choir/"+slug(id); }
+function afterChoir(id){
+  markEvSeen(choirEvents().filter(e=>e.id===id));
+  let go=""; try{ go=sessionStorage.getItem("bcs_toev")||""; sessionStorage.removeItem("bcs_toev"); }catch(e){} if(go!==id) return;
+  const jump=()=>{ const e=document.getElementById("cevs"); if(e&&curPage()==="choir") window.scrollTo({top:e.getBoundingClientRect().top+scrollY-document.querySelector("header.top").offsetHeight-10}); };
+  setTimeout(jump,60); setTimeout(jump,500); setTimeout(jump,1200);
 }
+function eventsHTML(){
+  const ch=evTab==="choirs", gen=genEvents(), cho=choirEvents(), up=ch?cho:gen, n=evAll?up.length:(ch?5:3), fresh=ch?[]:newChoirEvents().filter(e=>D.byId[e.id]);
+  return `<div id="evbox">
+  ${fresh.slice(0,3).map(e=>`<button type="button" class="evnew" onclick="openChoirEvents('${esc(e.id)}')"><span class="b">🔔</span><span class="tx"><b>${esc(D.byId[e.id].name)}</b> has a new event<br><span class="small">${esc(e.title)}${e.date?" · "+esc(fmtDate(e.date)):""}</span></span><span class="go">›</span></button>`).join("")}
+  ${fresh.length>3?`<button type="button" class="lbtn evmore" onclick="setEvTab('choirs')">See ${fresh.length-3} more new choir event${fresh.length>4?"s":""} ›</button>`:""}
+  <div class="seg evseg"><button type="button" class="${ch?"":"on"}" onclick="setEvTab('general')">General Events</button><button type="button" class="${ch?"on":""}" onclick="setEvTab('choirs')">Events by Choirs${cho.length?` (${cho.length})`:""}</button></div>
+  ${up.length?`<div class="card">${up.slice(0,n).map((e,i)=>`<div class="evw">${!ch&&i===0?`<div class="nextb">⭐ Coming next</div>`:""}${evHTML(e)}${socHTML(e)}</div>`).join("")}${up.length>n?`<button class="btn ghost full" style="margin-top:10px" onclick="evAll=true;setEvAll()">Show all ${up.length} events</button>`:""}</div>`
+   :`<div class="card"><p class="muted" style="margin:0">${ch?"No choir has an upcoming event yet.":"No general events yet. Check back soon."}</p></div>`}</div>`;
+}
+function setEvAll(){ const b=document.getElementById("evbox"); if(b){ b.outerHTML=eventsHTML(); if(chatOn()) loadEventMeta(); } }
 
 /* ============ GISTS ============ */
 let gistCat="All";
 const BUBBLE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12z"/><circle cx="8.5" cy="12" r=".6" fill="currentColor"/><circle cx="12.5" cy="12" r=".6" fill="currentColor"/><circle cx="16.5" cy="12" r=".6" fill="currentColor"/></svg>';
 function gDate(g){const d=parseDate(g.date);return d?d.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):"";}
+const CALICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
 function viewGists(){
   const cats=["All",...new Set(D.gists.map(g=>g.cat))];
   if(!cats.includes(gistCat)) gistCat="All";
   const list=D.gists.filter(g=>gistCat==="All"||g.cat===gistCat);
-  return `<div class="ghead">${BUBBLE}<div class="n">GISTS &amp; MORE</div><div class="s">Choir stories, health tips, etiquette, morals, spirituality and self improvement</div></div>${pushBar()}${subBarHTML()}${isAdmin()?gistForm(cats.filter(c=>c!=="All")):""}${hubHTML()}
+  return `<div class="ghead" id="evs">${CALICON}<div class="n">UPCOMING EVENTS</div><div class="s">General events and events by choirs</div></div><div class="egj">${[["evs","📅 Events"],["gst","✏️ Gists &amp; More"],["htop","🏆 Top"]].map(x=>`<button type="button" onclick="egJump('${x[0]}')">${x[1]}</button>`).join("")}</div>${pushBar()}${eventsHTML()}<section class="gsec" id="gst"><div class="ghead">${BUBBLE}<div class="n">GISTS &amp; MORE</div><div class="s">Choir stories, health tips, etiquette, morals, spirituality and self improvement</div></div>${subBarHTML()}${isAdmin()?gistForm(cats.filter(c=>c!=="All")):""}${hubHTML()}
   ${D.gists.length?`<div class="cats">${cats.map(c=>`<button class="${c===gistCat?"on":""}" onclick="gistCat=this.textContent;render()">${esc(c)}</button>`).join("")}</div>`:""}
   ${list.length?list.map(g=>{const ex=g.body.length>170?g.body.slice(0,170).replace(/\s+\S*$/,"")+"…":g.body;
     return `<a class="card gist" href="#gist/${slug(g.id)}">${g.photo?`<img src="${esc(imgUrl(g.photo))}" alt="" loading="lazy" onerror="this.remove()">`:""}<div class="in">
@@ -1136,19 +1220,20 @@ function viewGists(){
       <div class="gmeta" style="margin-top:6px">${[gDate(g),g.by?"By "+g.by:""].filter(Boolean).map(esc).join(" · ")}</div>
       <p class="gex">${esc(ex)}</p><span class="gmore">Read more ›</span>${gistRx(g)}</div></a>`}).join("")
    :`<div class="card"><p class="muted" style="margin:0">New posts are coming soon. Check back!</p></div>`}
-  ${reelsOn()?`<div id="htop" style="margin-top:18px">${HUB.top||""}</div>`:""}`;
+  ${reelsOn()?`<div id="htop" style="margin-top:18px">${HUB.top||""}</div>`:""}</section>`;
 }
+function egJump(i){ const e=document.getElementById(i); if(e) window.scrollTo({top:e.getBoundingClientRect().top+scrollY-document.querySelector("header.top").offsetHeight-10,behavior:"smooth"}); }
 function viewGist(id){
   const g=D.gists.find(x=>x.id===id);
   if(g&&EDITING===id&&isAdmin()) return `<button class="back" onclick="EDITING='';render()">‹ Cancel editing</button>`+gistForm([...new Set(D.gists.map(x=>x.cat))],g);
-  if(!g) return `<button class="back" onclick="location.hash='#gists'">‹ Gists</button><div class="card">Post not found.</div>`;
-  return `<button class="back" onclick="history.length>1?history.back():location.hash='#gists'">‹ Back</button>
+  if(!g) return `<button class="back" onclick="location.hash='#gists'">‹ Events &amp; Gists</button><div class="card">Post not found.</div>`;
+  return `<section class="gsec solo"><button class="back" onclick="history.length>1?history.back():location.hash='#gists'">‹ Back</button>
   <div class="card gfull"><span class="gcat">${esc(g.cat)}</span>
    <div class="gmeta" style="margin-top:6px">${[gDate(g),g.by?"By "+g.by:""].filter(Boolean).map(esc).join(" · ")}</div>
    ${g.photo?`<img src="${esc(imgUrl(g.photo))}" alt="" onerror="this.remove()">`:""}
    <div class="body" style="margin-top:12px">${esc(g.body)}</div>${gistRx(g)}</div>
   <button class="btn ghost full" onclick="shareGist('${esc(g.id)}')">Share this post</button>
-  ${isAdmin()?`<div class="row" style="margin-top:10px"><button class="btn ghost" style="flex:1" onclick="EDITING='${esc(g.id)}';render();scrollTo(0,0)">✏️ Edit</button><button class="btn ghost" style="flex:1;color:#b00020;border-color:#b00020" onclick="delGist('${esc(g.id)}')">🗑 Delete</button></div>`:""}`;
+  ${isAdmin()?`<div class="row" style="margin-top:10px"><button class="btn ghost" style="flex:1" onclick="EDITING='${esc(g.id)}';render();scrollTo(0,0)">✏️ Edit</button><button class="btn ghost" style="flex:1;color:#b00020;border-color:#b00020" onclick="delGist('${esc(g.id)}')">🗑 Delete</button></div>`:""}</section>`;
 }
 function gistKey(g){ const s="gist|"+v(g.id); let h=5381; for(let i=0;i<s.length;i++) h=(Math.imul(h,33)^s.charCodeAt(i))>>>0; return "g"+h.toString(36)+s.length.toString(36); }
 function gistRx(g){
@@ -1220,8 +1305,8 @@ async function askAI(text){
   window.scrollTo(0,document.body.scrollHeight);
 }
 
-/* ============ CHAT ROOMS & EVENT COMMENTS ============ */
-let TOKEN=load("bcs_tok")||"", ME=null, ROOM=null, POLL=null, REC=null, PLAYING=null, SHEET=[], authMode="in";
+/* ============ ACCOUNTS, MEMBERSHIP & EVENT COMMENTS ============ */
+let TOKEN=load("bcs_tok")||"", ME=null, ROOM=null, SHEET=[], authMode="in";
 const VCACHE={}, CM={};
 const chatOn=()=>!!CHAT_URL;
 const isSabbath=c=>/sabbath/i.test((c&&c.division)||"");
@@ -1328,14 +1413,14 @@ function updateBell(){ const b=document.getElementById("bell"); if(!b) return; c
   b.hidden=st==="na"; b.textContent=st==="on"?"🔔":"🔕"; b.setAttribute("aria-label",st==="on"?"Notifications on":"Notifications off"); }
 function bellTap(){
   const st=pushState();
-  if(st==="on") sheet("🔔 <b>Notifications are on</b><br><span class='small'>New events, Gists &amp; More and your choir room.</span>",[["Turn off notifications",pushOff,"danger"]],"Keep them on");
+  if(st==="on") sheet("🔔 <b>Notifications are on</b><br><span class='small'>New events and Gists &amp; More.</span>",[["Turn off notifications",pushOff,"danger"]],"Keep them on");
   else if(st==="blocked") sheet("🔕 <b>Notifications are blocked on this phone.</b><br><br><span class='small'>In Chrome tap ⋮ → Settings → Site settings → Notifications, allow this site, then come back and tap the bell again.</span>",[],"OK");
-  else sheet("🔕 <b>Notifications are off</b><br><span class='small'>Turn them on to hear about new events, Gists &amp; More and your choir room.</span>",[["🔔 Turn on notifications",pushOn]],"Not now");
+  else sheet("🔕 <b>Notifications are off</b><br><span class='small'>Turn them on to hear about new events and Gists &amp; More.</span>",[["🔔 Turn on notifications",pushOn]],"Not now");
 }
 function pushBar(){
   if(load("bcs_push_hide")==="1"||pushPerm()!=="default"||pushOffFlag()) return "";
   if(!pushOK()&&!(isIOS()&&!standalone())) return "";
-  return `<div class="pushbar" id="pushbar"><div style="font-size:22px">🔔</div><div class="tx"><b>Get notified</b><br>New events, Gists &amp; More and your choir room.</div><button class="btn sm" onclick="pushOn()">Turn on</button><button class="x" aria-label="Hide" onclick="store('bcs_push_hide','1');this.parentNode.remove()">×</button></div>`;
+  return `<div class="pushbar" id="pushbar"><div style="font-size:22px">🔔</div><div class="tx"><b>Get notified</b><br>New events and Gists &amp; More.</div><button class="btn sm" onclick="pushOn()">Turn on</button><button class="x" aria-label="Hide" onclick="store('bcs_push_hide','1');this.parentNode.remove()">×</button></div>`;
 }
 function pushCard(){
   if(!pushOK()&&!(isIOS()&&!standalone())) return "";
@@ -1409,7 +1494,7 @@ function sheet(title,opts,closeLabel){ closeSheet(); SHEET=opts; const d=documen
 function pickSheet(i){ const f=SHEET[i]&&SHEET[i][1]; closeSheet(); if(f) f(); }
 function closeSheet(){ const s=document.getElementById("sheet"); if(s) s.remove(); }
 function openPanel(title,back){ closePanel(); const d=document.createElement("div"); d.className="panel"; d.id="panel";
-  d.innerHTML=`<div class="phead"><button class="back" style="margin:0" onclick="closePanel()">${esc(back||"‹ Back to room")}</button><b>${esc(title)}</b></div><div class="pbody" id="pbody"><div class="loading">Loading…</div></div>`;
+  d.innerHTML=`<div class="phead"><button class="back" style="margin:0" onclick="closePanel()">${esc(back||"‹ Back")}</button><b>${esc(title)}</b></div><div class="pbody" id="pbody"><div class="loading">Loading…</div></div>`;
   document.body.appendChild(d); return d.querySelector("#pbody"); }
 function closePanel(){ const p=document.getElementById("panel"); if(p) p.remove(); }
 
@@ -1463,7 +1548,7 @@ function paintWelcome(){
    <p class="small muted" style="margin:0;text-align:center">Just your name and phone number. You only do this once on this phone.</p>
    <button class="lbtn" onclick="skipWelcome()">Skip for now</button></div>`;
   else w.innerHTML=`<div class="wbox"><div class="wico">🔔</div><h2>Stay updated</h2>
-   <p class="wsub">Get notified about new events, Gists &amp; More and messages in your choir room. You can turn this off anytime with the bell at the top.</p>
+   <p class="wsub">Get notified about new events and Gists &amp; More. You can turn this off anytime with the bell at the top.</p>
    <button class="btn full" onclick="welcomePush(this)">Turn on notifications</button>
    <button class="lbtn" onclick="closeWelcome();render()">Not now</button></div>`;
 }
@@ -1492,24 +1577,24 @@ async function doAuth(f){
 
 /* ---------- Chat tab ---------- */
 function viewChat(){
-  return `<div class="ghead">${CHATICON}<div class="n">CHOIR ROOMS</div><div class="s">Private chat rooms for each choir</div></div>
-  ${chatOn()?`<div id="chome"><div class="loading">Loading…</div></div>`:`<div class="card"><p class="muted" style="margin:0">Choir chat rooms are coming soon.</p></div>`}`;
+  return `<div class="ghead">${PERSON}<div class="n">MY ACCOUNT</div><div class="s">Your sign-in, notifications and choir</div></div>
+  ${chatOn()?`<div id="chome"><div class="loading">Loading…</div></div>`:`<div class="card"><p class="muted" style="margin:0">Sign-in is coming soon.</p></div>`}`;
 }
 async function loadChatHome(){
   const box=document.getElementById("chome"); if(!box) return;
-  if(!TOKEN){ box.innerHTML=`<div class="lock">🔒 Each choir has its own private room. Only approved members of that choir can read it.</div>`+authHTML(); return; }
+  if(!TOKEN){ box.innerHTML=authHTML(); return; }
   try{ await getMe(true); }catch(e){ box.innerHTML=errCard(e.message); return; }
   if(!document.getElementById("chome")) return;
   if(!ME){ box.innerHTML=authHTML(); return; }
-  const rooms=ME.rooms||[], seen=id=>+(load("bcs_seen_"+id)||0);
+  const rooms=ME.rooms||[];
   box.innerHTML=`<div class="card"><div class="row" style="align-items:center"><div style="flex:1;min-width:0"><div class="small muted">Signed in as</div><b>${esc(ME.user.name)}</b> <span class="small muted">${esc(ME.user.phone)}</span></div><button class="btn ghost sm" onclick="signOut()">Sign out</button></div></div>
   ${pushCard()}
-  <h2 class="sec">My Choir's Room</h2>
-  ${rooms.length?`<div class="div"><div class="clist">${rooms.map(r=>`<a href="#room/${slug(r.choir_id)}"><div class="rav">${CHATICON}</div><div style="min-width:0"><div class="nm">${esc(r.name||(D.byId[r.choir_id]||{}).name||r.choir_id)}</div><div class="sub">${r.status==="pending"?"⏳ Waiting for approval":r.status==="admin"?"Room admin":"Member"}</div></div>${inRoomS(r.status)&&r.last>seen(r.choir_id)?`<span class="dot" title="New messages"></span>`:""}<span class="go">›</span></a>`).join("")}</div></div>`
-    :`<div class="card"><p class="muted" style="margin:0">You haven't joined a choir room yet. Find your choir below.</p></div>`}
-  <h2 class="sec">Join Your Choir's Room</h2>
+  <h2 class="sec">My Choir</h2>
+  ${rooms.length?`<div class="div"><div class="clist">${rooms.map(r=>`<a href="#room/${slug(r.choir_id)}"><div class="rav">${PERSON}</div><div style="min-width:0"><div class="nm">${esc(r.name||(D.byId[r.choir_id]||{}).name||r.choir_id)}</div><div class="sub">${r.status==="pending"?"⏳ Waiting for approval":r.status==="admin"?"Choir admin":"Member"}</div></div><span class="go">›</span></a>`).join("")}</div></div>`
+    :`<div class="card"><p class="muted" style="margin:0">You haven't joined your choir yet. Find it below.</p></div>`}
+  <h2 class="sec">Join Your Choir</h2>
   <div class="card"><input class="pfilter" type="search" placeholder="Search your choir's name or area" oninput="joinFilter(this.value)" autocomplete="off"><div id="jlist"></div>
-   <p class="small muted" style="margin-bottom:0">Requests are subject to the room admins' approval. Your name and phone number will be shown to the room admins so they can confirm you're in their choir.</p></div>
+   <p class="small muted" style="margin-bottom:0">Members can report attendance and represent the choir in Choir Games. A choir admin approves each request, and will see your name and phone number to confirm you're in the choir.</p></div>
   ${ME.user.isSuper?superHTML():""}`;
   joinFilter("");
   if(ME.user.isSuper){ loadReview(); loadStats(); loadSponsors(); }
@@ -1530,7 +1615,7 @@ function superHTML(){
    <div class="ferr small" style="color:#b00020"></div>
    <button class="btn sm">Send to everyone</button></form></div>
   <h2 class="sec">App Admin Tools</h2><div class="card">
-  <p class="small muted" style="margin-top:0">To appoint a choir's room admins, find the choir above and open its room, then tap <b>Manage room</b>. You can choose the admins, but you can't read the room's messages unless you are a member.</p>
+  <p class="small muted" style="margin-top:0">To appoint a choir's admins, find the choir above and open it, then tap <b>Manage members</b>.</p>
   <form onsubmit="event.preventDefault();superDo('pin',this)"><div class="grp">Reset a member's PIN</div>
    <input class="pfilter" name="phone" type="tel" placeholder="Member's phone with country code" required>
    <input class="pfilter" name="pin" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" placeholder="New 4–6 digit PIN" required>
@@ -1546,184 +1631,58 @@ async function superDo(kind,f,sub){
   }catch(e){ alertLite(e.message); }
 }
 
-/* ---------- a choir room ---------- */
-function viewRoom(id){ return `<button class="back" onclick="location.hash='#chat'">‹ Rooms</button><div id="room"><div class="loading">Loading…</div></div>`; }
-const lockHTML=name=>`<div class="lock">🔒 <b>This room is private to ${esc(name)} members.</b> Other choirs can't see it, and app administrators do not read room conversations. A message is only reviewed by this room's admins if a member reports it.</div>`;
-async function openRoom(id){
-  stopPoll();
-  const box=document.getElementById("room"); if(!box) return;
-  const c=D.byId[id], name=c?c.name:"Choir Room";
-  if(!chatOn()){ box.innerHTML=`<div class="card"><p class="muted" style="margin:0">Choir chat rooms are coming soon.</p></div>`; return; }
-  if(c&&isSabbath(c)){ box.innerHTML=`<div class="card"><b>${esc(name)}</b><p class="muted">Sabbath (children's) choirs don't have chat rooms.</p></div>`; return; }
-  if(!TOKEN){ try{sessionStorage.setItem("bcs_after",location.hash)}catch(e){}
-    box.innerHTML=`<div class="card"><h2 class="sec" style="margin-top:0">${esc(name)}</h2>${lockHTML(name)}<p>Sign in to join your choir's room.</p><a class="btn full" href="#chat">Sign in or register</a></div>`; return; }
-  let j; try{ await getMe(); j=await api("/room?choir="+encodeURIComponent(id)); }catch(e){ if(stillOn(id)) box.innerHTML=TOKEN?errCard(e.message):""; if(!TOKEN) openRoom(id); return; }
-  if(!stillOn(id)) return;
-  ROOM={id,name:j.room||name,status:j.status,msgs:j.messages||[],since:j.now||Date.now(),left:j.msgLeft,pending:j.pending||0,reports:j.reports||0,more:!!j.more,idle:0,busy:false};
-  ROOM.last=ROOM.msgs.reduce((a,m)=>Math.max(a,m.id),0);
-  if(!inRoomS(j.status)){ box.innerHTML=gateHTML(); return; }
-  box.innerHTML=roomHTML(); document.body.classList.add("room"); paintMsgs(true); updLeft(); markSeen(); startPoll();
+/* ---------- the line on a choir's page about belonging to it ---------- */
+async function loadChoirRoom(id){
+  const c=D.byId[id]; if(!c||!chatOn()||isSabbath(c)) return;
+  if(TOKEN){ try{ await getMe(); }catch(e){ return; } }
+  const jn=document.getElementById("cjoin"); if(!jn||curPage()!=="choir"||decodeURIComponent(location.hash)!=="#choir/"+id) return;
+  const m=ME&&(ME.rooms||[]).find(r=>r.choir_id===id), to="#room/"+slug(id);
+  if(m&&m.status==="admin"&&reelsOn()) document.getElementById("cadm").innerHTML=`<button class="btn full" style="margin-bottom:14px" onclick="attStart('${esc(id)}')">📋 Submit attendance</button>`;
+  jn.innerHTML=`<p class="small muted cjoin">${m&&inRoomS(m.status)?`✅ You belong to this choir. <a href="${to}">${m.status==="admin"?"Manage members":"View"}</a>`:m&&m.status==="pending"?`⏳ Your request to join this choir is waiting for approval. <a href="${to}">View</a>`:ME&&ME.user.isSuper?`<a href="${to}">👥 Manage this choir's members</a>`:`Do you sing in this choir? <a href="${to}">Join it on the app</a>`}</p>`;
 }
-function manageBtn(){ return ROOM.status==="admin"||(ME&&ME.user.isSuper)?`<div class="row" style="margin-top:8px"><button class="btn ghost sm" onclick="adminPanel()">👥 Manage room${ROOM.pending?` <span class="nb">${ROOM.pending}</span>`:""}</button>${ROOM.status==="admin"?`<button class="btn ghost sm" onclick="adminPanel(true)">🚩 Reports${ROOM.reports?` <span class="nb">${ROOM.reports}</span>`:""}</button>`:""}</div>`:""; }
+/* ---------- choir membership (who belongs to which choir: used by attendance, games and invitations) ---------- */
+function viewRoom(id){ return `<button class="back" onclick="location.hash='#${D.byId[id]?"choir/"+slug(id):"choirs"}'">‹ Choir page</button><div id="room"><div class="loading">Loading…</div></div>`; }
+const PERSON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.2 3.4-7 8-7s8 2.8 8 7"/></svg>';
+async function openRoom(id){
+  const box=document.getElementById("room"); if(!box) return;
+  const c=D.byId[id], name=c?c.name:"Choir";
+  if(!chatOn()){ box.innerHTML=`<div class="card"><p class="muted" style="margin:0">Choir membership is coming soon.</p></div>`; return; }
+  if(c&&isSabbath(c)){ box.innerHTML=`<div class="card"><b>${esc(name)}</b><p class="muted">Sabbath (children's) choirs don't take members on the app.</p></div>`; return; }
+  if(!TOKEN){ try{sessionStorage.setItem("bcs_after",location.hash)}catch(e){}
+    box.innerHTML=`<div class="card"><h2 class="sec" style="margin-top:0">${esc(name)}</h2><p>Sign in to join your choir on the app.</p><a class="btn full" href="#chat">Sign in or register</a></div>`; return; }
+  let j; try{ await getMe(); j=await api("/room?choir="+encodeURIComponent(id)+"&after=2000000000"); }catch(e){ if(stillOn(id)) box.innerHTML=TOKEN?errCard(e.message):""; if(!TOKEN) openRoom(id); return; }
+  if(!stillOn(id)) return;
+  ROOM={id,name:name==="Choir"&&j.room||name,status:j.status,pending:j.pending||0};
+  box.innerHTML=gateHTML();
+}
+function manageBtn(){ return ROOM.status==="admin"||(ME&&ME.user.isSuper)?`<button class="btn full" style="margin-top:10px" onclick="adminPanel()">👥 Manage members${ROOM.status==="admin"?" and invitations":""}${ROOM.pending?` <span class="nb">${ROOM.pending}</span>`:""}</button>`:""; }
 function gateHTML(){
   const s=ROOM.status;
-  return `<div class="card"><h2 class="sec" style="margin-top:0">${esc(ROOM.name)}</h2>${lockHTML(ROOM.name)}
-   ${s==="pending"?`<p>⏳ <b>Your request has been sent.</b> You'll get in once one of the room's admins approves you.</p><button class="btn ghost full" onclick="leaveRoom()">Cancel my request</button>`
-    :s==="removed"?`<p class="muted">You were removed from this room. Please speak to your choir's room admin.</p>`
-    :`<p>Ask to join this room. One of the room's admins will approve you.</p><button class="btn full" onclick="joinRoom(this)">Request to join</button>`}
+  return `<div class="card"><h2 class="sec" style="margin-top:0">${esc(ROOM.name)}</h2>
+   ${inRoomS(s)?`<p>✅ <b>${s==="admin"?"You are an admin of this choir on the app.":"You belong to this choir on the app."}</b></p>`
+    :s==="pending"?`<p>⏳ <b>Your request has been sent.</b> One of the choir's admins will approve you.</p><button class="btn ghost full" onclick="leaveRoom()">Cancel my request</button>`
+    :s==="removed"?`<p class="muted">You were removed from this choir. Please speak to your choir's admin.</p>`
+    :`<p>Ask to join this choir. One of its admins will approve you.</p><button class="btn full" onclick="joinRoom(this)">Request to join</button>`}
+   <p class="small muted" style="margin:10px 0 0">Members can report attendance and represent the choir in Choir Games.</p>
    ${manageBtn()}</div>`;
 }
 async function joinRoom(b){ b.disabled=true; const c=D.byId[ROOM.id]||{};
   try{ await api("/join",{body:{choir:ROOM.id,name:c.name||ROOM.name,division:c.division||""}}); openRoom(ROOM.id); }catch(e){ alertLite(e.message); b.disabled=false; } }
 async function leaveRoom(){ try{ await api("/leave",{body:{choir:ROOM.id}}); openRoom(ROOM.id); }catch(e){ alertLite(e.message); } }
-function roomHTML(){
-  return `<div class="rhd"><div class="rav big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></div><div class="rinfo"><div class="rtitle">${esc(ROOM.name)}</div>
-     <button type="button" class="lockchip" onclick="showLock()">🔒 Private · members only</button></div>
-     <button type="button" class="ib" onclick="pickTheme()" aria-label="Chat background" title="Chat background">🎨</button></div>
-   <div id="mbtns">${manageBtn()}</div>
-   <div id="earlier"></div><div id="msgs"></div>
-   <div class="cbar" id="cbar">${pickerHTML()}
-    <form onsubmit="event.preventDefault();sendMsg()"><button type="button" class="ib" onclick="toggleEmoji(this)" aria-label="Emoji">😊</button>
-     <textarea id="mtext" rows="1" maxlength="400" placeholder="Message" oninput="mInput(this)"></textarea>
-     <button type="button" class="ib" id="micb" onclick="startRec()" aria-label="Record voice note">🎤</button><button class="snd" id="sndb" aria-label="Send" hidden>➤</button></form>
-    <div class="left" id="mleft"></div></div>`;
-}
-function showLock(){ sheet(`🔒 <b>This room is private to ${esc(ROOM.name)} members.</b><br><br>Other choirs can't see it, and app administrators do not read room conversations. A message is only reviewed by this room's admins if a member reports it.`,[],"Close"); }
-const THEMES=[["lavender","🎶 Lavender notes"],["royal","👑 Royal purple"],["sunrise","🌅 Warm sunrise"],["mint","🌿 Fresh mint"],["night","🌙 Night"],["plain","⬜ Plain white"]];
-const curTheme=()=>{ const t=load("bcs_theme"); return THEMES.some(x=>x[0]===t)?t:"lavender"; };
-function applyTheme(on){ THEMES.forEach(t=>document.body.classList.remove("t-"+t[0])); if(on!==false) document.body.classList.add("t-"+curTheme()); }
-function pickTheme(){ const c=curTheme(); sheet("Choose a chat background",THEMES.map(t=>[(t[0]===c?"✓ ":"")+t[1],()=>{ store("bcs_theme",t[0]); applyTheme(); }])); }
-const NAMEC=["#701a2b","#1f7a4d","#a0253e","#a15c00","#9c2a41","#00727a","#b0304a","#4a6b00"];
-function msgHTML(m){
-  const play=PLAYING&&PLAYING.id===m.id&&!PLAYING.a.paused;
-  const inner=m.kind==="voice"?`<button class="vn" onclick="event.stopPropagation();playVoice(${m.id})"><span class="pi">${play?"❚❚":"▶"}</span><span class="vbar"></span><span class="vd">🎤 ${fmtDur(m.dur)}</span></button>`:`<div class="mt">${esc(m.body)}</div>`;
-  return `<div class="bub${m.mine?" me":""}" data-id="${m.id}" onclick="msgMenu(${m.id})">${m.mine?"":`<div class="who" style="color:${NAMEC[(m.uid||0)%NAMEC.length]}">${esc(m.name)}</div>`}${inner}<div class="tm">${tmFmt(m.created)}</div></div>`;
-}
-function paintMsgs(toBottom){
-  const box=document.getElementById("msgs"); if(!box) return;
-  const near=toBottom||(window.innerHeight+window.scrollY>=document.body.scrollHeight-200);
-  let last="", h="";
-  ROOM.msgs.forEach(m=>{const d=dayLabel(m.created); if(d!==last){h+=`<div class="dsep"><span>${esc(d)}</span></div>`;last=d;} h+=msgHTML(m);});
-  box.innerHTML=h||`<div class="card"><p class="muted" style="margin:0">No messages yet. Say hello to your choir! 👋</p></div>`;
-  document.getElementById("earlier").innerHTML=ROOM.more?`<p style="text-align:center;margin:4px 0 8px"><button class="lbtn" onclick="loadEarlier(this)">Load earlier messages</button></p>`:"";
-  if(near) window.scrollTo(0,document.body.scrollHeight);
-}
-async function loadEarlier(b){
-  if(!ROOM.msgs.length) return; b.disabled=true; const h0=document.body.scrollHeight, y0=window.scrollY;
-  try{ const j=await api(`/room?choir=${encodeURIComponent(ROOM.id)}&before=${ROOM.msgs[0].id}`);
-    const have=new Set(ROOM.msgs.map(m=>m.id)); ROOM.msgs=[...j.messages.filter(m=>!have.has(m.id)),...ROOM.msgs]; ROOM.more=!!j.more;
-    paintMsgs(false); window.scrollTo(0,y0+document.body.scrollHeight-h0);
-  }catch(e){ alertLite(e.message); b.disabled=false; }
-}
-function updLeft(){ const el=document.getElementById("mleft"); if(!el||!ROOM) return; const ta=document.getElementById("mtext"), n=ta?wc(ta.value):0, L=LIM();
-  el.innerHTML=(n?`<span class="${n>L.msgWords?"over":""}">${n}/${L.msgWords} words</span> · `:"")+(ROOM.left>0?`${ROOM.left} of ${L.msgDaily} messages left today`:`You've used today's ${L.msgDaily} messages. Chat again tomorrow.`); }
-function mInput(ta){ ta.style.height="auto"; ta.style.height=Math.min(ta.scrollHeight,120)+"px"; const has=!!v(ta.value);
-  document.getElementById("sndb").hidden=!has; document.getElementById("micb").hidden=has; updLeft(); }
-function addMine(m){ if(!ROOM.msgs.some(x=>x.id===m.id)){ ROOM.msgs.push(m); ROOM.msgs.sort((a,b)=>a.id-b.id); } paintMsgs(true); ROOM.idle=0; }
-function markSeen(){ if(ROOM) store("bcs_seen_"+ROOM.id,ROOM.msgs.reduce((a,m)=>Math.max(a,m.id),ROOM.last)); }
-async function sendMsg(){
-  const ta=document.getElementById("mtext"), t=v(ta.value), L=LIM(); if(!t||ROOM.busy) return;
-  if(wc(t)>L.msgWords) return alertLite(`Please keep each message under ${L.msgWords} words.`);
-  ROOM.busy=true; document.getElementById("sndb").disabled=true;
-  try{ const j=await api("/send",{body:{choir:ROOM.id,text:t}}); ta.value=""; document.querySelector("#cbar .epick").hidden=true; mInput(ta); ROOM.left=j.msgLeft; addMine(j.message); updLeft(); }
-  catch(e){ alertLite(e.message); }
-  ROOM.busy=false; const b=document.getElementById("sndb"); if(b) b.disabled=false;
-}
-function startPoll(){
-  stopPoll();
-  const tick=async()=>{
-    if(!ROOM||!stillOn(ROOM.id)) return stopPoll();
-    if(!document.hidden){ try{
-      const j=await api(`/room?choir=${encodeURIComponent(ROOM.id)}&after=${ROOM.last}&since=${ROOM.since}`);
-      if(!ROOM||!stillOn(ROOM.id)) return;
-      if(!inRoomS(j.status)){ openRoom(ROOM.id); return; }
-      ROOM.since=j.now||ROOM.since; let ch=false;
-      if(j.deleted&&j.deleted.length){ const s=new Set(j.deleted), n=ROOM.msgs.length; ROOM.msgs=ROOM.msgs.filter(m=>!s.has(m.id)); ch=ROOM.msgs.length!==n; }
-      const fresh=(j.messages||[]).filter(m=>!ROOM.msgs.some(x=>x.id===m.id));
-      if(fresh.length){ ROOM.msgs.push(...fresh); ROOM.msgs.sort((a,b)=>a.id-b.id); ROOM.last=Math.max(ROOM.last,...fresh.map(m=>m.id)); ch=true; ROOM.idle=0; } else ROOM.idle++;
-      if(j.status!==ROOM.status||(j.pending!=null&&(j.pending!==ROOM.pending||j.reports!==ROOM.reports))){ ROOM.status=j.status; ROOM.pending=j.pending||0; ROOM.reports=j.reports||0; const mb=document.getElementById("mbtns"); if(mb) mb.innerHTML=manageBtn(); }
-      if(ch){ paintMsgs(false); markSeen(); }
-    }catch(e){} }
-    POLL=setTimeout(tick,ROOM&&ROOM.idle>35?9000:3500);
-  };
-  POLL=setTimeout(tick,3500);
-}
-function stopPoll(){ clearTimeout(POLL); POLL=null; }
-
-/* message menu: copy / report / delete */
-function msgMenu(id){
-  const m=ROOM&&ROOM.msgs.find(x=>x.id===id); if(!m) return; const opts=[];
-  if(m.kind==="text"&&navigator.clipboard) opts.push(["📋 Copy text",()=>navigator.clipboard.writeText(m.body).then(()=>alertLite("Copied"))]);
-  if(!m.mine) opts.push(["🚩 Report to this room's admins",()=>reportMsg(id)]);
-  if(m.mine||ROOM.status==="admin") opts.push(["🗑 Delete for everyone",()=>delMsg(id),"danger"]);
-  sheet(`${esc(m.mine?"Your message":m.name)} · ${esc(dayLabel(m.created))} ${esc(tmFmt(m.created))}`,opts);
-}
-async function delMsg(id,after){ try{ await api("/delete",{body:{id}}); if(ROOM){ ROOM.msgs=ROOM.msgs.filter(m=>m.id!==id); paintMsgs(false); } alertLite("Message deleted"); if(after) after(); }catch(e){ alertLite(e.message); } }
-async function reportMsg(id){ try{ await api("/report",{body:{id}}); alertLite("Reported to this room's admins. Thank you."); }catch(e){ alertLite(e.message); } }
-
-/* voice notes */
-async function startRec(){
-  const L=LIM();
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder) return alertLite("Voice notes aren't supported on this browser. Try updating it.");
-  if(ROOM.left<=0) return alertLite(`You've used today's ${L.msgDaily} messages.`);
-  let stream; try{ stream=await navigator.mediaDevices.getUserMedia({audio:true}); }catch(e){ return alertLite("Please allow the microphone to record voice notes."); }
-  const mt=["audio/webm;codecs=opus","audio/mp4","audio/webm","audio/ogg;codecs=opus"].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t));
-  let mr; try{ mr=new MediaRecorder(stream,mt?{mimeType:mt,audioBitsPerSecond:32000}:{audioBitsPerSecond:32000}); }catch(e){ mr=new MediaRecorder(stream); }
-  REC={mr,stream,chunks:[],start:Date.now(),send:false,timer:null,room:ROOM.id};
-  mr.ondataavailable=e=>{ if(e.data&&e.data.size) REC&&REC.chunks.push(e.data); };
-  mr.onstop=finishRec; mr.start(1000);
-  const f=document.querySelector("#cbar form"); f.hidden=true;
-  f.insertAdjacentHTML("afterend",`<div class="recbar" id="recbar"><span class="recdot"></span><b id="rect">0:00</b><span class="small muted">/ ${fmtDur(L.voiceSec)}</span><button type="button" class="btn ghost sm" onclick="stopRec(false)">✕ Cancel</button><button type="button" class="btn sm" onclick="stopRec(true)">Send ➤</button></div>`);
-  REC.timer=setInterval(()=>{ if(!REC) return; const s=(Date.now()-REC.start)/1000, el=document.getElementById("rect"); if(el) el.textContent=fmtDur(s); if(s>=L.voiceSec) stopRec(true); },250);
-}
-function stopRec(send){ if(!REC) return; REC.send=send; REC.end=Date.now(); clearInterval(REC.timer); try{ REC.mr.stop(); }catch(e){ finishRec(); } }
-async function finishRec(){
-  const r=REC; if(!r) return; REC=null; r.stream.getTracks().forEach(t=>t.stop());
-  const rb=document.getElementById("recbar"); if(rb) rb.remove(); const f=document.querySelector("#cbar form"); if(f) f.hidden=false;
-  if(!r.send||!ROOM||ROOM.id!==r.room) return;
-  const dur=Math.min(LIM().voiceSec,Math.round(((r.end||Date.now())-r.start)/1000));
-  if(dur<1) return alertLite("Record for at least a second");
-  const type=(r.mr.mimeType||(r.chunks[0]&&r.chunks[0].type)||"audio/webm").split(";")[0];
-  const blob=new Blob(r.chunks,{type});
-  alertLite("Sending voice note…");
-  try{ const j=await api(`/voice?choir=${encodeURIComponent(ROOM.id)}&dur=${dur}`,{body:blob,headers:{"Content-Type":type}}); ROOM.left=j.msgLeft; addMine(j.message); updLeft(); }
-  catch(e){ alertLite(e.message); }
-}
-function setPi(id,t){ document.querySelectorAll(`.bub[data-id="${id}"] .pi, .rep[data-id="${id}"] .pi`).forEach(x=>x.textContent=t); }
-async function playVoice(id){
-  if(PLAYING&&PLAYING.id===id){ if(PLAYING.a.paused){ PLAYING.a.play(); setPi(id,"❚❚"); } else { PLAYING.a.pause(); setPi(id,"▶"); } return; }
-  if(PLAYING){ PLAYING.a.pause(); setPi(PLAYING.id,"▶"); PLAYING=null; }
-  setPi(id,"…");
-  try{
-    if(!VCACHE[id]){ const r=await api("/voice?id="+id,{raw:true}); VCACHE[id]=URL.createObjectURL(await r.blob()); }
-    const a=new Audio(VCACHE[id]); PLAYING={id,a}; a.onended=()=>{ setPi(id,"▶"); PLAYING=null; };
-    await a.play(); setPi(id,"❚❚");
-  }catch(e){ setPi(id,"▶"); PLAYING=null; alertLite("Couldn't play this voice note"); }
-}
-
-/* room admin panel */
-async function adminPanel(reports){
-  const box=openPanel(reports?"Reported messages":"Manage room");
-  if(!reports&&ROOM.status==="admin") box.dataset.inv="1";
+/* choir admin panel */
+async function adminPanel(){
+  const box=openPanel("Manage members");
+  if(ROOM.status==="admin") box.dataset.inv="1";
   try{
     const j=await api("/admin/room?choir="+encodeURIComponent(ROOM.id)); if(!document.getElementById("pbody")) return;
     const M=j.members||[], grp=s=>M.filter(m=>m.status===s);
-    const row=(m,btns)=>`<div class="exec"><div class="av sm">${esc(initials(m.name))}</div><div style="min-width:0;flex:1"><div class="n">${esc(m.name)}${m.me?" (you)":""}</div><div class="small muted">${m.fullPhone?`📞 <a href="tel:${esc(m.fullPhone)}">${esc(m.fullPhone)}</a> · <a href="https://wa.me/${esc(m.fullPhone.replace(/\D/g,""))}" target="_blank" rel="noopener">WhatsApp</a>`:esc(m.phone)}</div>${m.fullPhone&&!m.me?`<div class="small" style="margin-top:2px;color:${m.other?"var(--ink)":"var(--muted)"}">${m.other?"Also in: <b>"+esc(m.other)+"</b>":"Not in any other choir room"}</div>`:""}</div><div class="abtns">${btns}</div></div>`;
+    const row=(m,btns)=>`<div class="exec"><div class="av sm">${esc(initials(m.name))}</div><div style="min-width:0;flex:1"><div class="n">${esc(m.name)}${m.me?" (you)":""}</div><div class="small muted">${m.fullPhone?`📞 <a href="tel:${esc(m.fullPhone)}">${esc(m.fullPhone)}</a> · <a href="https://wa.me/${esc(m.fullPhone.replace(/\D/g,""))}" target="_blank" rel="noopener">WhatsApp</a>`:esc(m.phone)}</div>${m.fullPhone&&!m.me?`<div class="small" style="margin-top:2px;color:${m.other?"var(--ink)":"var(--muted)"}">${m.other?"Also in: <b>"+esc(m.other)+"</b>":"Not in any other choir"}</div>`:""}</div><div class="abtns">${btns}</div></div>`;
     M.forEach(m=>PMEM[m.uid]=m.name);
     const b=(m,a,l,cls="ghost")=>`<button class="btn ${cls} sm" onclick="setMember(${m.uid},'${a}')">${l}</button>`;
-    if(reports){
-      const R=j.reports||[];
-      box.innerHTML=`<p class="small muted">Only this room's admins can see reported messages. Delete anything inappropriate, or keep it if it's fine.</p>`+
-        (R.length?R.map(m=>`<div class="card rep" data-id="${m.id}"><div class="small muted"><b>${esc(m.name)}</b> · ${esc(dayLabel(m.created))} ${esc(tmFmt(m.created))} · reported ${m.n}×</div>
-          ${m.kind==="voice"?`<button class="vn" onclick="playVoice(${m.id})"><span class="pi">▶</span><span class="vbar"></span><span class="vd">🎤 ${fmtDur(m.dur)}</span></button>`:`<p class="mt">${esc(m.body)}</p>`}
-          <div class="row"><button class="btn sm" onclick="delMsg(${m.id},()=>adminPanel(true))">🗑 Delete</button><button class="btn ghost sm" onclick="clearReport(${m.id})">Keep it</button></div></div>`).join("")
-        :`<div class="card"><p class="muted" style="margin:0">No reported messages. 🙏</p></div>`);
-      return;
-    }
     const pend=grp("pending"), adm=grp("admin"), mem=grp("member"), rem=grp("removed");
-    box.innerHTML=(ROOM.status!=="admin"?`<div class="notice">As app admin you can choose this room's admins and approve members, but you can't read the room's messages unless you are a member.</div>`:"")+
+    box.innerHTML=(ROOM.status!=="admin"?`<div class="notice">As app admin you can choose this choir's admins and approve its members.</div>`:"")+
       `<h2 class="sec">Waiting for approval (${pend.length})</h2>${pend.length?`<p class="small muted" style="margin:-4px 2px 8px">Not sure who someone is? Call or WhatsApp them before you approve. Only approve people you know are in your choir.</p>`:""}<div class="card">${pend.length?pend.map(m=>row(m,b(m,"approve","Approve","")+b(m,"decline","Decline"))).join(""):`<p class="small muted" style="margin:0">No one is waiting.</p>`}</div>
-      <h2 class="sec">Room admins (${adm.length})</h2><div class="card">${adm.length?adm.map(m=>row(m,b(m,"unadmin","Remove admin"))).join(""):`<p class="small muted" style="margin:0">No admins yet. Make the choirmaster or chairman an admin.</p>`}</div>
+      <h2 class="sec">Choir admins (${adm.length})</h2><div class="card">${adm.length?adm.map(m=>row(m,b(m,"unadmin","Remove admin"))).join(""):`<p class="small muted" style="margin:0">No admins yet. Make the choirmaster or chairman an admin.</p>`}</div>
       <h2 class="sec">Members (${mem.length})</h2><div class="card">${mem.length?mem.map(m=>row(m,b(m,"admin","Make admin")+b(m,"remove","Remove"))).join(""):`<p class="small muted" style="margin:0">No members yet.</p>`}</div>
       ${rem.length?`<h2 class="sec">Removed (${rem.length})</h2><div class="card">${rem.map(m=>row(m,b(m,"restore","Allow back"))).join("")}</div>`:""}`;
     if(ROOM.status==="admin") invitesSection(box);
@@ -1732,14 +1691,11 @@ async function adminPanel(reports){
 const PMEM={};
 function setMember(uid,action){ const name=esc(PMEM[uid]||"this person");
     const go=async()=>{ try{ await api("/admin/set",{body:{choir:ROOM.id,user:uid,action}}); alertLite("Done"); adminPanel(); refreshRoomCounts(); }catch(e){ alertLite(e.message); } };
-  if(action==="remove") sheet(`Remove <b>${name}</b> from this room?`,[["Yes, remove them",go,"danger"]]);
+  if(action==="remove") sheet(`Remove <b>${name}</b> from this choir?`,[["Yes, remove them",go,"danger"]]);
   else if(action==="decline") sheet(`Decline <b>${name}</b>'s request?`,[["Yes, decline",go,"danger"]]);
   else go();
 }
-async function clearReport(id){ try{ await api("/admin/clear-report",{body:{id}}); adminPanel(true); refreshRoomCounts(); }catch(e){ alertLite(e.message); } }
-async function refreshRoomCounts(){ try{ const j=await api(`/room?choir=${encodeURIComponent(ROOM.id)}&after=${ROOM.last}`); ROOM.pending=j.pending||0; ROOM.reports=j.reports||0;
-  if(j.status!==ROOM.status){ ROOM.status=j.status; if(!document.getElementById("msgs")||!inRoomS(j.status)) return openRoom(ROOM.id); }
-  const mb=document.getElementById("mbtns"); if(mb) mb.innerHTML=manageBtn(); else { const r=document.getElementById("room"); if(r&&!inRoomS(ROOM.status)) r.innerHTML=gateHTML(); } }catch(e){} }
+async function refreshRoomCounts(){ try{ const j=await api(`/room?choir=${encodeURIComponent(ROOM.id)}&after=2000000000`); ROOM.pending=j.pending||0; ROOM.status=j.status; const b=document.getElementById("room"); if(b) b.innerHTML=gateHTML(); }catch(e){} }
 
 /* ---------- event comments & reactions ---------- */
 function evKey(e){ const s=v(e.title)+"|"+v(e.date); let h=5381; for(let i=0;i<s.length;i++) h=(Math.imul(h,33)^s.charCodeAt(i))>>>0; return "e"+h.toString(36)+s.length.toString(36); }
@@ -1826,7 +1782,7 @@ async function loadInvites(){
   if(!chatOn()) return;
   try{ const j=await api("/invites"); INV=j.invites||[];
     const pg=decodeURIComponent((location.hash||"#home").slice(1)).split("/")[0];
-    if(INV.length&&(pg==="events"||pg==="choir")&&!document.getElementById("panel")&&!document.getElementById("sheet")&&!qEl.value) render();
+    if(INV.length&&["events","gists","choir"].includes(pg)&&!document.getElementById("panel")&&!document.getElementById("sheet")&&!qEl.value) render();
   }catch(e){}
 }
 const ST_LABEL={pending:"⏳ Waiting for approval",approved:"✅ Approved · on Events",declined:"✖ Not approved"};
@@ -1872,7 +1828,7 @@ async function review(id,action){ try{ await api("/review",{body:{id,action}}); 
 
 
 /* ============ LIVE UPDATES: refresh content while the app is open ============ */
-const curPage=()=>{ const p=decodeURIComponent((location.hash||"#home").slice(1)).split("/")[0]; return p==="clash"?"games":p; };
+const curPage=()=>{ const p=decodeURIComponent((location.hash||"#home").slice(1)).split("/")[0]; return p==="clash"?"games":p==="events"?"gists":p; };
 const dataSig=()=>JSON.stringify([D.events,D.choirs.length,D.execs.length,D.gists.map(g=>g.id),D.fellow.length,D.settings,INV.map(i=>[i.id,i.flyer])]);
 let liveBusy=false, lastLive=0;
 async function refreshLive(){
@@ -2992,8 +2948,8 @@ function plShuffle(){ PL.shuffle=!PL.shuffle; store("bcs_shuf",PL.shuffle?"1":"0
   plUI(); alertLite(PL.shuffle?"🔀 Shuffle on":"Shuffle off"); }
 function plBarPos(){
   const bar=document.getElementById("mini"); if(!bar) return; const nav=document.querySelector("nav.tabs");
-  const hide=!PL.queue.length||["music","room","reels","reel"].includes(curPage());
-  bar.hidden=hide; bar.style.bottom=(nav?nav.offsetHeight:0)+"px"; document.body.classList.toggle("hasmini",!hide);
+  const hide=!PL.queue.length||["music","reels","reel"].includes(curPage());
+  bar.hidden=hide; bar.style.bottom="0px"; document.body.classList.toggle("hasmini",!hide);
   document.body.style.setProperty("--minih",hide?"0px":bar.offsetHeight+"px");
 }
 function plUI(){
@@ -3233,20 +3189,20 @@ async function attMe(){
   if(!TOKEN) return;
   try{ if(!ME) await getMe().catch(()=>{}); const m=await rapi("/att/me"); ATT.me=m; if(!document.getElementById("attme")) return;
     const ok=(m.reporterOf||[]).filter(r=>r.status==="ok"), pend=(m.reporterOf||[]).filter(r=>r.status==="pending");
-    const reqs=(m.reporters||[]).filter(r=>r.status==="pending"), canAsk=(m.memberOf||[]).filter(c=>!(m.reporterOf||[]).some(r=>r.choir===c));
+    const reqs=(m.reporters||[]).filter(r=>r.status==="pending"), canAsk=(m.memberOf||[]).filter(c=>!(m.reporterOf||[]).some(r=>r.choir===c)), adm=myAdminChoirs();
     let h=today;
     if(m.isSuper) h+=`<div class="row" style="flex-wrap:wrap;margin-bottom:10px"><button class="btn sm" onclick="attReview()">🛡 Approve reports${m.toApprove?` <span class="nb">${m.toApprove}</span>`:""}</button><button class="btn ghost sm" onclick="attMissing()">📭 Not reported</button><button class="btn ghost sm" onclick="attReporters()">👥 Reporters${reqs.length?` <span class="nb">${reqs.length}</span>`:""}</button></div>`;
     else if(reqs.length) h+=`<button class="btn ghost sm" style="margin-bottom:10px" onclick="attReporters()">👥 Reporter requests <span class="nb">${reqs.length}</span></button>`;
-    if(ok.length||m.isSuper) h+=`<button class="btn full" style="margin-bottom:8px" onclick="attForm()">📋 Submit attendance</button><p style="text-align:center;margin:0 0 12px"><button class="lbtn" onclick="attMine()">My reports</button></p>`;
-    pend.forEach(r=>{ h+=`<div class="notice">⏳ You asked to be the attendance reporter for <b>${esc((D.byId[r.choir]||{}).name||r.choir)}</b>. Waiting for your choir's room admin to approve you.</div>`; });
-    if(!ok.length&&!m.isSuper&&canAsk.length) h+=`<p class="small muted" style="margin:0 2px 12px">Are you your choir's attendance reporter? <button class="lbtn" onclick="attAsk()">Ask to be approved ›</button></p>`;
+    if(ok.length||m.isSuper||adm.length) h+=`<button class="btn full" style="margin-bottom:8px" onclick="${!ok.length&&adm.length?`attStart('${esc(adm[0])}')`:"attForm()"}">📋 Submit attendance</button><p style="text-align:center;margin:0 0 12px"><button class="lbtn" onclick="attMine()">My reports</button></p>`;
+    pend.forEach(r=>{ h+=`<div class="notice">⏳ You asked to be the attendance reporter for <b>${esc((D.byId[r.choir]||{}).name||r.choir)}</b>. Waiting for your choir's admin to approve you.</div>`; });
+    if(!ok.length&&!m.isSuper&&!adm.length&&canAsk.length) h+=`<p class="small muted" style="margin:0 2px 12px">Are you your choir's attendance reporter? <button class="lbtn" onclick="attAsk()">Ask to be approved ›</button></p>`;
     box.innerHTML=h;
   }catch(e){}
 }
 function attAsk(){
   const list=(ATT.me&&ATT.me.memberOf||[]).filter(c=>!(ATT.me.reporterOf||[]).some(r=>r.choir===c));
-  sheet("Which choir do you report attendance for? Your choir's room admin will approve you.",list.map(c=>[(D.byId[c]||{}).name||c,async()=>{
-    try{ const j=await rapi("/att/reporter/request",{body:{choir:c}}); alertLite(j.status==="ok"?"✅ You're now this choir's reporter":"⏳ Request sent to your room admin"); attMe(); }catch(e){ alertLite(e.message); } }]));
+  sheet("Which choir do you report attendance for? Your choir's admin will approve you.",list.map(c=>[(D.byId[c]||{}).name||c,async()=>{
+    try{ const j=await rapi("/att/reporter/request",{body:{choir:c}}); alertLite(j.status==="ok"?"✅ You're now this choir's reporter":"⏳ Request sent to your choir admin"); attMe(); }catch(e){ alertLite(e.message); } }]));
 }
 async function attReporters(){
   const box=openPanel("Attendance reporters","‹ Back");
@@ -3262,12 +3218,20 @@ async function attReporters(){
 async function attSetRep(choir,uid,action){ try{ await rapi("/att/reporter/set",{body:{choir,uid,action}}); alertLite("Done"); attReporters(); attMe(); }catch(e){ alertLite(e.message); } }
 
 /* ---- the report form ---- */
-function attForm(){
+/* a choir admin needs no permission to report: the first time, they are set up as the reporter on the way in */
+async function attStart(ch){
+  try{ const m=ATT.me=await rapi("/att/me"); m.reporterOf=m.reporterOf||[];
+    if(!m.isSuper&&!m.reporterOf.some(r=>r.choir===ch&&r.status==="ok")){ const j=await rapi("/att/reporter/request",{body:{choir:ch}}); if(j.status!=="ok") return alertLite("⏳ Request sent to your choir admin"); m.reporterOf=m.reporterOf.filter(r=>r.choir!==ch).concat({choir:ch,status:"ok"}); }
+    attForm(ch);
+  }catch(e){ alertLite(e.message); }
+}
+const attDirect=ch=>!!(ATT.me&&(ATT.me.direct||[]).includes(ch));
+function attForm(pre){
   const m=ATT.me||{}, mine=(m.reporterOf||[]).filter(r=>r.status==="ok").map(r=>r.choir);
   const choirs=m.isSuper?[...new Set([...mine,...D.choirs.map(c=>c.id)])]:mine, t=localDay();
   const box=openPanel("Submit attendance","‹ Back");
   box.innerHTML=`<div class="card"><form class="attf" onsubmit="event.preventDefault();attSend(this)" onchange="attFormSync(this)">
-   <label class="fl">Choir<select name="choir" class="pfilter" style="margin-top:5px">${choirs.map(c=>`<option value="${esc(c)}">${esc((D.byId[c]||{}).name||c)}</option>`).join("")}</select></label>
+   <label class="fl">Choir<select name="choir" class="pfilter" style="margin-top:5px">${choirs.map(c=>`<option value="${esc(c)}"${c===pre?" selected":""}>${esc((D.byId[c]||{}).name||c)}</option>`).join("")}</select></label>
    <label class="fl">Date<input name="day" type="date" value="${t}" min="${dayAdd(t,-3)}" max="${t}" required></label>
    <label class="fl">Event<select name="event" class="pfilter" style="margin-top:5px"></select></label>
    <div class="combf" hidden><label class="fl">Name of the activity<input name="title" maxlength="100" placeholder="e.g. Zone 1 Combined Choir Rehearsal"></label>
@@ -3281,7 +3245,7 @@ function attForm(){
    <label class="fl">🎥 Short video (optional, up to 90 seconds)<input name="vid" type="file" accept="video/*" onchange="attVidPick(this)"></label><div class="rprev"></div>
    <div class="rprog" hidden><div></div></div><p class="small muted rpct" style="margin:0"></p><p class="small ferr"></p>
    <button class="btn full">Send for approval</button></form></div>
-  <p class="small muted" style="text-align:center">Reports are checked by the app admin before they're posted. You can send a report for today or up to 3 days back.</p>`;
+  <p class="small muted" style="text-align:center"><span class="atthow"></span> You can send a report for today or up to 3 days back.</p>`;
   attFormSync(box.querySelector("form"));
 }
 function attFormSync(f){
@@ -3290,6 +3254,8 @@ function attFormSync(f){
   el("event").innerHTML=evs.map(e=>`<option value="${e}"${e===cur?" selected":""}>${ATTEV[e].join(" ")}</option>`).join("");
   const comb=el("event").value==="combined"; f.querySelector(".combf").hidden=!comb;
   el("title").required=comb; el("priest").required=!comb; el("priest").placeholder=comb?"Optional for combined activities":"e.g. Pastor John Udo";
+  const d=attDirect(el("choir").value), h=document.querySelector(".atthow"), b=f.querySelector("button.btn"); if(!b.disabled) b.textContent=d?"Post attendance":"Send for approval";
+  if(h) h.textContent=d?"Your report goes straight to the Attendance page.":"Reports are checked by the app admin before they're posted.";
   attStrHint(f);
 }
 ATT.str={};
@@ -3326,8 +3292,8 @@ async function attSend(f){
       if(file.size>REEL_MAX_MB*1048576) alertLite(`Report saved, but the video is too big (max ${REEL_MAX_MB} MB).`);
       else { bar.hidden=false; b.textContent="Uploading video…"; try{ await xhrUpload(`/att/video?id=${j.id}&dur=${f._vdur}`,file,p=>{ bar.firstElementChild.style.width=Math.round(p*100)+"%"; pct.textContent=`Uploading video… ${Math.round(p*100)}%`; }); }
         catch(e){ alertLite("Report saved, but the video didn't upload: "+e.message); } } }
-    ATT.str={}; closePanel(); alertLite(j.updated?"✅ Report updated. Waiting for approval.":"✅ Sent! It will be posted once the app admin approves it."); attMe();
-  }catch(e){ er.textContent=e.message; b.disabled=false; b.textContent="Send for approval"; bar.hidden=true; pct.textContent=""; }
+    ATT.str={}; closePanel(); if(j.status==="live"){ alertLite(j.updated?"✅ Attendance updated":"✅ Posted on the Attendance page"); if(curPage()==="attendance") render(); } else { alertLite(j.updated?"✅ Report updated. Waiting for approval.":"✅ Sent! It will be posted once the app admin approves it."); attMe(); }
+  }catch(e){ er.textContent=e.message; b.disabled=false; attFormSync(f); bar.hidden=true; pct.textContent=""; }
 }
 async function attMine(){
   const box=openPanel("My attendance reports","‹ Back");
@@ -3647,7 +3613,7 @@ function paintClashHome(){
   else if(full) reg=`<p class="small muted" style="margin:0">All ${i.max} places are taken this week. Be quick next Wednesday!</p>`;
   else if(elig.length||i.isSuper) reg=`<button class="btn full" onclick="clashRegister()">🎮 Represent my choir</button>`;
   else if(blocked.length) reg=`<p class="small muted" style="margin:0">Your choir played last week, so it won't play this week. This gives other choirs a turn.</p>`;
-  else reg=`<p class="small muted" style="margin:0">Join your choir's chat room to represent it.</p>`;
+  else reg=`<p class="small muted" style="margin:0">Join your choir in <a href="#chat">My Account</a> to represent it.</p>`;
   box.innerHTML=`<div class="card clnext"><div class="small muted">Next game</div><div class="clwhen">${esc(new Date(i.startAt).toLocaleString(undefined,{weekday:"long",day:"numeric",month:"short",hour:"numeric",minute:"2-digit",timeZone:"Africa/Lagos"}))} <span class="small muted" style="font-family:inherit">Nigeria time</span></div>
     <div class="clcount" id="clcount">${fmtLeft(i.startAt-now)}</div></div>
    <h2 class="sec">This week's line-up <span class="small muted" style="font-family:inherit">(${i.registered.length}/${i.max})</span></h2>
@@ -3874,15 +3840,14 @@ function renderCore(){
   const q=qEl.value.trim();
   clr.style.display=q?"block":"none";
   const h=decodeURIComponent((location.hash||"#home").slice(1));
-  let [page,...rest]=h.split("/"); const arg=rest.join("/"); if(page==="clash") page="games";
-  document.querySelectorAll("nav.tabs a").forEach(a=>a.classList.toggle("on",a.dataset.t===(page==="choir"?"choirs":page==="office"?"fellowship":page==="clash"?"games":page==="gist"?"gists":page==="room"?"chat":page==="reel"?"reels":page==="doc"||page==="song"||page==="paid"?"library":page==="tuner"||page==="metronome"?"music":page)));
+  let [page,...rest]=h.split("/"); const arg=rest.join("/"); if(page==="clash") page="games"; if(page==="events") page="gists";
+  document.querySelectorAll("nav.tabs a").forEach(a=>a.classList.toggle("on",a.dataset.t===(page==="choir"?"choirs":page==="office"?"fellowship":page==="clash"?"games":page==="gist"?"gists":page==="room"?"choirs":page==="reel"?"reels":page==="doc"||page==="song"||page==="paid"?"library":page==="tuner"||page==="metronome"?"music":page)));
   const isHome=!q&&(page==="home"||!["fellowship","choirs","events","choir","office","music","gists","gist","chat","room","reels","reel","attendance","games","library","doc","tuner","metronome","song","paid"].includes(page));
   document.body.classList.toggle("music",!q&&page==="music");
-  document.body.classList.toggle("room",!q&&page==="room");
+  
   const isReels=!q&&(page==="reels"||page==="reel");
   document.body.classList.toggle("reels",isReels); stopReels(); if(page!=="games"||q) clashStop();
-  applyTheme(!q&&page==="room");
-  if(page!=="room"||q){ stopPoll(); if(REC) stopRec(false); ROOM=null; }
+  if(page!=="room"||q){ ROOM=null; }
   closeSheet(); closePanel();
   if(page!=="tuner"||q){ if(typeof tunerStop==="function"&&TUNE.on) tunerStop(); if(typeof pipeStop==="function") pipeStop(); }
   if(page!=="metronome"||q){ if(typeof metroStop==="function"&&MET.on) metroStop(); }
@@ -3891,12 +3856,13 @@ function renderCore(){
   document.body.classList.toggle("show-search",page==="choirs"||!!q);
   if(q){ V.innerHTML=viewSearch(q); return; }
   if(page==="music"){V.innerHTML=viewMusic();window.scrollTo(0,document.body.scrollHeight);return;}
-  V.innerHTML = isReels?viewReels(): page==="attendance"?viewAttendance(arg): page==="games"?viewClash(): page==="fellowship"?viewFellowship(): page==="choirs"?viewChoirs(): page==="events"?viewEvents(): page==="gists"?viewGists(): page==="gist"?viewGist(arg): page==="library"?viewLibrary(): page==="tuner"?viewTuner(): page==="metronome"?viewMetronome(): page==="doc"?viewDoc(arg): page==="song"?viewSong(arg): page==="paid"?viewPaid(arg): page==="music"?viewMusic(): page==="chat"?viewChat(): page==="room"?viewRoom(arg):
+  V.innerHTML = isReels?viewReels(): page==="attendance"?viewAttendance(arg): page==="games"?viewClash(): page==="fellowship"?viewFellowship(): page==="choirs"?viewChoirs(): page==="gists"?viewGists(): page==="gist"?viewGist(arg): page==="library"?viewLibrary(): page==="tuner"?viewTuner(): page==="metronome"?viewMetronome(): page==="doc"?viewDoc(arg): page==="song"?viewSong(arg): page==="paid"?viewPaid(arg): page==="music"?viewMusic(): page==="chat"?viewChat(): page==="room"?viewRoom(arg):
     page==="choir"?viewChoir(arg): page==="office"?viewOffice(arg): viewHome();
   if(page==="tuner"&&!q) pipeRow();
   if(!q) loadSponsor(sponPlace(page));
   if((page==="gists"||page==="gist")&&chatOn()) loadEventMeta();
   if(page==="gists"&&!q){ loadHub(); loadSubInfo(); }
+  if(page==="choir"&&!q){ loadChoirRoom(arg); afterChoir(arg); } evDot();
   if(isReels) loadReels(page==="reel"?arg:"");
   else if(page==="library"){ if(LIB.side==="archive") loadLib(); else if(LIB.side==="listen") loadSongs(); else loadStore(); }
   else if(page==="song") loadSong(arg);
@@ -3907,8 +3873,7 @@ function renderCore(){
   else if(page==="choir"&&reelsOn()) loadAttChoir(arg);
   else if(page==="chat") loadChatHome();
   else if(page==="room") openRoom(arg);
-  else if((page==="gists"||page==="gist")&&chatOn()&&TOKEN&&!ME){ getMe().then(()=>{ if(isAdmin()&&["gists","gist"].includes(curPage())) render(); }).catch(()=>{}); }
-  else if(page==="events"&&chatOn()){ loadEventMeta(); if(TOKEN&&!ME) getMe().then(()=>{ if(ME&&ME.user.isSuper&&curPage()==="events") render(); }).catch(()=>{}); }
+  else if((page==="gists"||page==="gist")&&chatOn()&&TOKEN&&!ME){ getMe().then(()=>{ if((isAdmin()||(ME&&ME.user.isSuper))&&["gists","gist"].includes(curPage())) render(); }).catch(()=>{}); }
   V.querySelectorAll("details.div").forEach(d=>d.addEventListener("toggle",()=>{
     const open=[...V.querySelectorAll("details.div[open]")].map(x=>x.dataset.d);try{sessionStorage.setItem("bcs_open",JSON.stringify(open))}catch(e){}}));
 }
@@ -3930,7 +3895,7 @@ clr.addEventListener("click",()=>{qEl.value="";render();qEl.focus()});
 window.addEventListener("hashchange",()=>{EDITING="";if(qEl.value){qEl.value="";}glide(()=>{render();window.scrollTo(0,0)})});
 
 /* ---- native-feeling page glide: pages slide forward/back, the tab bubble travels, a choir's name flies into its page ---- */
-const PARENT={choir:"choirs",office:"fellowship",gist:"gists",room:"chat",reel:"reels",doc:"library",song:"library",paid:"library",tuner:"music",metronome:"music"};
+const PARENT={choir:"choirs",office:"fellowship",gist:"gists",room:"choirs",reel:"reels",doc:"library",song:"library",paid:"library",tuner:"music",metronome:"music"};
 let VTPREV=curHash();
 function curHash(){ return decodeURIComponent((location.hash||"#home").slice(1)); }
 function glide(update){
@@ -3954,7 +3919,11 @@ document.addEventListener("click",e=>{ const a=e.target.closest('a[href^="#choir
   document.querySelectorAll(".nm").forEach(n=>n.style.viewTransitionName=""); const nm=a.querySelector(".nm"); if(nm) nm.style.viewTransitionName="choirname"; },true);
 document.addEventListener("click",e=>{const a=e.target.closest("a[href^='#']");if(a&&qEl.value&&a.getAttribute("href")===location.hash){qEl.value="";render();window.scrollTo(0,0)}});
 
-{const nv=document.querySelector('nav.tabs');const setH=()=>document.documentElement.style.setProperty('--navh',nv.offsetHeight+'px');setH();try{new ResizeObserver(setH).observe(nv)}catch(e){addEventListener('resize',setH)}}
+/* side panel: an arrow shows while there are more buttons below, and the open page's button is always in view */
+{const nv=document.querySelector("nav.tabs"),more=document.querySelector(".navmore");
+ const cue=()=>more.classList.toggle("off",nv.scrollTop+nv.clientHeight>=nv.scrollHeight-24);
+ const seek=()=>{const a=nv.querySelector("a.on"); if(a){ const n=nv.getBoundingClientRect(), r=a.getBoundingClientRect(); if(r.top<n.top+8) nv.scrollBy({top:r.top-n.top-60,behavior:"smooth"}); else if(r.bottom>n.bottom-44) nv.scrollBy({top:r.bottom-n.bottom+70,behavior:"smooth"}); } cue();};
+ nv.addEventListener("scroll",cue,{passive:true}); addEventListener("resize",seek); addEventListener("hashchange",()=>setTimeout(seek,450)); setTimeout(seek,60); setTimeout(cue,1500);}
 loadAll().then(()=>{ready=true;render();checkin();loadInvites();startLive();maybeWelcome();}).catch(err=>{V.innerHTML=`<div class="card">Could not load data. Check your connection and try again.</div>`;console.error(err)});
 if("serviceWorker" in navigator && location.protocol==="https:" && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js").then(()=>pushSync()).catch(()=>{});
 </script>
